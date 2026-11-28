@@ -1,8 +1,8 @@
 # Status
 
 Overwritten each session. At most 40 lines.
-- **Date:** 2026-11-28, `master`. Uncommitted: cards 168–174 done, og5 in ARCHITECTURE.md, `tools/card168/`–`tools/card174/`,
-  twenty-three graph nodes, three LITERATURE rows. `runs/172/` holds 14.5 GB of per-step features, kept for the next card (card 173 reused them).
+- **Date:** 2026-11-28, `master`. Uncommitted: card 176 (done), card 175's write-up, fit and scoring scripts, five graph nodes, a correction note in
+  card 174, one LITERATURE row, LESSONS. `runs/172/` holds 14.5 GB of per-step features, kept for the next card (cards 173–175 reused them).
   **Rung:** 6 tested on OGBench by card 169 (pass). **Architecture:** og5 (`90.5%` five-task mean; og4 `53.6%`), adopted by the user 2026-11-27.
   **World:** OGBench `visual-scene`. Portability tests paused. MiniGrid series (cards 161–167) complete.
 - **Direction:** learned methods below, our conditions on top ([card 113](experiments/113-post-mortem-learned-stack/card.md));
@@ -17,24 +17,24 @@ Overwritten each session. At most 40 lines.
 - **Card [171](experiments/171-transition-head-trained-on-its-own-chains/card.md): fail at the gate, revise.** Chain training and a
   pull's end as a range: locked put-away `64%` (card 170 `57%`, og5 `75%`; under 7 points is noise). Open fault: 11–15% of
   the model-driven search's touches go to parts already at the goal (og5 `1.8%`); cause not known.
-- **Card [172](experiments/172-factors-from-sparse-change-over-time/card.md): fail at the gate, revise.** A frame mapped to 32 bounded
-  numbers, trained only to pick the near moment of an episode, the arm's pose given by a frozen term. No decoder, touch or label.
-  It read every variable (AUROC `0.83–0.95`; baselines `0.56–0.67`) but a variable's change was `8–19%` on its best coordinate.
-- **Card [173](experiments/173-tight-box-sparse-change-factors/card.md): fail at the gate, revise.** The user's design: temperature
-  fixed, a cost on change between consecutive steps, a small state, factors read from 5-step changes. One label-free fit gave
-  five factors, one per variable (`73–96%` of each variable's change in its factor). Its stray-movement measure was badly formed.
-- **Card [174](experiments/174-do-the-five-factors-hold/card.md): fail, revise.** Card 173's fit over five sizes and three seeds, each
-  variable read through its own factor, judged on 100 fresh episodes. Fits in half precision, `6.7 GB` of GPU at peak.
-  - The held-out loss picked **6 coordinates** (within run-to-run noise). Seeds 0 and 1 meet every bar: five factors, read at
-    AUROC `0.973–0.991` (card 168's slots `0.984–1.0`), `79–96%` of change in own factor, stray movement `2–8%`.
-  - **Seed 2 lost the cube** (four factors; cube read at `0.872`). The cube is the weak variable in every fit. Mean of three
-    seeds: cube `0.944` (bar `0.95`); the other four pass. Criteria 2(a), 2(b) pass; 1, 2(c), 3 fail.
-  - Hint, three seeds only: the held-out loss ranks the seeds in the order of their factoring (`0.931, 0.954, 0.989`).
-  - The lock factors move `10–14%` of a flip while the hand is on a button. og5 and its rules stay.
-- **Next decision (the user's):**
-  1. Factoring: a card on the cube and on telling a bad fit from a good one (held-out loss over more seeds; longer fits).
-  2. Planner: a card to locate card 171's needless touches.
-  3. The CHARTER ladder still lists rungs 3–6 as "sketch"; say which to mark as passed, and on which cards.
+- **Cards [172](experiments/172-factors-from-sparse-change-over-time/card.md), [173](experiments/173-tight-box-sparse-change-factors/card.md): fail at the gate, revise.** A frame mapped to a few bounded numbers, trained
+  only to pick the near moment of an episode, pose given; no decoder, touch or label. 172 read every variable but did not factor. 173 (the
+  user's design: temperature fixed, a cost on change between steps, a small state) gave a factor per variable in one fit.
+- **Card [174](experiments/174-do-the-five-factors-hold/card.md): fail, revise.** Five sizes and three seeds, each variable read through its own
+  factor, 100 fresh episodes. Fits in half precision, `6.7 GB` of GPU at peak.
+  - The held-out loss picked 6 coordinates (within noise). Seeds 0 and 1 meet every bar: read at AUROC `0.973–0.991` (card 168's
+    slots `0.984–1.0`), `79–96%` of change in own factor. **Seed 2 lost the cube.** The loss ranks the three seeds by factoring (hint).
+  - The lock factors move `10–14%` of a flip while the hand is on a button.
+- **Card [175](experiments/175-a-cost-on-correlated-coordinates/card.md): fail at the gate, revise; stopped by the user.** A cost on correlation
+  between coordinates, from step one, left 3 of 6 coordinates and 3 of 5 variables with a factor (4 without it). Kept: with a variable's
+  factors pooled, the fits at 8, 12 and 16 coordinates give every variable a factor (one seed each). The cube's x is readable, not learned.
+- **Card [176](experiments/176-every-variable-in-every-seed-at-8-or-12/card.md): pass at 12 coordinates, keep.** Six seeds each at 8 and 12, fresh episodes, pooled scoring.
+  At 12 every variable has a factor in 6 of 6 seeds, mean reading `0.977–0.993` (slots `0.984–1.0`); at 8 the cube is lost in 2 of 6.
+  The bars are met on the mean, not per seed. Bad fits rank worst on held-out loss at every size, by gaps too small for a threshold.
+  The cube is weak because the objective gains little from it (`0.02` nats; its second axis `0.005`).
+- **Next decision (the user's).** og5 and its rules stay; the label-free state is not yet used by the agent.
+  1. The 12-coordinate factors in place of the slot rule in og5's `SceneWNet` (the user's option 3). Not drafted.
+  2. Planner: locate card 171's needless touches. 3. CHARTER's ladder still lists rungs 3–6 as "sketch".
 - **Setup.** Project `.venv` runs MiniGrid; `graph.py`, `index.py` and OGBench use
-  `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python`. OGBench runs go through `bash tools/card174/run.sh <seconds> python ...`
+  `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python`. OGBench runs go through `bash tools/card176/run.sh <seconds> python ...`
   (capped: 8 GB of RAM, half the GPU; not executable). EGL via `runs/143/glvnd.txt`.

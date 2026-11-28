@@ -92,7 +92,11 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   a variable's change on its coordinate); fixed, with 8 coordinates, one fit gave a factor
   per variable (73-96%), in two seeds of three; the third lost the cube. Measure stray
   movement per factor: summed over five factors it reads five times worse. A refit with
-  the same seed is a second draw. *Evidence:* cards 116.1, 119, 145, 172, 173, 174.
+  the same seed is a second draw. Coordinates grow together before they separate: a cost on
+  their correlation from step one flattens half of them. Pool a variable's factors when
+  scoring. A variable worth little to the loss (the cube: 0.02 nats) is the one lost: in 1 seed
+  of 3 at 6 coordinates, 2 of 6 at 8, none of 6 at 12. One seed per setting showed none of
+  this. Of several seeds keep the lowest held-out loss. *Evidence:* cards 116.1, 119, 145, 172-176.
 - **A cost on how many tokens change merges the agent with what it
   moves** (65% of the cube in the arm's token). Change one loss term per
   arm. *Evidence:* card 124.

@@ -1,0 +1,1469 @@
+{
+ "card": "176",
+ "verdict": "pass at 12 coordinates (criteria 1 and 2 met; 3 met by 0.0001 nats); fail at 8 (criteria 1 and 2 not met; 3 met)",
+ "settings": {
+  "tau": 0.5,
+  "lam_slow": 1.0,
+  "steps": 4000,
+  "half_precision": true,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "sizes": [
+   8,
+   12
+  ],
+  "set": "fresh (episodes 900-999)",
+  "scoring": "pooled (card 175)",
+  "seed0": "k8_s0h and k12_s0h of card 174"
+ },
+ "by_size": {
+  "8": {
+   "criterion1": false,
+   "seeds_with_all_five": 4,
+   "mean_reading": {
+    "cube": 0.822,
+    "drawer": 0.975,
+    "window": 0.988,
+    "lock0": 0.988,
+    "lock1": 0.983
+   },
+   "mean_share": {
+    "cube": 57.167,
+    "drawer": 95.9,
+    "window": 92.733,
+    "lock0": 88.4,
+    "lock1": 79.233
+   },
+   "mean_stray": {
+    "cube": 38.433,
+    "drawer": 3.1,
+    "window": 2.933,
+    "lock0": 2.85,
+    "lock1": 5.233
+   },
+   "criterion2": {
+    "reading": false,
+    "share": false,
+    "stray": false
+   },
+   "criterion2_all": false,
+   "n_bad": 2,
+   "criterion3": true,
+   "held_out": [
+    0.9584,
+    0.977,
+    0.9545,
+    0.9689,
+    0.9214,
+    0.9432
+   ],
+   "rows": [
+    {
+     "seed": 0,
+     "has": 5,
+     "read": {
+      "cube": 0.9849,
+      "drawer": 0.9849,
+      "window": 0.9859,
+      "lock0": 0.9876,
+      "lock1": 0.987
+     },
+     "share": {
+      "cube": 81.3,
+      "drawer": 95.3,
+      "window": 92.8,
+      "lock0": 89.6,
+      "lock1": 55.2
+     },
+     "stray": {
+      "cube": 7.1,
+      "drawer": 2.0,
+      "window": 2.4,
+      "lock0": 3.7,
+      "lock1": 0.9
+     },
+     "bad": false,
+     "held_out": 0.9584,
+     "n_factors": 5,
+     "owner": [
+      "cube",
+      "drawer",
+      "lock1",
+      "lock0",
+      "window"
+     ],
+     "unowned": 0,
+     "n_used": 7,
+     "cube_axes": {
+      "coordinates": [
+       1
+      ],
+      "n_factors": 1,
+      "x": {
+       "linear": 0.026,
+       "quadratic": 0.186,
+       "each_linear": {
+        "1": 0.026
+       }
+      },
+      "x_whole_state_quadratic": 0.259,
+      "y": {
+       "linear": 0.876,
+       "quadratic": 0.89,
+       "each_linear": {
+        "1": 0.876
+       }
+      },
+      "y_whole_state_quadratic": 0.892
+     },
+     "press": {
+      "cube": 9.8,
+      "drawer": 4.0,
+      "window": 11.3,
+      "lock0": 17.8,
+      "lock1": 7.1
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 1,
+     "has": 4,
+     "read": {
+      "cube": 0.5,
+      "drawer": 0.974,
+      "window": 0.9756,
+      "lock0": 0.9714,
+      "lock1": 0.9569
+     },
+     "share": {
+      "cube": 0.0,
+      "drawer": 95.4,
+      "window": 92.4,
+      "lock0": 88.7,
+      "lock1": 78.2
+     },
+     "stray": {
+      "cube": 100.0,
+      "drawer": 3.2,
+      "window": 5.7,
+      "lock0": 6.6,
+      "lock1": 14.1
+     },
+     "bad": true,
+     "held_out": 0.977,
+     "n_factors": 6,
+     "owner": [
+      "lock0",
+      "lock0",
+      "drawer",
+      "window",
+      "lock1",
+      "drawer"
+     ],
+     "unowned": 0,
+     "n_used": 6,
+     "cube_axes": {
+      "coordinates": [],
+      "n_factors": 0,
+      "x": null,
+      "x_whole_state_quadratic": 0.393,
+      "y": null,
+      "y_whole_state_quadratic": 0.487
+     },
+     "press": {
+      "cube": null,
+      "drawer": 4.8,
+      "window": 7.2,
+      "lock0": 15.5,
+      "lock1": 13.4
+     },
+     "val_has": 4
+    },
+    {
+     "seed": 2,
+     "has": 5,
+     "read": {
+      "cube": 0.9791,
+      "drawer": 0.9782,
+      "window": 0.9953,
+      "lock0": 0.9976,
+      "lock1": 0.9884
+     },
+     "share": {
+      "cube": 93.6,
+      "drawer": 96.9,
+      "window": 93.3,
+      "lock0": 92.3,
+      "lock1": 88.7
+     },
+     "stray": {
+      "cube": 7.5,
+      "drawer": 2.2,
+      "window": 1.7,
+      "lock0": 0.5,
+      "lock1": 0.2
+     },
+     "bad": false,
+     "held_out": 0.9545,
+     "n_factors": 5,
+     "owner": [
+      "drawer",
+      "cube",
+      "window",
+      "lock1",
+      "lock0"
+     ],
+     "unowned": 0,
+     "n_used": 8,
+     "cube_axes": {
+      "coordinates": [
+       1
+      ],
+      "n_factors": 1,
+      "x": {
+       "linear": 0.015,
+       "quadratic": 0.44,
+       "each_linear": {
+        "1": 0.015
+       }
+      },
+      "x_whole_state_quadratic": 0.389,
+      "y": {
+       "linear": 0.824,
+       "quadratic": 0.826,
+       "each_linear": {
+        "1": 0.824
+       }
+      },
+      "y_whole_state_quadratic": 0.813
+     },
+     "press": {
+      "cube": 6.4,
+      "drawer": 3.1,
+      "window": 4.2,
+      "lock0": 8.2,
+      "lock1": 10.7
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 3,
+     "has": 4,
+     "read": {
+      "cube": 0.5,
+      "drawer": 0.9692,
+      "window": 0.9856,
+      "lock0": 0.9911,
+      "lock1": 0.9838
+     },
+     "share": {
+      "cube": 0.0,
+      "drawer": 95.7,
+      "window": 92.9,
+      "lock0": 90.2,
+      "lock1": 85.8
+     },
+     "stray": {
+      "cube": 100.0,
+      "drawer": 4.6,
+      "window": 4.3,
+      "lock0": 4.4,
+      "lock1": 10.7
+     },
+     "bad": true,
+     "held_out": 0.9689,
+     "n_factors": 4,
+     "owner": [
+      "drawer",
+      "window",
+      "lock0",
+      "lock1"
+     ],
+     "unowned": 0,
+     "n_used": 8,
+     "cube_axes": {
+      "coordinates": [],
+      "n_factors": 0,
+      "x": null,
+      "x_whole_state_quadratic": 0.027,
+      "y": null,
+      "y_whole_state_quadratic": 0.005
+     },
+     "press": {
+      "cube": null,
+      "drawer": 4.5,
+      "window": 6.0,
+      "lock0": 12.0,
+      "lock1": 13.2
+     },
+     "val_has": 4
+    },
+    {
+     "seed": 4,
+     "has": 5,
+     "read": {
+      "cube": 0.9878,
+      "drawer": 0.9842,
+      "window": 0.9896,
+      "lock0": 0.9896,
+      "lock1": 0.9924
+     },
+     "share": {
+      "cube": 79.0,
+      "drawer": 95.7,
+      "window": 90.6,
+      "lock0": 90.1,
+      "lock1": 84.9
+     },
+     "stray": {
+      "cube": 8.9,
+      "drawer": 3.1,
+      "window": 1.9,
+      "lock0": 1.6,
+      "lock1": 3.9
+     },
+     "bad": false,
+     "held_out": 0.9214,
+     "n_factors": 6,
+     "owner": [
+      "window",
+      "cube",
+      "lock0",
+      "lock1",
+      "drawer",
+      "cube"
+     ],
+     "unowned": 0,
+     "n_used": 8,
+     "cube_axes": {
+      "coordinates": [
+       2,
+       6
+      ],
+      "n_factors": 2,
+      "x": {
+       "linear": 0.066,
+       "quadratic": 0.442,
+       "each_linear": {
+        "2": 0.038,
+        "6": 0.053
+       }
+      },
+      "x_whole_state_quadratic": 0.529,
+      "y": {
+       "linear": 0.84,
+       "quadratic": 0.933,
+       "each_linear": {
+        "2": 0.62,
+        "6": 0.622
+       }
+      },
+      "y_whole_state_quadratic": 0.939
+     },
+     "press": {
+      "cube": 7.5,
+      "drawer": 4.1,
+      "window": 3.5,
+      "lock0": 11.5,
+      "lock1": 10.0
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 5,
+     "has": 5,
+     "read": {
+      "cube": 0.9804,
+      "drawer": 0.9614,
+      "window": 0.9936,
+      "lock0": 0.9893,
+      "lock1": 0.9874
+     },
+     "share": {
+      "cube": 89.1,
+      "drawer": 96.4,
+      "window": 94.4,
+      "lock0": 79.5,
+      "lock1": 82.6
+     },
+     "stray": {
+      "cube": 7.1,
+      "drawer": 3.5,
+      "window": 1.6,
+      "lock0": 0.3,
+      "lock1": 1.6
+     },
+     "bad": false,
+     "held_out": 0.9432,
+     "n_factors": 5,
+     "owner": [
+      "lock0",
+      "window",
+      "cube",
+      "drawer",
+      "lock1"
+     ],
+     "unowned": 0,
+     "n_used": 7,
+     "cube_axes": {
+      "coordinates": [
+       3
+      ],
+      "n_factors": 1,
+      "x": {
+       "linear": 0.017,
+       "quadratic": 0.524,
+       "each_linear": {
+        "3": 0.017
+       }
+      },
+      "x_whole_state_quadratic": 0.512,
+      "y": {
+       "linear": 0.778,
+       "quadratic": 0.781,
+       "each_linear": {
+        "3": 0.778
+       }
+      },
+      "y_whole_state_quadratic": 0.777
+     },
+     "press": {
+      "cube": 6.7,
+      "drawer": 8.1,
+      "window": 4.9,
+      "lock0": 11.8,
+      "lock1": 10.1
+     },
+     "val_has": 5
+    }
+   ]
+  },
+  "12": {
+   "criterion1": true,
+   "seeds_with_all_five": 6,
+   "mean_reading": {
+    "cube": 0.981,
+    "drawer": 0.977,
+    "window": 0.987,
+    "lock0": 0.993,
+    "lock1": 0.986
+   },
+   "mean_share": {
+    "cube": 82.15,
+    "drawer": 95.083,
+    "window": 90.717,
+    "lock0": 89.45,
+    "lock1": 82.333
+   },
+   "mean_stray": {
+    "cube": 8.6,
+    "drawer": 2.267,
+    "window": 1.867,
+    "lock0": 0.8,
+    "lock1": 3.867
+   },
+   "criterion2": {
+    "reading": true,
+    "share": true,
+    "stray": true
+   },
+   "criterion2_all": true,
+   "n_bad": 1,
+   "criterion3": true,
+   "held_out": [
+    0.9343,
+    0.9403,
+    0.95,
+    0.9501,
+    0.9279,
+    0.9268
+   ],
+   "rows": [
+    {
+     "seed": 0,
+     "has": 5,
+     "read": {
+      "cube": 0.9959,
+      "drawer": 0.9879,
+      "window": 0.9901,
+      "lock0": 0.9918,
+      "lock1": 0.991
+     },
+     "share": {
+      "cube": 93.4,
+      "drawer": 95.5,
+      "window": 90.0,
+      "lock0": 89.4,
+      "lock1": 81.6
+     },
+     "stray": {
+      "cube": 10.2,
+      "drawer": 1.8,
+      "window": 1.8,
+      "lock0": 0.2,
+      "lock1": 1.3
+     },
+     "bad": false,
+     "held_out": 0.9343,
+     "n_factors": 6,
+     "owner": [
+      "drawer",
+      "lock0",
+      "window",
+      "lock1",
+      "cube",
+      "cube"
+     ],
+     "unowned": 0,
+     "n_used": 12,
+     "cube_axes": {
+      "coordinates": [
+       7,
+       10
+      ],
+      "n_factors": 2,
+      "x": {
+       "linear": -0.005,
+       "quadratic": 0.638,
+       "each_linear": {
+        "7": -0.012,
+        "10": -0.01
+       }
+      },
+      "x_whole_state_quadratic": 0.645,
+      "y": {
+       "linear": 0.825,
+       "quadratic": 0.884,
+       "each_linear": {
+        "7": 0.19,
+        "10": 0.757
+       }
+      },
+      "y_whole_state_quadratic": 0.877
+     },
+     "press": {
+      "cube": 9.3,
+      "drawer": 3.5,
+      "window": 5.3,
+      "lock0": 11.3,
+      "lock1": 10.7
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 1,
+     "has": 5,
+     "read": {
+      "cube": 0.9853,
+      "drawer": 0.9788,
+      "window": 0.9807,
+      "lock0": 0.9922,
+      "lock1": 0.9793
+     },
+     "share": {
+      "cube": 73.2,
+      "drawer": 93.9,
+      "window": 89.4,
+      "lock0": 90.5,
+      "lock1": 80.4
+     },
+     "stray": {
+      "cube": 7.8,
+      "drawer": 1.6,
+      "window": 2.5,
+      "lock0": 0.4,
+      "lock1": 8.3
+     },
+     "bad": false,
+     "held_out": 0.9403,
+     "n_factors": 8,
+     "owner": [
+      "lock1",
+      "cube",
+      "lock0",
+      "window",
+      "lock1",
+      "cube",
+      null,
+      "drawer"
+     ],
+     "unowned": 1,
+     "n_used": 11,
+     "cube_axes": {
+      "coordinates": [
+       1,
+       9
+      ],
+      "n_factors": 2,
+      "x": {
+       "linear": 0.247,
+       "quadratic": 0.327,
+       "each_linear": {
+        "1": -0.008,
+        "9": 0.107
+       }
+      },
+      "x_whole_state_quadratic": 0.678,
+      "y": {
+       "linear": 0.889,
+       "quadratic": 0.92,
+       "each_linear": {
+        "1": 0.797,
+        "9": 0.607
+       }
+      },
+      "y_whole_state_quadratic": 0.913
+     },
+     "press": {
+      "cube": 7.8,
+      "drawer": 2.4,
+      "window": 5.8,
+      "lock0": 12.5,
+      "lock1": 13.0
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 2,
+     "has": 5,
+     "read": {
+      "cube": 0.995,
+      "drawer": 0.986,
+      "window": 0.9848,
+      "lock0": 0.9959,
+      "lock1": 0.9876
+     },
+     "share": {
+      "cube": 96.1,
+      "drawer": 96.1,
+      "window": 89.7,
+      "lock0": 90.3,
+      "lock1": 82.4
+     },
+     "stray": {
+      "cube": 10.4,
+      "drawer": 1.7,
+      "window": 1.8,
+      "lock0": 0.2,
+      "lock1": 0.1
+     },
+     "bad": false,
+     "held_out": 0.95,
+     "n_factors": 6,
+     "owner": [
+      "drawer",
+      "lock1",
+      "cube",
+      "cube",
+      "lock0",
+      "window"
+     ],
+     "unowned": 0,
+     "n_used": 10,
+     "cube_axes": {
+      "coordinates": [
+       3,
+       5
+      ],
+      "n_factors": 2,
+      "x": {
+       "linear": 0.525,
+       "quadratic": 0.815,
+       "each_linear": {
+        "3": -0.016,
+        "5": 0.52
+       }
+      },
+      "x_whole_state_quadratic": 0.81,
+      "y": {
+       "linear": 0.892,
+       "quadratic": 0.939,
+       "each_linear": {
+        "3": 0.889,
+        "5": 0.008
+       }
+      },
+      "y_whole_state_quadratic": 0.928
+     },
+     "press": {
+      "cube": 9.5,
+      "drawer": 3.1,
+      "window": 6.3,
+      "lock0": 9.8,
+      "lock1": 11.1
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 3,
+     "has": 5,
+     "read": {
+      "cube": 0.9337,
+      "drawer": 0.9635,
+      "window": 0.9857,
+      "lock0": 0.9924,
+      "lock1": 0.9814
+     },
+     "share": {
+      "cube": 66.4,
+      "drawer": 93.2,
+      "window": 91.3,
+      "lock0": 89.4,
+      "lock1": 81.5
+     },
+     "stray": {
+      "cube": 7.0,
+      "drawer": 2.7,
+      "window": 1.5,
+      "lock0": 3.1,
+      "lock1": 5.8
+     },
+     "bad": true,
+     "held_out": 0.9501,
+     "n_factors": 5,
+     "owner": [
+      "cube",
+      "window",
+      "lock1",
+      "drawer",
+      "lock0"
+     ],
+     "unowned": 0,
+     "n_used": 7,
+     "cube_axes": {
+      "coordinates": [
+       2
+      ],
+      "n_factors": 1,
+      "x": {
+       "linear": 0.029,
+       "quadratic": 0.107,
+       "each_linear": {
+        "2": 0.029
+       }
+      },
+      "x_whole_state_quadratic": 0.111,
+      "y": {
+       "linear": 0.835,
+       "quadratic": 0.88,
+       "each_linear": {
+        "2": 0.835
+       }
+      },
+      "y_whole_state_quadratic": 0.88
+     },
+     "press": {
+      "cube": 6.1,
+      "drawer": 5.8,
+      "window": 6.0,
+      "lock0": 11.6,
+      "lock1": 14.4
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 4,
+     "has": 5,
+     "read": {
+      "cube": 0.9895,
+      "drawer": 0.9849,
+      "window": 0.9885,
+      "lock0": 0.9928,
+      "lock1": 0.9947
+     },
+     "share": {
+      "cube": 88.6,
+      "drawer": 95.8,
+      "window": 88.9,
+      "lock0": 89.3,
+      "lock1": 85.0
+     },
+     "stray": {
+      "cube": 9.9,
+      "drawer": 1.8,
+      "window": 1.9,
+      "lock0": 0.5,
+      "lock1": 2.9
+     },
+     "bad": false,
+     "held_out": 0.9279,
+     "n_factors": 6,
+     "owner": [
+      "drawer",
+      "window",
+      "cube",
+      "cube",
+      "lock1",
+      "lock0"
+     ],
+     "unowned": 0,
+     "n_used": 10,
+     "cube_axes": {
+      "coordinates": [
+       4,
+       6
+      ],
+      "n_factors": 2,
+      "x": {
+       "linear": 0.1,
+       "quadratic": 0.522,
+       "each_linear": {
+        "4": -0.011,
+        "6": 0.086
+       }
+      },
+      "x_whole_state_quadratic": 0.561,
+      "y": {
+       "linear": 0.838,
+       "quadratic": 0.886,
+       "each_linear": {
+        "4": 0.688,
+        "6": 0.582
+       }
+      },
+      "y_whole_state_quadratic": 0.897
+     },
+     "press": {
+      "cube": 8.4,
+      "drawer": 3.6,
+      "window": 3.8,
+      "lock0": 11.3,
+      "lock1": 9.0
+     },
+     "val_has": 5
+    },
+    {
+     "seed": 5,
+     "has": 5,
+     "read": {
+      "cube": 0.9864,
+      "drawer": 0.9637,
+      "window": 0.9931,
+      "lock0": 0.9921,
+      "lock1": 0.981
+     },
+     "share": {
+      "cube": 75.2,
+      "drawer": 96.0,
+      "window": 95.0,
+      "lock0": 87.8,
+      "lock1": 83.1
+     },
+     "stray": {
+      "cube": 6.3,
+      "drawer": 4.0,
+      "window": 1.7,
+      "lock0": 0.4,
+      "lock1": 4.8
+     },
+     "bad": false,
+     "held_out": 0.9268,
+     "n_factors": 5,
+     "owner": [
+      "cube",
+      "lock1",
+      "drawer",
+      "lock0",
+      "window"
+     ],
+     "unowned": 0,
+     "n_used": 11,
+     "cube_axes": {
+      "coordinates": [
+       0
+      ],
+      "n_factors": 1,
+      "x": {
+       "linear": -0.011,
+       "quadratic": 0.271,
+       "each_linear": {
+        "0": -0.011
+       }
+      },
+      "x_whole_state_quadratic": 0.541,
+      "y": {
+       "linear": 0.896,
+       "quadratic": 0.905,
+       "each_linear": {
+        "0": 0.896
+       }
+      },
+      "y_whole_state_quadratic": 0.9
+     },
+     "press": {
+      "cube": 6.2,
+      "drawer": 5.1,
+      "window": 4.4,
+      "lock0": 11.1,
+      "lock1": 11.1
+     },
+     "val_has": 5
+    }
+   ]
+  }
+ },
+ "held_out_at_6_card174": {
+  "0": 0.9311,
+  "1": 0.9544,
+  "2": 0.9893,
+  "bad": [
+   2
+  ]
+ },
+ "cube_x_check": {
+  "A_how_the_cube_moves": {
+   "steps": 20000,
+   "steps_cube_moves_pct": 23.9,
+   "of_which_lifted_pct": 87.3,
+   "path_m_xyz": {
+    "all": [
+     57.3,
+     80.17,
+     244.48
+    ],
+    "lifted": [
+     55.65,
+     78.82,
+     242.68
+    ],
+    "on_table": [
+     1.65,
+     1.35,
+     1.8
+    ]
+   },
+   "pose_change_explains_cube_step": {
+    "lifted": {
+     "n": 4170,
+     "x": 0.962,
+     "y": 0.962,
+     "z": 0.971
+    },
+    "on_table": {
+     "n": 608,
+     "x": -0.013,
+     "y": 0.579,
+     "z": -0.122
+    }
+   },
+   "at_rest_on_table_std_cm": {
+    "x": 4.2,
+    "y": 7.6
+   }
+  },
+  "B_what_the_loss_needs": {
+   "true_moment_within_5": {
+    "nothing_differs_pct": 48.7,
+    "differs_pct": {
+     "cube_x": 14.1,
+     "cube_y": 14.4,
+     "cube_z": 23.6,
+     "drawer": 8.0,
+     "window": 8.8,
+     "lock0": 5.4,
+     "lock1": 5.6
+    },
+    "the_only_one_pct": {
+     "cube_x": 0.06,
+     "cube_y": 0.08,
+     "cube_z": 7.41,
+     "drawer": 5.33,
+     "window": 8.58,
+     "lock0": 5.41,
+     "lock1": 5.6
+    }
+   },
+   "near_pose_6_to_20_steps": {
+    "nothing_differs_pct": 10.4,
+    "differs_pct": {
+     "cube_x": 36.7,
+     "cube_y": 41.3,
+     "cube_z": 34.4,
+     "drawer": 18.2,
+     "window": 18.3,
+     "lock0": 16.0,
+     "lock1": 16.4
+    },
+    "the_only_one_pct": {
+     "cube_x": 0.82,
+     "cube_y": 1.69,
+     "cube_z": 3.21,
+     "drawer": 5.48,
+     "window": 8.14,
+     "lock0": 5.96,
+     "lock1": 6.02
+    }
+   },
+   "other_episodes": {
+    "nothing_differs_pct": 0.1,
+    "differs_pct": {
+     "cube_x": 82.4,
+     "cube_y": 92.1,
+     "cube_z": 49.3,
+     "drawer": 79.6,
+     "window": 81.4,
+     "lock0": 47.2,
+     "lock1": 47.1
+    },
+    "the_only_one_pct": {
+     "cube_x": 0.07,
+     "cube_y": 0.11,
+     "cube_z": 0.01,
+     "drawer": 0.04,
+     "window": 0.13,
+     "lock0": 0.04,
+     "lock1": 0.05
+    }
+   },
+   "near_pose_cube_differs_in": {
+    "x_and_not_y_pct": 6.63,
+    "y_and_not_x_pct": 11.26,
+    "both_pct": 30.08
+   }
+  },
+  "C_what_the_loss_would_gain": {
+   "k6_s0h": {
+    "held_out": 0.9311,
+    "change_cost": 0.1538,
+    "true_x": {
+     "0.25": {
+      "loss_change": -0.0077,
+      "change_cost": 0.0053,
+      "objective_change": -0.0024
+     },
+     "0.5": {
+      "loss_change": -0.0137,
+      "change_cost": 0.0105,
+      "objective_change": -0.0032
+     },
+     "1.0": {
+      "loss_change": -0.0216,
+      "change_cost": 0.021,
+      "objective_change": -0.0005
+     },
+     "2.0": {
+      "loss_change": -0.0247,
+      "change_cost": 0.0421,
+      "objective_change": 0.0174
+     },
+     "4.0": {
+      "loss_change": 0.0004,
+      "change_cost": 0.0841,
+      "objective_change": 0.0845
+     }
+    },
+    "true_y": {
+     "0.25": {
+      "loss_change": -0.0061,
+      "change_cost": 0.0034,
+      "objective_change": -0.0027
+     },
+     "0.5": {
+      "loss_change": -0.0106,
+      "change_cost": 0.0067,
+      "objective_change": -0.0039
+     },
+     "1.0": {
+      "loss_change": -0.0158,
+      "change_cost": 0.0135,
+      "objective_change": -0.0024
+     },
+     "2.0": {
+      "loss_change": -0.0158,
+      "change_cost": 0.0269,
+      "objective_change": 0.0111
+     },
+     "4.0": {
+      "loss_change": 0.0089,
+      "change_cost": 0.0538,
+      "objective_change": 0.0627
+     }
+    },
+    "true_z": {
+     "0.25": {
+      "loss_change": 0.0019,
+      "change_cost": 0.0188,
+      "objective_change": 0.0207
+     },
+     "0.5": {
+      "loss_change": 0.0088,
+      "change_cost": 0.0375,
+      "objective_change": 0.0464
+     },
+     "1.0": {
+      "loss_change": 0.0354,
+      "change_cost": 0.0751,
+      "objective_change": 0.1104
+     },
+     "2.0": {
+      "loss_change": 0.1314,
+      "change_cost": 0.1501,
+      "objective_change": 0.2815
+     },
+     "4.0": {
+      "loss_change": 0.4586,
+      "change_cost": 0.3002,
+      "objective_change": 0.7588
+     }
+    }
+   },
+   "k6_s1h": {
+    "held_out": 0.9544,
+    "change_cost": 0.134,
+    "true_x": {
+     "0.25": {
+      "loss_change": -0.0088,
+      "change_cost": 0.0053,
+      "objective_change": -0.0035
+     },
+     "0.5": {
+      "loss_change": -0.0157,
+      "change_cost": 0.0105,
+      "objective_change": -0.0052
+     },
+     "1.0": {
+      "loss_change": -0.0252,
+      "change_cost": 0.021,
+      "objective_change": -0.0042
+     },
+     "2.0": {
+      "loss_change": -0.0308,
+      "change_cost": 0.0421,
+      "objective_change": 0.0113
+     },
+     "4.0": {
+      "loss_change": -0.0085,
+      "change_cost": 0.0841,
+      "objective_change": 0.0756
+     }
+    },
+    "true_y": {
+     "0.25": {
+      "loss_change": -0.0068,
+      "change_cost": 0.0034,
+      "objective_change": -0.0034
+     },
+     "0.5": {
+      "loss_change": -0.0121,
+      "change_cost": 0.0067,
+      "objective_change": -0.0053
+     },
+     "1.0": {
+      "loss_change": -0.0188,
+      "change_cost": 0.0135,
+      "objective_change": -0.0054
+     },
+     "2.0": {
+      "loss_change": -0.0215,
+      "change_cost": 0.0269,
+      "objective_change": 0.0054
+     },
+     "4.0": {
+      "loss_change": -0.0004,
+      "change_cost": 0.0538,
+      "objective_change": 0.0535
+     }
+    },
+    "true_z": {
+     "0.25": {
+      "loss_change": 0.0014,
+      "change_cost": 0.0188,
+      "objective_change": 0.0202
+     },
+     "0.5": {
+      "loss_change": 0.008,
+      "change_cost": 0.0375,
+      "objective_change": 0.0456
+     },
+     "1.0": {
+      "loss_change": 0.0346,
+      "change_cost": 0.0751,
+      "objective_change": 0.1096
+     },
+     "2.0": {
+      "loss_change": 0.1316,
+      "change_cost": 0.1501,
+      "objective_change": 0.2817
+     },
+     "4.0": {
+      "loss_change": 0.4613,
+      "change_cost": 0.3002,
+      "objective_change": 0.7615
+     }
+    }
+   },
+   "k6_s2h": {
+    "held_out": 0.9893,
+    "change_cost": 0.128,
+    "true_x": {
+     "0.25": {
+      "loss_change": -0.0125,
+      "change_cost": 0.0053,
+      "objective_change": -0.0073
+     },
+     "0.5": {
+      "loss_change": -0.0229,
+      "change_cost": 0.0105,
+      "objective_change": -0.0123
+     },
+     "1.0": {
+      "loss_change": -0.0379,
+      "change_cost": 0.021,
+      "objective_change": -0.0169
+     },
+     "2.0": {
+      "loss_change": -0.0511,
+      "change_cost": 0.0421,
+      "objective_change": -0.009
+     },
+     "4.0": {
+      "loss_change": -0.037,
+      "change_cost": 0.0841,
+      "objective_change": 0.0471
+     }
+    },
+    "true_y": {
+     "0.25": {
+      "loss_change": -0.0117,
+      "change_cost": 0.0034,
+      "objective_change": -0.0083
+     },
+     "0.5": {
+      "loss_change": -0.0207,
+      "change_cost": 0.0067,
+      "objective_change": -0.014
+     },
+     "1.0": {
+      "loss_change": -0.0331,
+      "change_cost": 0.0135,
+      "objective_change": -0.0196
+     },
+     "2.0": {
+      "loss_change": -0.0426,
+      "change_cost": 0.0269,
+      "objective_change": -0.0157
+     },
+     "4.0": {
+      "loss_change": -0.0287,
+      "change_cost": 0.0538,
+      "objective_change": 0.0251
+     }
+    },
+    "true_z": {
+     "0.25": {
+      "loss_change": -0.0019,
+      "change_cost": 0.0188,
+      "objective_change": 0.0168
+     },
+     "0.5": {
+      "loss_change": 0.0019,
+      "change_cost": 0.0375,
+      "objective_change": 0.0394
+     },
+     "1.0": {
+      "loss_change": 0.024,
+      "change_cost": 0.0751,
+      "objective_change": 0.0991
+     },
+     "2.0": {
+      "loss_change": 0.1152,
+      "change_cost": 0.1501,
+      "objective_change": 0.2653
+     },
+     "4.0": {
+      "loss_change": 0.4394,
+      "change_cost": 0.3002,
+      "objective_change": 0.7396
+     }
+    }
+   },
+   "k8_s0h": {
+    "held_out": 0.9584,
+    "change_cost": 0.1398,
+    "true_x": {
+     "0.25": {
+      "loss_change": -0.0083,
+      "change_cost": 0.0053,
+      "objective_change": -0.003
+     },
+     "0.5": {
+      "loss_change": -0.0149,
+      "change_cost": 0.0105,
+      "objective_change": -0.0044
+     },
+     "1.0": {
+      "loss_change": -0.0237,
+      "change_cost": 0.021,
+      "objective_change": -0.0027
+     },
+     "2.0": {
+      "loss_change": -0.0282,
+      "change_cost": 0.0421,
+      "objective_change": 0.0139
+     },
+     "4.0": {
+      "loss_change": -0.0048,
+      "change_cost": 0.0841,
+      "objective_change": 0.0794
+     }
+    },
+    "true_y": {
+     "0.25": {
+      "loss_change": -0.0068,
+      "change_cost": 0.0034,
+      "objective_change": -0.0034
+     },
+     "0.5": {
+      "loss_change": -0.0118,
+      "change_cost": 0.0067,
+      "objective_change": -0.0051
+     },
+     "1.0": {
+      "loss_change": -0.0181,
+      "change_cost": 0.0135,
+      "objective_change": -0.0047
+     },
+     "2.0": {
+      "loss_change": -0.0196,
+      "change_cost": 0.0269,
+      "objective_change": 0.0073
+     },
+     "4.0": {
+      "loss_change": 0.0033,
+      "change_cost": 0.0538,
+      "objective_change": 0.0571
+     }
+    },
+    "true_z": {
+     "0.25": {
+      "loss_change": 0.0008,
+      "change_cost": 0.0188,
+      "objective_change": 0.0196
+     },
+     "0.5": {
+      "loss_change": 0.0068,
+      "change_cost": 0.0375,
+      "objective_change": 0.0443
+     },
+     "1.0": {
+      "loss_change": 0.0321,
+      "change_cost": 0.0751,
+      "objective_change": 0.1071
+     },
+     "2.0": {
+      "loss_change": 0.1266,
+      "change_cost": 0.1501,
+      "objective_change": 0.2768
+     },
+     "4.0": {
+      "loss_change": 0.4531,
+      "change_cost": 0.3002,
+      "objective_change": 0.7534
+     }
+    }
+   },
+   "k12_s0h": {
+    "held_out": 0.9343,
+    "change_cost": 0.1449,
+    "true_x": {
+     "0.25": {
+      "loss_change": -0.007,
+      "change_cost": 0.0053,
+      "objective_change": -0.0017
+     },
+     "0.5": {
+      "loss_change": -0.0124,
+      "change_cost": 0.0105,
+      "objective_change": -0.0019
+     },
+     "1.0": {
+      "loss_change": -0.0194,
+      "change_cost": 0.021,
+      "objective_change": 0.0016
+     },
+     "2.0": {
+      "loss_change": -0.0215,
+      "change_cost": 0.0421,
+      "objective_change": 0.0205
+     },
+     "4.0": {
+      "loss_change": 0.004,
+      "change_cost": 0.0841,
+      "objective_change": 0.0881
+     }
+    },
+    "true_y": {
+     "0.25": {
+      "loss_change": -0.0062,
+      "change_cost": 0.0034,
+      "objective_change": -0.0028
+     },
+     "0.5": {
+      "loss_change": -0.0106,
+      "change_cost": 0.0067,
+      "objective_change": -0.0039
+     },
+     "1.0": {
+      "loss_change": -0.0156,
+      "change_cost": 0.0135,
+      "objective_change": -0.0022
+     },
+     "2.0": {
+      "loss_change": -0.0153,
+      "change_cost": 0.0269,
+      "objective_change": 0.0117
+     },
+     "4.0": {
+      "loss_change": 0.0098,
+      "change_cost": 0.0538,
+      "objective_change": 0.0636
+     }
+    },
+    "true_z": {
+     "0.25": {
+      "loss_change": 0.0021,
+      "change_cost": 0.0188,
+      "objective_change": 0.0208
+     },
+     "0.5": {
+      "loss_change": 0.0092,
+      "change_cost": 0.0375,
+      "objective_change": 0.0467
+     },
+     "1.0": {
+      "loss_change": 0.0363,
+      "change_cost": 0.0751,
+      "objective_change": 0.1113
+     },
+     "2.0": {
+      "loss_change": 0.1339,
+      "change_cost": 0.1501,
+      "objective_change": 0.284
+     },
+     "4.0": {
+      "loss_change": 0.4656,
+      "change_cost": 0.3002,
+      "objective_change": 0.7659
+     }
+    }
+   }
+  }
+ },
+ "memory": {
+  "fit_peak_gpu_gb": [
+   6.71,
+   6.72
+  ],
+  "fit_seconds": [
+   218,
+   230
+  ],
+  "scoring_peak_gpu_gb": 0.85
+ }
+}
