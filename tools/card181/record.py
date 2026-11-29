@@ -21,6 +21,7 @@ OUT = ROOT / "runs" / "181"
 arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sys.argv[i] == k), d)
 T, N, SEED0 = int(arg("--steps", 600)), int(arg("--episodes", 140)), int(arg("--seed0", 181000))
 EPS, WORKERS, NAME = float(arg("--eps", 0.15)), int(arg("--workers", 8)), arg("--name", "play")
+POKE = int(arg("--poke", 0))        # card 183: per episode, this many `do` on stone before a wood pickaxe is held (half as many on coal, and on iron before a stone pickaxe)
 NOOP, LEFT, RIGHT, UP, DOWN, DO, SLEEP, P_STONE, P_TABLE, P_FURN, P_PLANT = range(11)
 MAKE = dict(wood_pickaxe=11, stone_pickaxe=12, iron_pickaxe=13, wood_sword=14, stone_sword=15, iron_sword=16)
 MOVE = {(-1, 0): LEFT, (1, 0): RIGHT, (0, -1): UP, (0, 1): DOWN}
@@ -34,6 +35,7 @@ class Explorer:
     wood -> table -> wood tools -> stone -> stone tools -> furnace -> coal, iron -> iron pickaxe -> diamond."""
 
     def __init__(self, env, rng):
+        self.poke = dict(stone=POKE, coal=POKE // 2, iron=POKE // 2)
         from crafter import constants as C
         self.e, self.rng, self.C = env, rng, C
         self.w, self.p = env._world, env._player
@@ -302,6 +304,12 @@ class Explorer:
                 return a
         if inv["energy"] <= 1:
             return SLEEP
+        for mat, tool in (("stone", "wood_pickaxe"), ("coal", "wood_pickaxe"), ("iron", "stone_pickaxe")):
+            if self.poke[mat] > 0 and not inv[tool]:       # card 183: tries the script would never make
+                a = self.use(mat=mat)
+                if a is not None:
+                    self.poke[mat] -= a == DO
+                    return a
         if self.walk_to is not None:
             self.walk_left -= 1
             tgt = self.walk_to

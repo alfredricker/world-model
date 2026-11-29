@@ -1,0 +1,340 @@
+{
+ "card": "184.1",
+ "verdict": "pass",
+ "criteria": {
+  "stone_pickaxe": "pass",
+  "added_conditions_true": "pass",
+  "no_loss_elsewhere": "pass"
+ },
+ "data_check": {
+  "make_stone_pickaxe_seeds_0_1": {
+   "successes": 48,
+   "unexplained_failures": 14,
+   "slot_outside_success_tokens": {
+    "wood": 8,
+    "stone": 7,
+    "food": 4
+   }
+  }
+ },
+ "gate": {
+  "decision": "go",
+  "damaged_oracle": {
+   "block": "0 of 8",
+   "contrast": "8 of 8",
+   "steps": 64.0
+  },
+  "learned_seed0": {
+   "block": "0 of 8",
+   "contrast": "8 of 8"
+  }
+ },
+ "arms": {
+  "card184": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 109.74,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": null,
+    "plan_ms": {
+     "mean": 0.09638436235561569,
+     "worst": 2.148216999557917
+    }
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 108.24,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": null,
+    "plan_ms": {
+     "mean": 0.10023505283564839,
+     "worst": 2.586505000181205
+    }
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 33.0,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": null,
+    "plan_ms": {
+     "mean": 0.12055438005969706,
+     "worst": 2.573375000793021
+    }
+   }
+  ],
+  "contrast": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 36.74,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 53.96
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 50,
+     "true_requirement": 50,
+     "episodes_with": 25,
+     "by": {
+      "make_stone_pickaxe: stone": 25,
+      "make_stone_pickaxe: wood": 25
+     }
+    },
+    "plan_ms": {
+     "mean": 0.11122764243123645,
+     "worst": 2.318558999832021
+    }
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 36.64,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 53.76
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 50,
+     "true_requirement": 50,
+     "episodes_with": 25,
+     "by": {
+      "make_stone_pickaxe: stone": 25,
+      "make_stone_pickaxe: wood": 25
+     }
+    },
+    "plan_ms": {
+     "mean": 0.1107991426829962,
+     "worst": 2.340488000299956
+    }
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 33.48,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 47.44
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 0,
+     "true_requirement": 0,
+     "episodes_with": 0,
+     "by": {}
+    },
+    "plan_ms": {
+     "mean": 0.11898693932648607,
+     "worst": 2.612707000480441
+    }
+   }
+  ],
+  "random": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.96,
+      "steps": 37.2,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 55.333333333333336
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 49,
+     "true_requirement": 49,
+     "episodes_with": 25,
+     "by": {
+      "make_stone_pickaxe: stone": 25,
+      "make_stone_pickaxe: wood": 24
+     }
+    },
+    "plan_ms": {
+     "mean": 0.1148388793687399,
+     "worst": 2.454245000080846
+    }
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.96,
+      "steps": 35.98,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 52.791666666666664
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 49,
+     "true_requirement": 49,
+     "episodes_with": 25,
+     "by": {
+      "make_stone_pickaxe: stone": 25,
+      "make_stone_pickaxe: wood": 24
+     }
+    },
+    "plan_ms": {
+     "mean": 0.11462887177069722,
+     "worst": 2.287766999870655
+    }
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 33.04,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 46.56
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "revisions": {
+     "n": 0,
+     "true_requirement": 0,
+     "episodes_with": 0,
+     "by": {}
+    },
+    "plan_ms": {
+     "mean": 0.12976938140874944,
+     "worst": 2.6730330000646063
+    }
+   }
+  ]
+ }
+}

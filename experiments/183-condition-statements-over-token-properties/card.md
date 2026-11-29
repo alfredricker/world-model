@@ -3,8 +3,8 @@ id: "183"
 title: learned if-X-then-Y condition statements over token properties — existential queries on (p, z, t) memory replacing fixed slots
 rung: 4
 serves: [P12, P3, P19, P6]
-status: draft
-verdict:
+status: done
+verdict: fail
 arch_version: og6
 date: 2026-11-29
 ---
@@ -73,6 +73,7 @@ Done 2026-11-29 on card 181's 100 learning episodes (`tools/card183/datacheck.py
 - **Seven interactions meet the count bar** (the card asks for six): the two placements and four makes above, and place_stone. They cover a body condition alone (place_table: wood), a body condition with a nearby table (the four makes) and two body conditions with a table (the stone tools).
 - **The card's own example cannot be tested on this data: "collect_stone needs a wood pickaxe".** The script never faces stone without a pickaxe and the random 15% of actions did not either: 0 failed tries in 1,081. A contrast over memory can find "`do` gives stone only when a stone-like token is in front" (there are thousands of `do` on other things) and must leave the pickaxe as untested, which the card's last paragraph already expects. Finding it needs tries the script does not make: either a supplementary recording that walks to stone before the tools are made, or the learner's own experiments (P15, card 184).
 - **Iron is out of reach** in 900 steps: 0 iron pickaxes in 100 learning episodes, 1 in 40 test episodes.
+- **Supplementary recording (the user's choice, 2026-11-29, after a review recommended it over scoring the condition "untested").** `runs/181/poke.npz` (24 learning episodes, 7,699 steps) and `poke_test.npz` (12 test episodes, 3,345 steps): the same script, but before it holds a wood pickaxe it walks to stone and presses `do` up to 8 times, and up to 4 times each on coal and on iron (`record.py --poke 8`). In the learning episodes that gives 269 tries on stone (75 successes, 194 failed), 96 failed tries on coal and 97 on iron. Cards 181 and 182 do not use these files.
 - This install's rules differ from the published ones (card 181): a table costs 2 wood, a furnace 4 stone, and neither furnace nor iron tools need what the card's title examples assume. The truth the statements are scored against is `crafter/data.yaml` as installed.
 
 ## 5. Feasibility gate
@@ -83,9 +84,21 @@ Done 2026-11-29 on card 181's 100 learning episodes (`tools/card183/datacheck.py
   1. Upper bound on true IDs achieves $\ge 0.95$ precision and recall on the 3 core statements.
   2. On Card 181's label-free `z` tokens, the learned property queries `q(z)` retrieve the true required object class (`tree`, `table`, `stone`) at $\ge 0.85$ AUROC on held-out episodes, beating the action-only baseline by at least 20 points on predicting whether the action succeeds.
 
-Result of the gate, before the main run:
+Result of the gate, before the main run (2026-11-29, seed 0, `tools/card183/learn.py`): **go.**
+
+1. **Upper bound, true classes and counts as tokens:** on the three core statements all 5 conditions are found and all are right (precision 1.0, recall 1.0; bar 0.95): `collect_wood` needs a tree in front; `collect_stone` needs stone in front and a wood pickaxe; `make_wood_pickaxe` needs a table within one cell and wood.
+2. **Label-free tokens:** the same 5 of 5. The property found for tree, stone and table retrieves that class among the tokens card 182's memory holds at 1.00 AUROC (bar 0.85), and the three statements predict success on the test tries at 1.00 balanced accuracy against 0.50 for the action alone (bar: 20 points above).
+
+The learner's form was debugged with the test episodes in view (the upper-bound arm and seed 0): two earlier forms were dropped because they missed conditions that the true-token arm should find. No threshold was tuned on a test score.
 
 ## 6. Success criteria and prediction
+
+**Pinned after the data check and the gate (the one change this card allows), before the three-seed run.**
+- *An effect* is a set of token changes (a body slot's token, or the token of the cell in front) that one action makes at least five times as often as the other actions do, grouped when they happen together; it needs 30 occurrences. The scorer names an effect by the Crafter counter it overlaps (0.7 or more).
+- *Declared, given to the learner:* the facing direction (part of the pose), which token is which body slot, "asleep", and for the spoiler a pain signal (the health count falling).
+- *A condition is right* if, on the test tries of its action, it agrees at 0.9 balanced accuracy with one of Crafter's conditions for that interaction (read from the installed `data.yaml`, plus "a count stops at 9").
+- *Recall is over conditions the data can show:* those for which at least 5 learning tries lack the condition while Crafter's others hold. A condition with no such tries cannot be found by contrast and must be left out, not guessed.
+- *Criterion 3's core statements* are the seven with 100 or more successes (`collect_wood`, `collect_drink`, `collect_stone`, `place_stone`, `place_table`, `make_wood_pickaxe`, `make_wood_sword`); the effects themselves are found on all the data, and the tries are then cut down.
 
 Three seeds on Card 181's 100 train / 40 held-out test episodes, evaluated across all Crafter interactions meeting the Section 4 count bar (at least 6 distinct skills/effects, including multi-condition crafting and at least 1 spoiler).
 
@@ -101,4 +114,34 @@ Reported without a bar: discovered spoilers (mob damage conditions) and their fa
 
 ## 7. Result
 
+**Fail: 1 of 3 criteria passes; the other two miss in one seed of three.** Three seeds (card 181's encoders, retrained without the simulator's daylight), learning on 124 episodes (78,022 steps), scored on 52 test episodes (28,345 steps); `runs/183/learn_z_full_s*.json`. Each run 150–165 s, peaks 5.9 GB of RAM and 4.2 GB of GPU memory, capped at 8 GB and half the GPU.
+
+The learner finds 11 statements that match one of Crafter's interactions (the seven of section 4, and `collect_wood`, `collect_stone`, `collect_drink`, `eat_cow`).
+
+| Measure | Seeds 0, 1, 2 | Upper bound (true tokens) | Bar |
+|---|---|---|---|
+| Conditions learned that are right (precision) | 19 of 20, 20 of 21, 20 of 21: **0.95, 0.95, 0.95** | 19 of 21: 0.90 | 0.90 |
+| Crafter's conditions found, of 22 the data can show (recall) | 19, 20, 20: **0.86, 0.91, 0.91** | 19: 0.86 | 0.90 |
+| Predicting success on test tries, balanced, mean over statements | **0.988, 0.996, 0.986** (lowest statement 0.90) | 0.996 | 0.90; action alone 0.50 |
+| Retrieving the right class among the memory's tokens, AUROC | lowest **0.96, 0.98, 0.97** | | 0.90 |
+| F1 on the seven core statements at 10 successes | 0.79, 0.80, 0.80 | | |
+| at 30 successes | **0.95, 0.82, 0.63** | | 0.80 |
+| at 100 successes | 0.96, 0.86, 0.91 | | |
+| at 300 successes (five statements have that many) | 0.93, 1.00, 1.00 | | |
+
+1. **Statement accuracy: fail, narrowly.** Precision passes in every seed; recall is under 0.90 in seed 0. The upper bound on true tokens does no better (0.90 and 0.86), so the limit is the learner on few tries, not the tokens. What is missed is the same in every arm: the stone tools (48 and 40 successes) and, in two seeds, the free ground in front of a furnace (77 successes).
+2. **Generalisation to new layouts: pass.** Every statement predicts success on the test episodes at 0.90 or better, 40 points or more above the action alone, and every world property retrieves its class from card 182's memory at 0.96 AUROC or better.
+3. **Few shots: fail in one seed.** At 30 successes the core statements reach F1 0.95, 0.82 and 0.63.
+
+**The card's own example is found.** With the supplementary recording, `collect_stone` needs a stone-like token in front and a property of the wood-pickaxe slot's token, in every seed. Without it (seed 0), the statement is "stone in front" alone and the pickaxe is left out, as it should be: no try lacks it.
+
+**A statement can predict well and still be wrong.** In seeds 0 and 1 `make_stone_pickaxe` is "a table within one cell, and a wood pickaxe held": on recorded tries that predicts success at 0.99, because whoever holds stone holds the pickaxe that mined it. No try in the data holds stone without the pickaxe, so contrast cannot separate the two. [Card 184](../184-backward-chaining-over-token-memory/card.md) shows the cost: an agent chaining on that statement never makes a stone pickaxe.
+
+Reported without a bar:
+- **Effects that match no interaction:** 5 or 6 a seed. Four or five are `do` changing the cell in front where a zombie is (hits that do not yet defeat it). One is spurious: waiting (`noop`) "makes" the drink count fall, because the script waits in its shelter at night, when drink is low.
+- **Spoiler:** given a pain signal, the best query is "a token with property q within two cells". On the test episodes it holds on 93–95% of the 387 hurt steps and on 30% of the others; when it holds and the body is hurt, its best token is a zombie (255–267) or an arrow (90–108). A skeleton is named once: the arrow, not its source, is what is near.
+- Learning takes about 60 s for all statements; a statement is one or two linear scorers.
+
 ## 8. Decision
+
+**Keep.** The statement learner (effects from lifted token changes; conditions by contrast in focal sets, each a linear property of a token) goes to card 184 as built. Its limit is stated: with under about 50 successes, or where two conditions never vary apart in the data, it finds a proxy. The remedy is tries the script does not make, which is the learner's own experiments (P15), not a change to the contrast.

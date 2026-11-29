@@ -1,0 +1,408 @@
+{
+ "card": "184",
+ "verdict": "fail",
+ "criteria": {
+  "memory_decides": "pass",
+  "chains": "fail (stone pickaxe 0% in seeds 0 and 1: card 183's statement)",
+  "drift_and_spoilers": "untested: family 4 dropped at the gate"
+ },
+ "gate": {
+  "decision": "go for families 1-3; family 4 dropped",
+  "oracle_15": [
+   1.0,
+   0.933,
+   1.0
+  ],
+  "family4_oracle_hurt_at_near_tree": "0 of 16",
+  "plan_ms": 0.11
+ },
+ "arms": {
+  "oracle": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 32.7,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.11167021009793515,
+     "worst": 2.311811000254238
+    },
+    "seconds": 12.776343822479248,
+    "peak_ram_gb": 0.968712
+   }
+  ],
+  "full": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 109.74,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.09638436235561569,
+     "worst": 2.148216999557917
+    },
+    "seconds": 13.861056327819824,
+    "peak_ram_gb": 0.970748
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 108.24,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.10023505283564839,
+     "worst": 2.586505000181205
+    },
+    "seconds": 14.031237602233887,
+    "peak_ram_gb": 0.971292
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 33.0,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.12055438005969706,
+     "worst": 2.573375000793021
+    },
+    "seconds": 13.092150688171387,
+    "peak_ram_gb": 0.970476
+   }
+  ],
+  "memoryless": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 0.56,
+      "steps": 11.02,
+      "first_move_toward_table": 0.54
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 106.02,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 0.72,
+      "steps": 14.74
+     }
+    },
+    "plan_ms": {
+     "mean": 0.12258857159073704,
+     "worst": 2.3370380004053004
+    },
+    "seconds": 13.941924333572388,
+    "peak_ram_gb": 0.971068
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 0.56,
+      "steps": 11.02,
+      "first_move_toward_table": 0.54
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 113.24,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 0.72,
+      "steps": 14.74
+     }
+    },
+    "plan_ms": {
+     "mean": 0.12314466194078799,
+     "worst": 2.429944000141404
+    },
+    "seconds": 13.829318046569824,
+    "peak_ram_gb": 0.969936
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 0.56,
+      "steps": 11.02,
+      "first_move_toward_table": 0.54
+     },
+     "2": {
+      "n": 50,
+      "success": 0.96,
+      "steps": 34.92,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96
+     },
+     "3": {
+      "n": 50,
+      "success": 0.72,
+      "steps": 14.74
+     }
+    },
+    "plan_ms": {
+     "mean": 0.14531563137560843,
+     "worst": 2.3432690004483447
+    },
+    "seconds": 13.04011344909668,
+    "peak_ram_gb": 0.969784
+   }
+  ],
+  "nodrift": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 108.22,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.09782427483130071,
+     "worst": 2.260531000501942
+    },
+    "seconds": 14.107379913330078,
+    "peak_ram_gb": 0.970816
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 104.7,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.09802564789353306,
+     "worst": 1.1282450004728162
+    },
+    "seconds": 13.71558928489685,
+    "peak_ram_gb": 0.9702
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.98,
+      "steps": 33.0,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.11963351946525554,
+     "worst": 2.667427999767824
+    },
+    "seconds": 12.991882085800171,
+    "peak_ram_gb": 0.970864
+   }
+  ],
+  "backonly": [
+   {
+    "seed": 0,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 96.48,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 0.0,
+      "steps": 17.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.06537006212070211,
+     "worst": 2.6843340001505567
+    },
+    "seconds": 13.932167768478394,
+    "peak_ram_gb": 0.971524
+   },
+   {
+    "seed": 1,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.48,
+      "steps": 101.5,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.0
+     },
+     "3": {
+      "n": 50,
+      "success": 0.0,
+      "steps": 17.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.06582452358254003,
+     "worst": 2.530715999455424
+    },
+    "seconds": 13.951029062271118,
+    "peak_ram_gb": 0.971596
+   },
+   {
+    "seed": 2,
+    "families": {
+     "1": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 8.0,
+      "first_move_toward_table": 1.0
+     },
+     "2": {
+      "n": 50,
+      "success": 0.96,
+      "steps": 33.78,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96
+     },
+     "3": {
+      "n": 50,
+      "success": 1.0,
+      "steps": 13.64
+     }
+    },
+    "plan_ms": {
+     "mean": 0.08437604999724467,
+     "worst": 0.9257109995814972
+    },
+    "seconds": 13.120234251022339,
+    "peak_ram_gb": 0.970124
+   }
+  ]
+ }
+}

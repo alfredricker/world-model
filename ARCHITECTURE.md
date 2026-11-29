@@ -1,12 +1,81 @@
 ---
-arch_version: og6
+arch_version: cr1
 ---
 
 # Architecture
 
-Two lines of versions exist (the user, 2026-11-11): numbers 1–27 are
-the MiniGrid agent; **og1, og2, …** are the OGBench agent, which shares
-no code with it.
+Three lines of versions exist: numbers 1–27 are the MiniGrid agent;
+**og1–og6** are the OGBench agent (the user, 2026-11-11); **cr1, …**
+are the Crafter agent over open `(p, z, t)` tokens (the user,
+2026-11-29). The three share no code.
+
+Version cr1 (cards [181](experiments/181-crafter-perception-and-belief-test-bed/card.md),
+[182.1](experiments/182.1-a-head-trained-on-both-tokens/card.md),
+[183](experiments/183-condition-statements-over-token-properties/card.md),
+[184](experiments/184-backward-chaining-over-token-memory/card.md) and
+[184.1](experiments/184.1-statements-revised-by-the-agents-own-tries/card.md);
+2026-11-29, adopted by the user; portability tests paused) is the
+first agent that acts in Crafter from label-free tokens. Nothing in
+its planner, memory or statements names a class, an item, a count or
+a rule of Crafter. Cards 182, 183 and 184 each failed criteria; what
+is adopted is the stack as it stands after 184.1, with the limits
+below.
+- **Tokens** (card 181): each of the 62 view tiles and the 18
+  inventory tiles goes through one small network (three layers, 64
+  numbers out, unit length), trained with no labels and no decoder:
+  the pose says which tile of another frame is the same world cell,
+  that tile is the positive and every other tile of both frames a
+  negative; a tile is tied across frames only where nothing shows it
+  changed. A token is `(p, z, t)`: a world cell or body slot, the
+  vector, the step. Weights `runs/181/enc_b_s{0,1,2}.pt`.
+- **Memory** (cards 182, 182.1): per world cell, the last calm token
+  and the last token of any clarity, each written when two looks in a
+  row agree. Calm is a small change of the cell's pixels from the step
+  before; "agree" is a distance under a cut found from the tokens. A
+  head trained on the memory's own re-observations gives the belief
+  that a remembered token is still there. `tools/card182/mem.py`,
+  `runs/182/head_b_s*.pt`.
+- **Statements** (card 183): an effect is a set of token changes one
+  action makes at least five times as often as the others. Its
+  conditions are found by contrast between its successes and failed
+  tries in focal sets: each is a linear property of one body slot's
+  token, or "a token with the property exists" in front, within one
+  cell or within two. `tools/card183/learn.py`,
+  `runs/183/statements_z_s*.pt`.
+- **Planner** (card 184): the goal is a body slot and the tokens it
+  may show. The agent chains backward from a statement that produces
+  the goal: the first unmet condition decides the next move; a world
+  condition is looked for in the view and then in the memory (belief
+  over distance), or made by a statement whose effect produces it, or
+  explored for. Before any move the chain is run forward on the body
+  tokens, one statement at a time, and what a later statement will
+  lack is produced first. `tools/card184/agent.py`.
+- **Revision** (card 184.1): a statement that fires twice with its
+  conditions met and no effect gets a new condition: a body slot
+  whose token was never seen at its recorded successes and that a
+  known statement can change. The next try tests it.
+- **Results** (three seeds, 50 episodes a family, against the same
+  planner on true classes and counts): a pickaxe at a remembered
+  table 100% (without memory 56%; oracle 100%); wood pickaxe from a
+  fresh start 96% (96%); stone pickaxe 100% in each seed (100%), in 54
+  steps against 47; two wood for a table and a pickaxe 100% (100%;
+  without the forward pass 0% in two seeds). Planning 0.11 ms a
+  decision. Statements: precision 0.95, recall 0.86–0.91. Static
+  kinds remembered across a night: 87–93%.
+- **Given, not learned:** the pose with its facing; "asleep"; which
+  token is which body slot; walking to a chosen cell on the true map;
+  the goal as a slot and example tokens; a pain signal (for the
+  spoiler query, which the planner does not yet use to effect).
+  Exploring is a walk to a random cell.
+- **Known limits:** tokens written in the dark are misread (card
+  182.1). No belief about a creature beyond its cell, so drift and
+  spoilers are untested (card 184's fourth family). A condition that
+  is too strict is never revised; world conditions are not suspected;
+  revisions last one episode. Statements with under about 50
+  successes come out as proxies before revision. Nothing keeps the
+  agent alive: episodes were short and by day. The learning data is
+  scripted play with 15% random actions and a supplementary recording
+  of failed tries on stone (C3).
 
 Version og6 ([card 179](experiments/179-shut-by-two-clusters-and-a-cut-for-distant-frames/card.md),
 2026-11-29, adopted by the user at a stated loss; portability tests
@@ -1075,3 +1144,4 @@ At every step:
 | og4 | 2026-11-11 | 130 | og3 plus version 27's own-tries rule: a failed touch is not recalled again in the episode; the agent's own success counts choose among the 10 best matches. Tasks 1–3: 100, 86, 82%; five-task mean 53.6%. |
 | og5 | 2026-11-27 | 168, 169 | og4's four scene readings replaced by one consequence-trained network (`SceneWNet`), and `know.npz` with the one-step rule replaced by a search over chains of touches through it; five-task mean 90.5% against 53.6%. Two components at once, adopted by the user; portability tests paused |
 | og6 | 2026-11-29 | 179 | og5 with the scene model's fixture targets read from a label-free 12-coordinate state (cards 173–176) in place of five patch rules and the hand-set bands for "shut"; planner unchanged. Five-task mean 90.4% against og5's 90.4% on the same episodes; reading test 93.0% against 94.9%, one cell 5.7 points under. Card verdict fail (2 of 3); adopted by the user at the stated loss; portability tests paused |
+| cr1 | 2026-11-29 | 181–184.1 | First Crafter agent over label-free `(p, z, t)` tokens: a tile encoder tied by the pose, a two-token memory per world cell with a learned persistence head, statements by contrast over token properties, backward chaining with a forward pass on body tokens, and statements revised by the agent's own tries. Remembered table 100% (56% without memory); wood pickaxe 96%, stone pickaxe 100% in three seeds (oracle 96%, 100%). Cards 182, 183 and 184 failed criteria; adopted by the user after 184.1 passed; portability tests paused |

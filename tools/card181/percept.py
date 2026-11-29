@@ -28,6 +28,7 @@ VAL = "--val" in sys.argv                               # choose settings on lea
 LIGHT_SHARE, ALIGN = float(arg("--lightshare", 0.0)), float(arg("--align", 0.0))
 CSAT, WARM, FAR = float(arg("--c", 0.5)), int(arg("--warm", 0)), float(arg("--far", 0.0))
 CTX, FILT = "--ctx" in sys.argv, arg("--filter", "both")
+PAIR, ETAG = arg("--pair", "light"), arg("--tag", "")     # --pair bright: no simulator daylight in the sampler (card 182.1)
 dev = "cuda"
 torch.cuda.set_per_process_memory_fraction(0.5)
 torch.manual_seed(SEED); np.random.seed(SEED)
@@ -107,6 +108,15 @@ def train(D, tok):
     vol = moved_flags(D, tok, tab)
     print(f"tiles flagged as changing between neighbouring steps: {float(vol.float().mean()):.4f}", flush=True)
     ep, pos, light = D["ep"], D["pos"].astype(int), D["light"]
+    if PAIR in ("bright", "sat"):                       # a measure of the frame itself, scaled to 0-1 by its 1st and 99th percentiles:
+        if PAIR == "bright":                            # its mean pixel value, or its mean colour saturation (night is grey)
+            br = D["obs"][:, :49, :63].reshape(len(ep), -1).mean(1)
+        else:
+            br = np.concatenate([(D["obs"][i:i + 4000, :49, :63].max(-1).astype(np.float32) - D["obs"][i:i + 4000, :49, :63].min(-1)).mean((1, 2))
+                                 for i in range(0, len(ep), 4000)])
+        lo, hi = np.percentile(br, 1), np.percentile(br, 99)
+        light = np.clip((br - lo) / (hi - lo), 0, 1)
+        print(f"sampler uses the frame's own {PAIR} measure; correlation with the simulator's daylight {np.corrcoef(light, D['light'])[0, 1]:.3f}", flush=True)
     n = len(ep)
     hud_pos = torch.arange(62, 80, device=dev)
     rows = torch.arange(BATCH, device=dev)[:, None].expand(BATCH, 80)
@@ -277,7 +287,7 @@ if __name__ == "__main__":
         res["loss"] = log
         res["train_seconds"] = time.time() - t0
         if not VAL:
-            torch.save(enc.state_dict(), K.RUNS / f"enc_s{SEED}.pt")
+            torch.save(enc.state_dict(), K.RUNS / f"enc{ETAG}_s{SEED}.pt")
         Ztr, Zte = embed(enc, ttr), embed(enc, tte)
     else:                                               # raw pixels, no encoder
         Ztr, Zte = ttr, tte

@@ -20,12 +20,12 @@ RC = np.argwhere(M62)
 DIM = 64
 
 
-def encode(D, seed):
+def encode(D, seed, tag=""):
     """(n, 62, 64) float32 tokens of the world tiles and (n, 18, 64) of the inventory slots, from card 181's encoder."""
     sys.argv = [sys.argv[0]]
     import percept as P
     enc = P.Enc().to(dev)
-    enc.load_state_dict(torch.load(K.RUNS / f"enc_s{seed}.pt"))
+    enc.load_state_dict(torch.load(K.RUNS / f"enc{tag}_s{seed}.pt"))
     Z = P.embed(enc, P.tokens(D)).cpu().numpy()
     return Z[:, :62], Z[:, 62:]
 
@@ -188,6 +188,79 @@ def run2(D, Z, tau, calm, ret=None, see=None):
             zl[1, xs[ok], ys[ok]] = z[ok]; tl[1, xs[ok], ys[ok]] = t; cl[1, xs[ok], ys[ok]] = c[ok]
             zp[xs, ys] = z; tp[xs, ys] = t
         cells.append(int((tl[1] > NEG // 2).sum()))
+    cat = lambda d: {k: (np.concatenate(v) if v else np.zeros(0)) for k, v in d.items()}
+    P, Q = cat(P), cat(Q)
+    Q["cells_per_episode"] = np.array(cells)
+    return P, Q
+
+
+def run3(D, Z, tau, calm, ret=None, see=None, keep=False, avg=False, dump=None):
+    """Card 182.1: the same two-slot memory as run2, but pairs and queries carry both slots. The slot a query reports
+    ("last seen") is the calm one where it exists, else the other.
+    pairs: every calm, agreeing look at a cell whose reported slot is two or more steps old.
+    keep=True: a look that agrees with the slot's token (distance under tau) renews its time and leaves the token.
+    avg=True: a look that agrees with the slot's token is averaged into it (the mean of the looks so far, renormalised)."""
+    P = {k: [] for k in "zc dtc hc za dta zn rep_cls now_cls t".split()}
+    Q = {k: [] for k in "zc dtc hc za dta ha i calm_cls any_cls".split()}
+    cls62 = D["cls"][:, M62]
+    rmap = None
+    if ret is not None:
+        rmap = -np.ones((len(Z), 7, 9), np.int64)
+        rmap[ret["t"], ret["r"], ret["c"]] = np.arange(len(ret["t"]))
+        rmap = rmap[:, M62]
+    NEG = -10 ** 6
+    cells = []
+    for a, b in episodes(D):
+        tl = np.full((2, 64, 64), NEG, np.int64)        # [calm, any]
+        zl = np.zeros((2, 64, 64, DIM), np.float32)
+        cl = np.zeros((2, 64, 64), np.int8)
+        tp = np.full((64, 64), NEG, np.int64)
+        zp = np.zeros((64, 64, DIM), np.float32)
+        acc = np.zeros((2, 64, 64, DIM), np.float32)    # avg: the sum of the looks behind each token
+        for t in range(a, b):
+            x = D["pos"][t, 0] - 4 + RC[:, 1]
+            y = D["pos"][t, 1] - 3 + RC[:, 0]
+            inb = (x >= 0) & (x < 64) & (y >= 0) & (y < 64)
+            xs, ys, z, c = x[inb], y[inb], Z[t][inb], cls62[t][inb]
+            if rmap is not None:
+                q = rmap[t][inb]
+                m = q >= 0
+                if m.any():
+                    u, v = xs[m], ys[m]
+                    Q["zc"].append(zl[0, u, v]); Q["dtc"].append(t - tl[0, u, v]); Q["hc"].append(tl[0, u, v] > NEG // 2)
+                    Q["za"].append(zl[1, u, v]); Q["dta"].append(t - tl[1, u, v]); Q["ha"].append(tl[1, u, v] > NEG // 2)
+                    Q["i"].append(q[m]); Q["calm_cls"].append(cl[0, u, v]); Q["any_cls"].append(cl[1, u, v])
+            if see is not None and not see[t]:          # asleep: nothing is looked at
+                continue
+            ok = (tp[xs, ys] == t - 1) & (np.linalg.norm(z - zp[xs, ys], axis=-1) < tau)
+            okc = ok & calm[t][inb]
+            hc, ha = tl[0, xs, ys] > NEG // 2, tl[1, xs, ys] > NEG // 2
+            age = np.where(hc, t - tl[0, xs, ys], t - tl[1, xs, ys])
+            new = okc & ha & (age >= 2)
+            if new.any():
+                u, v = xs[new], ys[new]
+                P["zc"].append(zl[0, u, v]); P["dtc"].append(t - tl[0, u, v]); P["hc"].append(hc[new])
+                P["za"].append(zl[1, u, v]); P["dta"].append(t - tl[1, u, v]); P["zn"].append(z[new])
+                P["rep_cls"].append(np.where(hc[new], cl[0, u, v], cl[1, u, v])); P["now_cls"].append(c[new]); P["t"].append(np.full(new.sum(), t))
+            for sl, w in ((0, okc), (1, ok)):
+                wz = w
+                if keep:                                # the token is replaced only when the look disagrees with it
+                    wz = w & ~((tl[sl, xs, ys] > NEG // 2) & (np.linalg.norm(z - zl[sl, xs, ys], axis=-1) < tau))
+                if avg:
+                    agree = w & (tl[sl, xs, ys] > NEG // 2) & (np.linalg.norm(z - zl[sl, xs, ys], axis=-1) < tau)
+                    fresh = w & ~agree
+                    acc[sl, xs[fresh], ys[fresh]] = z[fresh]
+                    acc[sl, xs[agree], ys[agree]] += z[agree]
+                    mean = acc[sl, xs[w], ys[w]]
+                    zl[sl, xs[w], ys[w]] = mean / np.linalg.norm(mean, axis=-1, keepdims=True); cl[sl, xs[w], ys[w]] = c[w]
+                else:
+                    zl[sl, xs[wz], ys[wz]] = z[wz]; cl[sl, xs[wz], ys[wz]] = c[wz]
+                tl[sl, xs[w], ys[w]] = t
+            zp[xs, ys] = z; tp[xs, ys] = t
+        cells.append(int((tl[1] > NEG // 2).sum()))
+        if dump is not None:                            # what the memory holds at the end of the episode (card 183)
+            h, hc = tl[1] > NEG // 2, tl[0] > NEG // 2
+            dump.append((np.where(hc[..., None], zl[0], zl[1])[h], np.where(hc, cl[0], cl[1])[h]))
     cat = lambda d: {k: (np.concatenate(v) if v else np.zeros(0)) for k, v in d.items()}
     P, Q = cat(P), cat(Q)
     Q["cells_per_episode"] = np.array(cells)

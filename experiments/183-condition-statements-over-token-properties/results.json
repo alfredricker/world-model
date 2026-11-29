@@ -1,0 +1,3468 @@
+{
+ "card": "183",
+ "verdict": "fail",
+ "criteria": {
+  "statement_accuracy": "fail (recall under 0.90 in seed 0)",
+  "generalisation": "pass",
+  "few_shot": "fail (F1 0.63 at 30 successes in seed 2)"
+ },
+ "gate": {
+  "decision": "go",
+  "core_conditions_found": "5 of 5, true tokens and label-free tokens",
+  "memory_auroc": 1.0,
+  "outcome_balanced": 1.0
+ },
+ "few_shot_core_f1": {
+  "10": [
+   0.79,
+   0.8,
+   0.8
+  ],
+  "30": [
+   0.95,
+   0.82,
+   0.63
+  ],
+  "100": [
+   0.96,
+   0.86,
+   0.91
+  ],
+  "300": [
+   0.93,
+   1.0,
+   1.0
+  ]
+ },
+ "supplementary": {
+  "poke": {
+   "episodes": 24,
+   "steps": 7699,
+   "stone_tries": 269,
+   "stone_successes": 75,
+   "coal_failed": 96,
+   "iron_failed": 97
+  },
+  "poke_test": {
+   "episodes": 12,
+   "steps": 3345
+  }
+ },
+ "seeds": [
+  {
+   "seed": 0,
+   "tokens": "z",
+   "data": "full",
+   "shots": 0,
+   "tau": 0.6074743866920471,
+   "steps": {
+    "learning": 78022,
+    "test": 28345
+   },
+   "statements": {
+    "eat_cow": {
+     "action": "do",
+     "overlap_with_interaction": 0.7574626865671642,
+     "learning": {
+      "tries": 7996,
+      "successes": 536
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 142
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is cow",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9648793565683647,
+        "success_without_it": 0.0,
+        "n_explained": 7198
+       },
+       "without_it_others_hold": {
+        "n": 7198,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      }
+     ],
+     "reliability": 0.6716791979949874,
+     "truth_conditions": [
+      "front is cow"
+     ],
+     "testable_truth": [
+      "front is cow"
+     ],
+     "contrast_in_learning": {
+      "front is cow": 7198
+     },
+     "recovered": [
+      "front is cow"
+     ],
+     "predicts_outcome_balanced": 0.9760935910478128,
+     "unexplained_failures": 262,
+     "action_only_balanced": 0.5
+    },
+    "collect_drink": {
+     "action": "do",
+     "overlap_with_interaction": 0.9962121212121212,
+     "learning": {
+      "tries": 7996,
+      "successes": 2367
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 859
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is water",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9984011369692662,
+        "success_without_it": 0.0,
+        "n_explained": 5620
+       },
+       "without_it_others_hold": {
+        "n": 4357,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "drink",
+       "matches": "has room for drink",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 9
+       },
+       "without_it_others_hold": {
+        "n": 9,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is water",
+      "has room for drink"
+     ],
+     "testable_truth": [
+      "front is water",
+      "has room for drink"
+     ],
+     "contrast_in_learning": {
+      "front is water": 4357,
+      "has room for drink": 9
+     },
+     "recovered": [
+      "front is water",
+      "has room for drink"
+     ],
+     "predicts_outcome_balanced": 0.9994179278230501,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_wood": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1350
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 515
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is tree",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 6646,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9999997677883755
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is tree",
+      "has room for wood"
+     ],
+     "testable_truth": [
+      "front is tree"
+     ],
+     "contrast_in_learning": {
+      "front is tree": 6646,
+      "has room for wood": 0
+     },
+     "recovered": [
+      "front is tree"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_stone": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1156
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 419
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9716374269005847,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 4632,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9995910745570866
+      },
+      {
+       "kind": "body",
+       "where": "wood_pickaxe",
+       "matches": "holds wood_pickaxe",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 194
+       },
+       "without_it_others_hold": {
+        "n": 194,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is stone",
+      "holds wood_pickaxe",
+      "has room for stone"
+     ],
+     "testable_truth": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "contrast_in_learning": {
+      "front is stone": 4619,
+      "holds wood_pickaxe": 194,
+      "has room for stone": 0
+     },
+     "recovered": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_stone": {
+     "action": "place_stone",
+     "overlap_with_interaction": 0.9977220956719818,
+     "learning": {
+      "tries": 654,
+      "successes": 439
+     },
+     "test": {
+      "tries": 235,
+      "successes": 150
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9977220956719818,
+        "failures_explained": 0.7906976744186046,
+        "success_without_it": 0.005847953216374269,
+        "n_explained": 170
+       },
+       "without_it_others_hold": {
+        "n": 146,
+        "success": 0.00684931506849315
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path/water/lava",
+       "agreement": 0.9516129032258065,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.997716894977169,
+        "failures_explained": 0.8444444444444444,
+        "success_without_it": 0.02564102564102564,
+        "n_explained": 38
+       },
+       "without_it_others_hold": {
+        "n": 45,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9585019604900037
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path/water/lava": 45,
+      "holds 1 stone": 145
+     },
+     "recovered": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "predicts_outcome_balanced": 0.9941176470588236,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_table": {
+     "action": "place_table",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 503,
+      "successes": 339
+     },
+     "test": {
+      "tries": 186,
+      "successes": 120
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 2 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.6097560975609756,
+        "success_without_it": 0.0,
+        "n_explained": 100
+       },
+       "without_it_others_hold": {
+        "n": 65,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path",
+       "agreement": 0.9848484848484849,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 64
+       },
+       "without_it_others_hold": {
+        "n": 64,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9947705985501949
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 64,
+      "holds 2 wood": 64
+     },
+     "recovered": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_furnace": {
+     "action": "place_furnace",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 416,
+      "successes": 77
+     },
+     "test": {
+      "tries": 153,
+      "successes": 23
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 4 stone",
+       "agreement": 0.9297520661157025,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.7669616519174042,
+        "success_without_it": 0.0,
+        "n_explained": 260
+       },
+       "without_it_others_hold": {
+        "n": 260,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.4935897435897436,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 31,
+      "holds 4 stone": 250
+     },
+     "recovered": [
+      "holds 4 stone"
+     ],
+     "predicts_outcome_balanced": 0.9,
+     "unexplained_failures": 79,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_pickaxe": {
+     "action": "make_wood_pickaxe",
+     "overlap_with_interaction": 0.9831932773109243,
+     "learning": {
+      "tries": 492,
+      "successes": 119
+     },
+     "test": {
+      "tries": 209,
+      "successes": 52
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9831932773109243,
+        "failures_explained": 0.9865951742627346,
+        "success_without_it": 0.005405405405405406,
+        "n_explained": 368
+       },
+       "without_it_others_hold": {
+        "n": 321,
+        "success": 0.003115264797507788
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 321,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_pickaxe": {
+     "action": "make_stone_pickaxe",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 428,
+      "successes": 48
+     },
+     "test": {
+      "tries": 165,
+      "successes": 17
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.95,
+        "success_without_it": 0.0,
+        "n_explained": 361
+       },
+       "without_it_others_hold": {
+        "n": 252,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood_pickaxe",
+       "matches": "holds 1 stone",
+       "agreement": 0.8835616438356164,
+       "correct": false,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.2631578947368421,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.7741935483870968,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 198,
+      "holds 1 wood": 8,
+      "holds 1 stone": 11
+     },
+     "recovered": [
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 0.9932432432432432,
+     "unexplained_failures": 14,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_sword": {
+     "action": "make_wood_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 457,
+      "successes": 121
+     },
+     "test": {
+      "tries": 185,
+      "successes": 44
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9821428571428571,
+        "success_without_it": 0.0,
+        "n_explained": 330
+       },
+       "without_it_others_hold": {
+        "n": 293,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.8333333333333334,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.9918032786885246,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 293,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 1,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_sword": {
+     "action": "make_stone_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 450,
+      "successes": 40
+     },
+     "test": {
+      "tries": 162,
+      "successes": 16
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9390243902439024,
+        "success_without_it": 0.0,
+        "n_explained": 385
+       },
+       "without_it_others_hold": {
+        "n": 211,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.72,
+        "success_without_it": 0.0,
+        "n_explained": 18
+       },
+       "without_it_others_hold": {
+        "n": 16,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 7
+       },
+       "without_it_others_hold": {
+        "n": 7,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 211,
+      "holds 1 wood": 7,
+      "holds 1 stone": 16
+     },
+     "recovered": [
+      "holds 1 stone",
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    }
+   },
+   "unmatched_effects": [
+    {
+     "action": "noop",
+     "successes": 438,
+     "body_slots": [
+      "drink"
+     ],
+     "front_changes": false,
+     "nearest": null,
+     "overlap": 0.0
+    },
+    {
+     "action": "do",
+     "successes": 384,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.5834829443447038
+    },
+    {
+     "action": "do",
+     "successes": 81,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.13976377952755906
+    },
+    {
+     "action": "do",
+     "successes": 30,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.04554455445544554
+    },
+    {
+     "action": "do",
+     "successes": 31,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.053784860557768925
+    }
+   ],
+   "memory_tokens": 31386,
+   "spoiler": {
+    "region": "near2",
+    "held_out_balanced": 0.8169108442503639,
+    "test_balanced": 0.8141148685489416,
+    "hurt_steps_test": 387,
+    "warned_when_hurt": 0.9250645994832042,
+    "false_alarm": 0.2968348623853211,
+    "best_token_when_hurt_and_warned": {
+     "zombie": 267,
+     "skeleton": 1,
+     "arrow": 90
+    }
+   },
+   "totals": {
+    "learned": 20,
+    "correct": 19,
+    "truth": 22,
+    "recovered": 19,
+    "precision": 0.95,
+    "recall": 0.8636363636363636
+   },
+   "seconds": 151.3248312473297,
+   "peak_ram_gb": 5.863372,
+   "peak_gpu_gb": 4.149512704
+  },
+  {
+   "seed": 1,
+   "tokens": "z",
+   "data": "full",
+   "shots": 0,
+   "tau": 0.6049938201904297,
+   "steps": {
+    "learning": 78022,
+    "test": 28345
+   },
+   "statements": {
+    "eat_cow": {
+     "action": "do",
+     "overlap_with_interaction": 0.7574626865671642,
+     "learning": {
+      "tries": 7996,
+      "successes": 536
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 142
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is cow",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9648793565683647,
+        "success_without_it": 0.0,
+        "n_explained": 7198
+       },
+       "without_it_others_hold": {
+        "n": 7198,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      }
+     ],
+     "reliability": 0.6716791979949874,
+     "truth_conditions": [
+      "front is cow"
+     ],
+     "testable_truth": [
+      "front is cow"
+     ],
+     "contrast_in_learning": {
+      "front is cow": 7198
+     },
+     "recovered": [
+      "front is cow"
+     ],
+     "predicts_outcome_balanced": 0.9760935910478128,
+     "unexplained_failures": 262,
+     "action_only_balanced": 0.5
+    },
+    "collect_drink": {
+     "action": "do",
+     "overlap_with_interaction": 0.9962121212121212,
+     "learning": {
+      "tries": 7996,
+      "successes": 2367
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 859
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is water",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9984011369692662,
+        "success_without_it": 0.0,
+        "n_explained": 5620
+       },
+       "without_it_others_hold": {
+        "n": 4357,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "drink",
+       "matches": "has room for drink",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 9
+       },
+       "without_it_others_hold": {
+        "n": 9,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is water",
+      "has room for drink"
+     ],
+     "testable_truth": [
+      "front is water",
+      "has room for drink"
+     ],
+     "contrast_in_learning": {
+      "front is water": 4357,
+      "has room for drink": 9
+     },
+     "recovered": [
+      "front is water",
+      "has room for drink"
+     ],
+     "predicts_outcome_balanced": 0.9994179278230501,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_wood": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1350
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 515
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is tree",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 6646,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9999966619578987
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is tree",
+      "has room for wood"
+     ],
+     "testable_truth": [
+      "front is tree"
+     ],
+     "contrast_in_learning": {
+      "front is tree": 6646,
+      "has room for wood": 0
+     },
+     "recovered": [
+      "front is tree"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_stone": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1156
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 419
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9716374269005847,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 4632,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9996290568095119
+      },
+      {
+       "kind": "body",
+       "where": "wood_pickaxe",
+       "matches": "holds wood_pickaxe",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 194
+       },
+       "without_it_others_hold": {
+        "n": 194,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is stone",
+      "holds wood_pickaxe",
+      "has room for stone"
+     ],
+     "testable_truth": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "contrast_in_learning": {
+      "front is stone": 4619,
+      "holds wood_pickaxe": 194,
+      "has room for stone": 0
+     },
+     "recovered": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_stone": {
+     "action": "place_stone",
+     "overlap_with_interaction": 0.9977220956719818,
+     "learning": {
+      "tries": 654,
+      "successes": 439
+     },
+     "test": {
+      "tries": 235,
+      "successes": 150
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9977220956719818,
+        "failures_explained": 0.7906976744186046,
+        "success_without_it": 0.005847953216374269,
+        "n_explained": 170
+       },
+       "without_it_others_hold": {
+        "n": 146,
+        "success": 0.00684931506849315
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path/water/lava",
+       "agreement": 0.9516129032258065,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.997716894977169,
+        "failures_explained": 0.8444444444444444,
+        "success_without_it": 0.02564102564102564,
+        "n_explained": 38
+       },
+       "without_it_others_hold": {
+        "n": 45,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9781868353547457
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path/water/lava": 45,
+      "holds 1 stone": 145
+     },
+     "recovered": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "predicts_outcome_balanced": 0.9941176470588236,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_table": {
+     "action": "place_table",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 503,
+      "successes": 339
+     },
+     "test": {
+      "tries": 186,
+      "successes": 120
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 2 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.6097560975609756,
+        "success_without_it": 0.0,
+        "n_explained": 100
+       },
+       "without_it_others_hold": {
+        "n": 64,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.984375,
+        "success_without_it": 0.0,
+        "n_explained": 63
+       },
+       "without_it_others_hold": {
+        "n": 64,
+        "success": 0.0
+       },
+       "memory_auroc": 0.995658508250104
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 64,
+      "holds 2 wood": 64
+     },
+     "recovered": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_furnace": {
+     "action": "place_furnace",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 416,
+      "successes": 77
+     },
+     "test": {
+      "tries": 153,
+      "successes": 23
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 4 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9085545722713865,
+        "success_without_it": 0.0,
+        "n_explained": 308
+       },
+       "without_it_others_hold": {
+        "n": 251,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path",
+       "agreement": 0.9761904761904762,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.967741935483871,
+        "success_without_it": 0.0,
+        "n_explained": 30
+       },
+       "without_it_others_hold": {
+        "n": 31,
+        "success": 0.0
+       },
+       "memory_auroc": 0.99545624896606
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 31,
+      "holds 4 stone": 250
+     },
+     "recovered": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "predicts_outcome_balanced": 0.9961538461538462,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_pickaxe": {
+     "action": "make_wood_pickaxe",
+     "overlap_with_interaction": 0.9831932773109243,
+     "learning": {
+      "tries": 492,
+      "successes": 119
+     },
+     "test": {
+      "tries": 209,
+      "successes": 52
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9831932773109243,
+        "failures_explained": 0.9865951742627346,
+        "success_without_it": 0.005405405405405406,
+        "n_explained": 368
+       },
+       "without_it_others_hold": {
+        "n": 321,
+        "success": 0.003115264797507788
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 321,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_pickaxe": {
+     "action": "make_stone_pickaxe",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 428,
+      "successes": 48
+     },
+     "test": {
+      "tries": 165,
+      "successes": 17
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.95,
+        "success_without_it": 0.0,
+        "n_explained": 361
+       },
+       "without_it_others_hold": {
+        "n": 252,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood_pickaxe",
+       "matches": "holds 1 stone",
+       "agreement": 0.8835616438356164,
+       "correct": false,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.2631578947368421,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.7741935483870968,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 198,
+      "holds 1 wood": 8,
+      "holds 1 stone": 11
+     },
+     "recovered": [
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 0.9932432432432432,
+     "unexplained_failures": 14,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_sword": {
+     "action": "make_wood_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 457,
+      "successes": 121
+     },
+     "test": {
+      "tries": 185,
+      "successes": 44
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9821428571428571,
+        "success_without_it": 0.0,
+        "n_explained": 330
+       },
+       "without_it_others_hold": {
+        "n": 293,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.8333333333333334,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.9918032786885246,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 293,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 1,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_sword": {
+     "action": "make_stone_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 450,
+      "successes": 40
+     },
+     "test": {
+      "tries": 162,
+      "successes": 16
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9390243902439024,
+        "success_without_it": 0.0,
+        "n_explained": 385
+       },
+       "without_it_others_hold": {
+        "n": 211,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.72,
+        "success_without_it": 0.0,
+        "n_explained": 18
+       },
+       "without_it_others_hold": {
+        "n": 16,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 7
+       },
+       "without_it_others_hold": {
+        "n": 7,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 211,
+      "holds 1 wood": 7,
+      "holds 1 stone": 16
+     },
+     "recovered": [
+      "holds 1 stone",
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    }
+   },
+   "unmatched_effects": [
+    {
+     "action": "noop",
+     "successes": 438,
+     "body_slots": [
+      "drink"
+     ],
+     "front_changes": false,
+     "nearest": null,
+     "overlap": 0.0
+    },
+    {
+     "action": "do",
+     "successes": 359,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.5469314079422383
+    },
+    {
+     "action": "do",
+     "successes": 43,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.07128712871287128
+    },
+    {
+     "action": "do",
+     "successes": 81,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.13976377952755906
+    },
+    {
+     "action": "do",
+     "successes": 41,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.0610236220472441
+    },
+    {
+     "action": "do",
+     "successes": 30,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.05179282868525897
+    }
+   ],
+   "memory_tokens": 31386,
+   "spoiler": {
+    "region": "near2",
+    "held_out_balanced": 0.8188482532751091,
+    "test_balanced": 0.8264461987056397,
+    "hurt_steps_test": 387,
+    "warned_when_hurt": 0.9457364341085271,
+    "false_alarm": 0.29284403669724773,
+    "best_token_when_hurt_and_warned": {
+     "zombie": 261,
+     "skeleton": 1,
+     "arrow": 104
+    }
+   },
+   "totals": {
+    "learned": 21,
+    "correct": 20,
+    "truth": 22,
+    "recovered": 20,
+    "precision": 0.9523809523809523,
+    "recall": 0.9090909090909091
+   },
+   "seconds": 164.42935848236084,
+   "peak_ram_gb": 5.864332,
+   "peak_gpu_gb": 4.149512704
+  },
+  {
+   "seed": 2,
+   "tokens": "z",
+   "data": "full",
+   "shots": 0,
+   "tau": 0.6082115769386292,
+   "steps": {
+    "learning": 78022,
+    "test": 28345
+   },
+   "statements": {
+    "eat_cow": {
+     "action": "do",
+     "overlap_with_interaction": 0.7574626865671642,
+     "learning": {
+      "tries": 7996,
+      "successes": 536
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 142
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is cow",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9648793565683647,
+        "success_without_it": 0.0,
+        "n_explained": 7198
+       },
+       "without_it_others_hold": {
+        "n": 7198,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      }
+     ],
+     "reliability": 0.6716791979949874,
+     "truth_conditions": [
+      "front is cow"
+     ],
+     "testable_truth": [
+      "front is cow"
+     ],
+     "contrast_in_learning": {
+      "front is cow": 7198
+     },
+     "recovered": [
+      "front is cow"
+     ],
+     "predicts_outcome_balanced": 0.9760935910478128,
+     "unexplained_failures": 262,
+     "action_only_balanced": 0.5
+    },
+    "collect_drink": {
+     "action": "do",
+     "overlap_with_interaction": 0.9962121212121212,
+     "learning": {
+      "tries": 7996,
+      "successes": 2367
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 859
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is water",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9984011369692662,
+        "success_without_it": 0.0,
+        "n_explained": 5620
+       },
+       "without_it_others_hold": {
+        "n": 4357,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "drink",
+       "matches": "has room for drink",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 9
+       },
+       "without_it_others_hold": {
+        "n": 9,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is water",
+      "has room for drink"
+     ],
+     "testable_truth": [
+      "front is water",
+      "has room for drink"
+     ],
+     "contrast_in_learning": {
+      "front is water": 4357,
+      "has room for drink": 9
+     },
+     "recovered": [
+      "front is water",
+      "has room for drink"
+     ],
+     "predicts_outcome_balanced": 0.9994179278230501,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_wood": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1350
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 515
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is tree",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 6646,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is tree",
+      "has room for wood"
+     ],
+     "testable_truth": [
+      "front is tree"
+     ],
+     "contrast_in_learning": {
+      "front is tree": 6646,
+      "has room for wood": 0
+     },
+     "recovered": [
+      "front is tree"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "collect_stone": {
+     "action": "do",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 7996,
+      "successes": 1156
+     },
+     "test": {
+      "tries": 3091,
+      "successes": 419
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9716374269005847,
+        "success_without_it": 0.0,
+        "n_explained": 6646
+       },
+       "without_it_others_hold": {
+        "n": 4632,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9995281200247168
+      },
+      {
+       "kind": "body",
+       "where": "wood_pickaxe",
+       "matches": "holds wood_pickaxe",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 194
+       },
+       "without_it_others_hold": {
+        "n": 194,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is stone",
+      "holds wood_pickaxe",
+      "has room for stone"
+     ],
+     "testable_truth": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "contrast_in_learning": {
+      "front is stone": 4619,
+      "holds wood_pickaxe": 194,
+      "has room for stone": 0
+     },
+     "recovered": [
+      "front is stone",
+      "holds wood_pickaxe"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_stone": {
+     "action": "place_stone",
+     "overlap_with_interaction": 0.9977220956719818,
+     "learning": {
+      "tries": 654,
+      "successes": 439
+     },
+     "test": {
+      "tries": 235,
+      "successes": 150
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9977220956719818,
+        "failures_explained": 0.7906976744186046,
+        "success_without_it": 0.005847953216374269,
+        "n_explained": 170
+       },
+       "without_it_others_hold": {
+        "n": 146,
+        "success": 0.00684931506849315
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path/water/lava",
+       "agreement": 0.9516129032258065,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.8222222222222222,
+        "success_without_it": 0.0,
+        "n_explained": 37
+       },
+       "without_it_others_hold": {
+        "n": 45,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9726851937692648
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path/water/lava": 45,
+      "holds 1 stone": 145
+     },
+     "recovered": [
+      "front is free grass/sand/path/water/lava",
+      "holds 1 stone"
+     ],
+     "predicts_outcome_balanced": 0.9941176470588236,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_table": {
+     "action": "place_table",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 503,
+      "successes": 339
+     },
+     "test": {
+      "tries": 186,
+      "successes": 120
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 2 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.6097560975609756,
+        "success_without_it": 0.0,
+        "n_explained": 100
+       },
+       "without_it_others_hold": {
+        "n": 64,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "world",
+       "where": "front",
+       "matches": "front is free grass/sand/path",
+       "agreement": 0.9967320261437909,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.984375,
+        "success_without_it": 0.0,
+        "n_explained": 63
+       },
+       "without_it_others_hold": {
+        "n": 64,
+        "success": 0.0
+       },
+       "memory_auroc": 0.9946935467255
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 64,
+      "holds 2 wood": 64
+     },
+     "recovered": [
+      "front is free grass/sand/path",
+      "holds 2 wood"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "place_furnace": {
+     "action": "place_furnace",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 416,
+      "successes": 77
+     },
+     "test": {
+      "tries": 153,
+      "successes": 23
+     },
+     "conditions": [
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 4 stone",
+       "agreement": 0.9297520661157025,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.7669616519174042,
+        "success_without_it": 0.0,
+        "n_explained": 260
+       },
+       "without_it_others_hold": {
+        "n": 260,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.4935897435897436,
+     "truth_conditions": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "testable_truth": [
+      "front is free grass/sand/path",
+      "holds 4 stone"
+     ],
+     "contrast_in_learning": {
+      "front is free grass/sand/path": 31,
+      "holds 4 stone": 250
+     },
+     "recovered": [
+      "holds 4 stone"
+     ],
+     "predicts_outcome_balanced": 0.9,
+     "unexplained_failures": 79,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_pickaxe": {
+     "action": "make_wood_pickaxe",
+     "overlap_with_interaction": 0.9831932773109243,
+     "learning": {
+      "tries": 492,
+      "successes": 119
+     },
+     "test": {
+      "tries": 209,
+      "successes": 52
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 0.9831932773109243,
+        "failures_explained": 0.9865951742627346,
+        "success_without_it": 0.005405405405405406,
+        "n_explained": 368
+       },
+       "without_it_others_hold": {
+        "n": 321,
+        "success": 0.003115264797507788
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 321,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_pickaxe": {
+     "action": "make_stone_pickaxe",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 428,
+      "successes": 48
+     },
+     "test": {
+      "tries": 165,
+      "successes": 17
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.95,
+        "success_without_it": 0.0,
+        "n_explained": 361
+       },
+       "without_it_others_hold": {
+        "n": 198,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.5714285714285714,
+        "success_without_it": 0.0,
+        "n_explained": 8
+       },
+       "without_it_others_hold": {
+        "n": 8,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 6
+       },
+       "without_it_others_hold": {
+        "n": 11,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 198,
+      "holds 1 wood": 8,
+      "holds 1 stone": 11
+     },
+     "recovered": [
+      "holds 1 stone",
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    },
+    "make_wood_sword": {
+     "action": "make_wood_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 457,
+      "successes": 121
+     },
+     "test": {
+      "tries": 185,
+      "successes": 44
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9821428571428571,
+        "success_without_it": 0.0,
+        "n_explained": 330
+       },
+       "without_it_others_hold": {
+        "n": 237,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 0.8711656441717792,
+       "correct": false,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.8333333333333334,
+        "success_without_it": 0.0,
+        "n_explained": 5
+       },
+       "without_it_others_hold": {
+        "n": 5,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 0.9918032786885246,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 293,
+      "holds 1 wood": 5
+     },
+     "recovered": [
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 0.9772727272727273,
+     "unexplained_failures": 1,
+     "action_only_balanced": 0.5
+    },
+    "make_stone_sword": {
+     "action": "make_stone_sword",
+     "overlap_with_interaction": 1.0,
+     "learning": {
+      "tries": 450,
+      "successes": 40
+     },
+     "test": {
+      "tries": 162,
+      "successes": 16
+     },
+     "conditions": [
+      {
+       "kind": "world",
+       "where": "near1",
+       "matches": "table within one cell",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.9390243902439024,
+        "success_without_it": 0.0,
+        "n_explained": 385
+       },
+       "without_it_others_hold": {
+        "n": 211,
+        "success": 0.0
+       },
+       "memory_auroc": 1.0
+      },
+      {
+       "kind": "body",
+       "where": "stone",
+       "matches": "holds 1 stone",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 0.72,
+        "success_without_it": 0.0,
+        "n_explained": 18
+       },
+       "without_it_others_hold": {
+        "n": 16,
+        "success": 0.0
+       }
+      },
+      {
+       "kind": "body",
+       "where": "wood",
+       "matches": "holds 1 wood",
+       "agreement": 1.0,
+       "correct": true,
+       "tested": true,
+       "held_out": {
+        "success_has_it": 1.0,
+        "failures_explained": 1.0,
+        "success_without_it": 0.0,
+        "n_explained": 7
+       },
+       "without_it_others_hold": {
+        "n": 7,
+        "success": 0.0
+       }
+      }
+     ],
+     "reliability": 1.0,
+     "truth_conditions": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "testable_truth": [
+      "table within one cell",
+      "holds 1 wood",
+      "holds 1 stone"
+     ],
+     "contrast_in_learning": {
+      "table within one cell": 211,
+      "holds 1 wood": 7,
+      "holds 1 stone": 16
+     },
+     "recovered": [
+      "holds 1 stone",
+      "holds 1 wood",
+      "table within one cell"
+     ],
+     "predicts_outcome_balanced": 1.0,
+     "unexplained_failures": 0,
+     "action_only_balanced": 0.5
+    }
+   },
+   "unmatched_effects": [
+    {
+     "action": "noop",
+     "successes": 438,
+     "body_slots": [
+      "drink"
+     ],
+     "front_changes": false,
+     "nearest": null,
+     "overlap": 0.0
+    },
+    {
+     "action": "do",
+     "successes": 383,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.5845323741007195
+    },
+    {
+     "action": "do",
+     "successes": 34,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.05138339920948617
+    },
+    {
+     "action": "do",
+     "successes": 82,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.14173228346456693
+    },
+    {
+     "action": "do",
+     "successes": 30,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.043478260869565216
+    },
+    {
+     "action": "do",
+     "successes": 31,
+     "body_slots": [],
+     "front_changes": true,
+     "nearest": "defeat_zombie",
+     "overlap": 0.053784860557768925
+    }
+   ],
+   "memory_tokens": 31386,
+   "spoiler": {
+    "region": "near2",
+    "held_out_balanced": 0.8192609170305677,
+    "test_balanced": 0.8244813076357774,
+    "hurt_steps_test": 387,
+    "warned_when_hurt": 0.9483204134366925,
+    "false_alarm": 0.29935779816513763,
+    "best_token_when_hurt_and_warned": {
+     "grass": 3,
+     "tree": 1,
+     "zombie": 255,
+     "arrow": 108
+    }
+   },
+   "totals": {
+    "learned": 21,
+    "correct": 20,
+    "truth": 22,
+    "recovered": 20,
+    "precision": 0.9523809523809523,
+    "recall": 0.9090909090909091
+   },
+   "seconds": 164.75167036056519,
+   "peak_ram_gb": 5.872156,
+   "peak_gpu_gb": 4.149512704
+  }
+ ],
+ "upper_bound": {
+  "seed": 0,
+  "tokens": "truth",
+  "data": "full",
+  "shots": 0,
+  "tau": 0.6,
+  "steps": {
+   "learning": 78022,
+   "test": 28345
+  },
+  "statements": {
+   "eat_cow": {
+    "action": "do",
+    "overlap_with_interaction": 0.7574626865671642,
+    "learning": {
+     "tries": 7996,
+     "successes": 536
+    },
+    "test": {
+     "tries": 3091,
+     "successes": 142
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is cow",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.9648793565683647,
+       "success_without_it": 0.0,
+       "n_explained": 7198
+      },
+      "without_it_others_hold": {
+       "n": 7198,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 0.6716791979949874,
+    "truth_conditions": [
+     "front is cow"
+    ],
+    "testable_truth": [
+     "front is cow"
+    ],
+    "contrast_in_learning": {
+     "front is cow": 7198
+    },
+    "recovered": [
+     "front is cow"
+    ],
+    "predicts_outcome_balanced": 0.9760935910478128,
+    "unexplained_failures": 262,
+    "action_only_balanced": 0.5
+   },
+   "collect_drink": {
+    "action": "do",
+    "overlap_with_interaction": 0.9962121212121212,
+    "learning": {
+     "tries": 7996,
+     "successes": 2367
+    },
+    "test": {
+     "tries": 3091,
+     "successes": 859
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is water",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.9984011369692662,
+       "success_without_it": 0.0,
+       "n_explained": 5620
+      },
+      "without_it_others_hold": {
+       "n": 4357,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "drink",
+      "matches": "has room for drink",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 9
+      },
+      "without_it_others_hold": {
+       "n": 9,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is water",
+     "has room for drink"
+    ],
+    "testable_truth": [
+     "front is water",
+     "has room for drink"
+    ],
+    "contrast_in_learning": {
+     "front is water": 4357,
+     "has room for drink": 9
+    },
+    "recovered": [
+     "front is water",
+     "has room for drink"
+    ],
+    "predicts_outcome_balanced": 0.9994179278230501,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "collect_wood": {
+    "action": "do",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 7996,
+     "successes": 1350
+    },
+    "test": {
+     "tries": 3091,
+     "successes": 515
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is tree",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 6646
+      },
+      "without_it_others_hold": {
+       "n": 6646,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is tree",
+     "has room for wood"
+    ],
+    "testable_truth": [
+     "front is tree"
+    ],
+    "contrast_in_learning": {
+     "front is tree": 6646,
+     "has room for wood": 0
+    },
+    "recovered": [
+     "front is tree"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "collect_stone": {
+    "action": "do",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 7996,
+     "successes": 1156
+    },
+    "test": {
+     "tries": 3091,
+     "successes": 419
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is stone",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.9716374269005847,
+       "success_without_it": 0.0,
+       "n_explained": 6646
+      },
+      "without_it_others_hold": {
+       "n": 4632,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "wood_pickaxe",
+      "matches": "holds wood_pickaxe",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 194
+      },
+      "without_it_others_hold": {
+       "n": 194,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is stone",
+     "holds wood_pickaxe",
+     "has room for stone"
+    ],
+    "testable_truth": [
+     "front is stone",
+     "holds wood_pickaxe"
+    ],
+    "contrast_in_learning": {
+     "front is stone": 4619,
+     "holds wood_pickaxe": 194,
+     "has room for stone": 0
+    },
+    "recovered": [
+     "front is stone",
+     "holds wood_pickaxe"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "place_stone": {
+    "action": "place_stone",
+    "overlap_with_interaction": 0.9977220956719818,
+    "learning": {
+     "tries": 654,
+     "successes": 439
+    },
+    "test": {
+     "tries": 235,
+     "successes": 150
+    },
+    "conditions": [
+     {
+      "kind": "body",
+      "where": "stone",
+      "matches": "holds 1 stone",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 0.9977220956719818,
+       "failures_explained": 0.7953488372093023,
+       "success_without_it": 0.005813953488372093,
+       "n_explained": 171
+      },
+      "without_it_others_hold": {
+       "n": 145,
+       "success": 0.006896551724137931
+      }
+     },
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is free grass/sand/path/water/lava",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 0.997716894977169,
+       "failures_explained": 1.0,
+       "success_without_it": 0.022222222222222223,
+       "n_explained": 44
+      },
+      "without_it_others_hold": {
+       "n": 44,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is free grass/sand/path/water/lava",
+     "holds 1 stone"
+    ],
+    "testable_truth": [
+     "front is free grass/sand/path/water/lava",
+     "holds 1 stone"
+    ],
+    "contrast_in_learning": {
+     "front is free grass/sand/path/water/lava": 45,
+     "holds 1 stone": 145
+    },
+    "recovered": [
+     "front is free grass/sand/path/water/lava",
+     "holds 1 stone"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "place_table": {
+    "action": "place_table",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 503,
+     "successes": 339
+    },
+    "test": {
+     "tries": 186,
+     "successes": 120
+    },
+    "conditions": [
+     {
+      "kind": "body",
+      "where": "wood",
+      "matches": "holds 2 wood",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.6097560975609756,
+       "success_without_it": 0.0,
+       "n_explained": 100
+      },
+      "without_it_others_hold": {
+       "n": 64,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is free grass/sand/path",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 64
+      },
+      "without_it_others_hold": {
+       "n": 64,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is free grass/sand/path",
+     "holds 2 wood"
+    ],
+    "testable_truth": [
+     "front is free grass/sand/path",
+     "holds 2 wood"
+    ],
+    "contrast_in_learning": {
+     "front is free grass/sand/path": 64,
+     "holds 2 wood": 64
+    },
+    "recovered": [
+     "front is free grass/sand/path",
+     "holds 2 wood"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "place_furnace": {
+    "action": "place_furnace",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 416,
+     "successes": 77
+    },
+    "test": {
+     "tries": 153,
+     "successes": 23
+    },
+    "conditions": [
+     {
+      "kind": "body",
+      "where": "stone",
+      "matches": "holds 4 stone",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 0.987012987012987,
+       "failures_explained": 0.9085545722713865,
+       "success_without_it": 0.003236245954692557,
+       "n_explained": 308
+      },
+      "without_it_others_hold": {
+       "n": 250,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "world",
+      "where": "front",
+      "matches": "front is free grass/sand/path",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 31
+      },
+      "without_it_others_hold": {
+       "n": 31,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "front is free grass/sand/path",
+     "holds 4 stone"
+    ],
+    "testable_truth": [
+     "front is free grass/sand/path",
+     "holds 4 stone"
+    ],
+    "contrast_in_learning": {
+     "front is free grass/sand/path": 31,
+     "holds 4 stone": 250
+    },
+    "recovered": [
+     "front is free grass/sand/path",
+     "holds 4 stone"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "make_wood_pickaxe": {
+    "action": "make_wood_pickaxe",
+    "overlap_with_interaction": 0.9831932773109243,
+    "learning": {
+     "tries": 492,
+     "successes": 119
+    },
+    "test": {
+     "tries": 209,
+     "successes": 52
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "near1",
+      "matches": "table within one cell",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 0.9831932773109243,
+       "failures_explained": 0.9865951742627346,
+       "success_without_it": 0.005405405405405406,
+       "n_explained": 368
+      },
+      "without_it_others_hold": {
+       "n": 321,
+       "success": 0.003115264797507788
+      }
+     },
+     {
+      "kind": "body",
+      "where": "wood",
+      "matches": "holds 1 wood",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 5
+      },
+      "without_it_others_hold": {
+       "n": 5,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "table within one cell",
+     "holds 1 wood"
+    ],
+    "testable_truth": [
+     "table within one cell",
+     "holds 1 wood"
+    ],
+    "contrast_in_learning": {
+     "table within one cell": 321,
+     "holds 1 wood": 5
+    },
+    "recovered": [
+     "holds 1 wood",
+     "table within one cell"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "make_stone_pickaxe": {
+    "action": "make_stone_pickaxe",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 428,
+     "successes": 48
+    },
+    "test": {
+     "tries": 165,
+     "successes": 17
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "near1",
+      "matches": "table within one cell",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.8080808080808081,
+       "success_without_it": 0.0,
+       "n_explained": 80
+      },
+      "without_it_others_hold": {
+       "n": 167,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "stone",
+      "matches": "holds 1 stone",
+      "agreement": 0.8967391304347826,
+      "correct": false,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.5789473684210527,
+       "success_without_it": 0.0,
+       "n_explained": 11
+      },
+      "without_it_others_hold": {
+       "n": 11,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "wood",
+      "matches": "holds 1 wood",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 1.0,
+       "success_without_it": 0.0,
+       "n_explained": 7
+      },
+      "without_it_others_hold": {
+       "n": 7,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 1.0,
+    "truth_conditions": [
+     "table within one cell",
+     "holds 1 wood",
+     "holds 1 stone"
+    ],
+    "testable_truth": [
+     "table within one cell",
+     "holds 1 wood",
+     "holds 1 stone"
+    ],
+    "contrast_in_learning": {
+     "table within one cell": 198,
+     "holds 1 wood": 8,
+     "holds 1 stone": 11
+    },
+    "recovered": [
+     "holds 1 wood",
+     "table within one cell"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 0,
+    "action_only_balanced": 0.5
+   },
+   "make_wood_sword": {
+    "action": "make_wood_sword",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 457,
+     "successes": 121
+    },
+    "test": {
+     "tries": 185,
+     "successes": 44
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "near1",
+      "matches": "table within one cell",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.9821428571428571,
+       "success_without_it": 0.0,
+       "n_explained": 330
+      },
+      "without_it_others_hold": {
+       "n": 293,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "wood",
+      "matches": "holds 1 wood",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.8333333333333334,
+       "success_without_it": 0.0,
+       "n_explained": 5
+      },
+      "without_it_others_hold": {
+       "n": 5,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 0.9918032786885246,
+    "truth_conditions": [
+     "table within one cell",
+     "holds 1 wood"
+    ],
+    "testable_truth": [
+     "table within one cell",
+     "holds 1 wood"
+    ],
+    "contrast_in_learning": {
+     "table within one cell": 293,
+     "holds 1 wood": 5
+    },
+    "recovered": [
+     "holds 1 wood",
+     "table within one cell"
+    ],
+    "predicts_outcome_balanced": 1.0,
+    "unexplained_failures": 1,
+    "action_only_balanced": 0.5
+   },
+   "make_stone_sword": {
+    "action": "make_stone_sword",
+    "overlap_with_interaction": 1.0,
+    "learning": {
+     "tries": 450,
+     "successes": 40
+    },
+    "test": {
+     "tries": 162,
+     "successes": 16
+    },
+    "conditions": [
+     {
+      "kind": "world",
+      "where": "near1",
+      "matches": "table within one cell",
+      "agreement": 1.0,
+      "correct": true,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.9341463414634147,
+       "success_without_it": 0.0,
+       "n_explained": 383
+      },
+      "without_it_others_hold": {
+       "n": 271,
+       "success": 0.0
+      }
+     },
+     {
+      "kind": "body",
+      "where": "wood_pickaxe",
+      "matches": "holds 1 stone",
+      "agreement": 0.8507326007326008,
+      "correct": false,
+      "tested": true,
+      "held_out": {
+       "success_has_it": 1.0,
+       "failures_explained": 0.44,
+       "success_without_it": 0.0,
+       "n_explained": 11
+      },
+      "without_it_others_hold": {
+       "n": 11,
+       "success": 0.0
+      }
+     }
+    ],
+    "reliability": 0.7407407407407407,
+    "truth_conditions": [
+     "table within one cell",
+     "holds 1 wood",
+     "holds 1 stone"
+    ],
+    "testable_truth": [
+     "table within one cell",
+     "holds 1 wood",
+     "holds 1 stone"
+    ],
+    "contrast_in_learning": {
+     "table within one cell": 211,
+     "holds 1 wood": 7,
+     "holds 1 stone": 16
+    },
+    "recovered": [
+     "table within one cell"
+    ],
+    "predicts_outcome_balanced": 0.9794520547945205,
+    "unexplained_failures": 14,
+    "action_only_balanced": 0.5
+   }
+  },
+  "unmatched_effects": [
+   {
+    "action": "noop",
+    "successes": 438,
+    "body_slots": [
+     "drink"
+    ],
+    "front_changes": false,
+    "nearest": null,
+    "overlap": 0.0
+   },
+   {
+    "action": "do",
+    "successes": 447,
+    "body_slots": [],
+    "front_changes": true,
+    "nearest": "defeat_zombie",
+    "overlap": 0.6520979020979021
+   },
+   {
+    "action": "do",
+    "successes": 90,
+    "body_slots": [],
+    "front_changes": true,
+    "nearest": "defeat_zombie",
+    "overlap": 0.15748031496062992
+   },
+   {
+    "action": "do",
+    "successes": 31,
+    "body_slots": [],
+    "front_changes": true,
+    "nearest": "defeat_zombie",
+    "overlap": 0.053784860557768925
+   }
+  ],
+  "spoiler": {
+   "region": "view",
+   "held_out_balanced": 0.815570596797671,
+   "test_balanced": 0.7977524713747244,
+   "hurt_steps_test": 387,
+   "warned_when_hurt": 0.9922480620155039,
+   "false_alarm": 0.39674311926605504,
+   "best_token_when_hurt_and_warned": {
+    "zombie": 292,
+    "arrow": 92
+   }
+  },
+  "totals": {
+   "learned": 21,
+   "correct": 19,
+   "truth": 22,
+   "recovered": 19,
+   "precision": 0.9047619047619048,
+   "recall": 0.8636363636363636
+  },
+  "seconds": 140.37795448303223,
+  "peak_ram_gb": 3.898256,
+  "peak_gpu_gb": 0.216992256
+ },
+ "without_supplementary_seed0": {
+  "action": "do",
+  "overlap_with_interaction": 1.0,
+  "learning": {
+   "tries": 6737,
+   "successes": 1081
+  },
+  "test": {
+   "tries": 3091,
+   "successes": 419
+  },
+  "conditions": [
+   {
+    "kind": "world",
+    "where": "front",
+    "matches": "front is stone",
+    "agreement": 1.0,
+    "correct": true,
+    "tested": true,
+    "held_out": {
+     "success_has_it": 1.0,
+     "failures_explained": 1.0,
+     "success_without_it": 0.0,
+     "n_explained": 5656
+    },
+    "without_it_others_hold": {
+     "n": 5656,
+     "success": 0.0
+    },
+    "memory_auroc": 0.9998884824041364
+   }
+  ],
+  "reliability": 1.0,
+  "truth_conditions": [
+   "front is stone",
+   "holds wood_pickaxe",
+   "has room for stone"
+  ],
+  "testable_truth": [
+   "front is stone"
+  ],
+  "contrast_in_learning": {
+   "front is stone": 4352,
+   "holds wood_pickaxe": 0,
+   "has room for stone": 0
+  },
+  "recovered": [
+   "front is stone"
+  ],
+  "predicts_outcome_balanced": 0.9814745508982036,
+  "unexplained_failures": 0,
+  "action_only_balanced": 0.5
+ }
+}
