@@ -1,29 +1,35 @@
 # Status
 
 Overwritten each session. At most 40 lines.
-- **Date:** 2026-11-29, `master`. Cards up to 176 are committed. Uncommitted: cards 177–179 (done), card 180 (abandoned), cards 181–184 (drafted),
-  their scripts, seven graph nodes, and 2026-11-29 edits to ARCHITECTURE (og6), CHARTER, AGENTS, LITERATURE, LESSONS and this file.
-- **World:** **Crafter** (the user, 2026-11-29: dropped Craftium draft 180 to build the portable `(p, z, t)` token-memory, property-statement and
-  backward-chaining brain in Crafter first; Craftium stays as portability target, probe notes in `runs/180/ctl.json`). OGBench `visual-scene` is history (og1–og6).
-  **Architecture:** **og6**, adopted 2026-11-29 at a stated loss. **Rung:** 2–6 judged on `visual-scene`; **rung 7 is next, in Crafter** (P2, P10, P12, P21, P3).
-  Roadmap: first step not built is step 6 (belief over conditions), followed by steps 4–5 (property statements without fixed slots) and 7–8 (backward chaining).
-- **Direction:** learned methods below, our conditions on top ([card 113](experiments/113-post-mortem-learned-stack/card.md)); no reconstruction decoder
-  ([card 145](experiments/145-a-state-that-changes-only-when-the-scene-does/card.md)); open-set `(p, z, t)` pose-anchored token memory with learned drift
-  and `if X then Y` backward chaining over token properties (no fixed slots, no special occlusion flags; the user, 2026-11-29).
-- **og6** ([card 179](experiments/179-shut-by-two-clusters-and-a-cut-for-distant-frames/card.md), fail on 1 of 3, kept). og5 with fixture targets from the
-  12-number label-free state (cards 173–176). Live tasks 1–5: `98, 84, 98, 96, 76%`, mean `90.4%` (og5 `90.4%`); reading `93.0%` (og5 `94.9%`).
-  - **Known limits:** fixed-camera state, stateless single-frame reading, fixed 5 slots, hand-set places/cube tracking/written planner effects.
-- **Card [180](experiments/180-a-belief-test-bed-in-craftium/card.md): abandoned** before running (the user, 2026-11-29). Control probes (`runs/180/ctl.json`)
-  kept: 14.5 decisions/s, digging 7/7, Craftium 0.0.1 place key broken.
-- **Active series (drafts, waiting for user approval to start Card 181):**
-  - **[181](experiments/181-crafter-perception-and-belief-test-bed/card.md) (draft, active):** Crafter perception & belief test bed. Stress-tests lighting-invariant
-    label-free `(p, z, t)` world tokens + decoupled HUD/body tokens (day/night, tables, mobs) and measures exact belief bounds on true visible state.
-  - **[182](experiments/182-open-set-token-memory-with-learned-drift/card.md) (draft):** Open-set `(p, z, t)` token memory with self-supervised persistence/drift
-    $P(\text{unchanged} \mid z, \Delta t)$ and calibrated uncertainty (P2, P10, P5); zero Crafter-specific brain code, no fixed slots or special flags.
-  - **[183](experiments/183-condition-statements-over-token-properties/card.md) (draft):** Contrastive `if X then Y` condition statements over token properties
-    (`∃ token near agent with q(z)` + body conditions + spoilers) with P19 sample-efficiency curve (10–300 occurrences; P12, P3, P19).
-  - **[184](experiments/184-backward-chaining-over-token-memory/card.md) (draft):** Backward chaining over Card 183's statements querying Card 182's `(p, z, t)`
-    memory, plus abstract forward checks (one statement at a time) for resource depletion and spoilers (P12, P21, P2, C4).
-- **Next decision (the user's):** approve [card 181](experiments/181-crafter-perception-and-belief-test-bed/card.md) for Claude to run the Crafter perception + belief gate and test bed.
-- **Setup.** Project `.venv` runs MiniGrid; `graph.py`, `index.py` and OGBench/Crafter use `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python`
-  (capped per CHARTER rule 5). Craftium uses `tools/card107/cprun`. `runs/172/` holds 14.5 GB of old OGBench features no current card needs.
+- **Date:** 2026-11-29, `master`. Cards up to 176 are committed. Uncommitted: cards 177–184, `tools/card177`–`card183`, graph nodes for 177–182,
+  and the edits of 2026-11-29 to ARCHITECTURE (og6), CHARTER, AGENTS, LITERATURE, LESSONS (278 lines: over its limit, needs a prune) and this file.
+- **World:** **Crafter** (the user, 2026-11-29; cards 181–184 written by Gemini after a conversation with the user and handed to Claude to run:
+  "get to work on the series"). Craftium is the portability target; [card 180](experiments/180-a-belief-test-bed-in-craftium/card.md) is abandoned,
+  its control probes kept in `runs/180/ctl.json`. OGBench `visual-scene` is history (og1–og6).
+  **Architecture:** **og6** (the `visual-scene` agent). Nothing acts in Crafter yet, so no new version. **Rung 7**, Roadmap step 6.
+- **Direction:** learned methods below, our conditions on top; no reconstruction decoder; open-set `(p, z, t)` tokens placed by the pose, a
+  token memory with learned drift, `if X then Y` statements over token properties, backward chaining (the user, 2026-11-29).
+- **[Card 181](experiments/181-crafter-perception-and-belief-test-bed/card.md): done, pass 3 of 3, keep.** The test bed: 100 learning and 40 test
+  episodes of scripted play with 15% random actions (`runs/181/train.npz`, `test.npz`; 95,323 steps), returns of a cell to view, three belief arms.
+  - Belief on true state: last seen is 99.9–100% on static kinds; on creatures it is 0.9% after 150 steps and the best answer is the ground (72%).
+  - A tile encoder with no labels (`runs/181/enc_s{0,1,2}.pt`): a read-out fitted by day reads static classes at night at `98.2, 95.9, 98.6%`
+    (raw pixels 32.2%, frozen DINOv2 56.1%). Tiles are tied across frames only where nothing shows they changed; a pull between frames erased cows.
+  - Limits: cows at night read at 46–65%; "seen" in the bed uses the renderer's noise share (truth, scoring only).
+- **[Card 182](experiments/182-open-set-token-memory-with-learned-drift/card.md): done, fail (1 of 3), decision revise.** A memory keyed by world
+  cell with two tokens per cell (last calm look, last look of any clarity) and a head trained on its own re-observations.
+  - Passes: creatures after 150 steps `96.5%` in three seeds (naive last seen 48%; card 181's bound 72%, beaten because the memory keeps the
+    ground under the creature); calibration 0.022–0.024 (bar 0.06).
+  - Fails: static kinds 51–150 steps out of view `91.4, 85.6, 93.1%` against 100% (bar: within 5); after a dark interval 80–91% against 97.8% in
+    daylight. 118 of 125 wrong tokens on held-out episodes were written under light below 0.5. By day the memory is within 2.2 points of the bound.
+  - Declared: the agent knows it is asleep (nothing is written then).
+- **[Card 183](experiments/183-condition-statements-over-token-properties/card.md): draft, data check done, gate not run.** Seven interactions have
+  30 successes and 30 failed tries (two placements, four makes, place_stone). **`collect_stone` has 1,081 successes and no failed try**, so "needs a
+  pickaxe" cannot be found by contrast on this data; iron tools are never made (0 of 100 episodes).
+- **[Card 184](experiments/184-backward-chaining-over-token-memory/card.md): draft, not started.**
+- **This Crafter install differs from the published rules:** table 2 wood, furnace 4 stone, a felled tree becomes grass.
+- **Next decisions (the user's):**
+  1. Card 182's revision: fix tokens in the dark first (a perception card on card 181's encoder), or go on to 183 with the night loss stated.
+  2. Card 183: add a recording that tries `do` on stone without a pickaxe, or score that condition as "untested".
+- **Setup.** Crafter, `graph.py`, `index.py`: `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python`. Capped Crafter runs:
+  `bash tools/card181/run.sh <seconds> python tools/card18N/<script>.py` (8 GB of RAM, half the GPU; every run so far under 60 s).
+  Craftium: `tools/card107/cprun`. `runs/172/` holds 14.5 GB of OGBench features no current card needs.

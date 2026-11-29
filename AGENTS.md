@@ -51,10 +51,11 @@ There are no other documents. Do not create notes, reviews or summaries.
   The one exception is the architecture-selection screen in CHARTER.md, run
   once at arch_version 0.
 - A card ends with exactly one decision: keep, revise or stop.
-- Cards are judged on Craftium (the user, 2026-11-29; on OGBench
-  `visual-scene` from 2026-10-31, card 113; on Craftium from 2026-10-13
-  and on Crafter before that). Crafter and, while it was not the judged
-  world, Craftium are run as portability tests only when a card decided keep
+- Cards are judged on Crafter (the user, 2026-11-29, cards 181–184, with
+  Craftium as the portability target; on OGBench `visual-scene` from
+  2026-10-31, card 113; on Craftium from 2026-10-13 and on Crafter before
+  that). Craftium and, while it was not the judged world, Crafter are run
+  as portability tests only when a card decided keep
   makes a significant architecture change (a new arch_version), before
   that version is adopted. The breaking worlds run at the same point, as
   smoke tests where the adapter can read them (CHARTER rule 10). Each

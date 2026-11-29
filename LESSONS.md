@@ -242,6 +242,10 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   near, card 107). Common fate groups tiles into objects once ground is
   learned (card 102.2). Put both conditions' candidates in one softmax to
   learn invariance to a frame-wide change (card 098.2).
+- **Tie a tile to the same place in another frame only where nothing shows it changed** (card 181). A pull between a
+  place's tokens across frames read static classes at night and erased cows, each tied to the grass it left. Scale a
+  read-out by one number, not per dimension. **Tokens written in the dark are the memory's errors** (card 182: 97.8%
+  by day, 80 to 91% after a night); a distance cut fails across light where a linear read-out holds.
 
 ## Memory
 

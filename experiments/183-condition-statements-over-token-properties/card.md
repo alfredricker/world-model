@@ -52,9 +52,28 @@ after  (183)   for each discovered effect E (a recurring change in body token z_
 
 ## 4. Data check
 
-Measured on Card 181's 100 training episodes before the gate:
-- Number of distinct successes and failed attempts for each target Crafter interaction: `collect_wood`, `place_table`, `make_wood_pickaxe`, `collect_stone`, `make_stone_pickaxe`, `collect_coal`, `collect_iron`, `place_furnace`, `make_iron_pickaxe`, plus damage/spoiler events (`zombie`/`skeleton`).
-- Verify that every tested action has at least 30 successes and 30 failures (if rare ones like `make_iron_pickaxe` have fewer, record exact counts and report the P19 curve down to 10 occurrences).
+Done 2026-11-29 on card 181's 100 learning episodes (`tools/card183/datacheck.py`, `runs/183/datacheck.json`). A try is the action taken (for collecting: `do` while facing that material); it succeeded if the game's own counter rose on that step. The gate has not been run.
+
+| Interaction | Tries | Successes | Failed tries | 30 of each? |
+|---|---|---|---|---|
+| place_table | 440 | 304 | 136 | yes |
+| place_furnace | 353 | 75 | 278 | yes |
+| place_stone | 589 | 410 | 179 | yes |
+| make_wood_pickaxe | 442 | 107 | 335 | yes |
+| make_wood_sword | 382 | 110 | 272 | yes |
+| make_stone_pickaxe | 384 | 46 | 338 | yes |
+| make_stone_sword | 387 | 39 | 348 | yes |
+| collect_wood (`do` facing a tree) | 1,185 | 1,185 | 0 | no failed try; none is possible (no requirement) |
+| **collect_stone (`do` facing stone)** | 1,081 | 1,081 | **0** | **no** |
+| collect_coal, collect_iron | 5, 1 | 5, 0 | 0, 1 | no |
+| make_iron_pickaxe, make_iron_sword | 349, 358 | 0, 0 | all | no success |
+| place_plant | 327 | 12 | 315 | no |
+| health drops | 785 | 320 with a zombie within one cell (13,292 steps have one there); 381 with a skeleton or arrow in view | | |
+
+- **Seven interactions meet the count bar** (the card asks for six): the two placements and four makes above, and place_stone. They cover a body condition alone (place_table: wood), a body condition with a nearby table (the four makes) and two body conditions with a table (the stone tools).
+- **The card's own example cannot be tested on this data: "collect_stone needs a wood pickaxe".** The script never faces stone without a pickaxe and the random 15% of actions did not either: 0 failed tries in 1,081. A contrast over memory can find "`do` gives stone only when a stone-like token is in front" (there are thousands of `do` on other things) and must leave the pickaxe as untested, which the card's last paragraph already expects. Finding it needs tries the script does not make: either a supplementary recording that walks to stone before the tools are made, or the learner's own experiments (P15, card 184).
+- **Iron is out of reach** in 900 steps: 0 iron pickaxes in 100 learning episodes, 1 in 40 test episodes.
+- This install's rules differ from the published ones (card 181): a table costs 2 wood, a furnace 4 stone, and neither furnace nor iron tools need what the card's title examples assume. The truth the statements are scored against is `crafter/data.yaml` as installed.
 
 ## 5. Feasibility gate
 

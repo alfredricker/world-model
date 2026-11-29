@@ -18,10 +18,10 @@ The papers agents should work from until the user changes or requests a change t
   OGBench `visual-scene`. The project's own part, conditions and backward
   search, draws on the last four rows.
 - **Until:** the user changes it.
-- **Note, 2026-11-29:** the judged world moved to Craftium (the user;
-  CHARTER, Current world). The rows below were chosen for `visual-scene`
-  and stay until the user sets the focus for Craftium; `ogbench` is no
-  longer the main world.
+- **Note, 2026-11-29:** the judged world moved to Crafter, with Craftium
+  as the portability target (the user; CHARTER, Current world). The rows
+  below were chosen for `visual-scene` and stay until the user sets the
+  focus for Crafter; `ogbench` is no longer the main world.
 
 | Paper (papi name) | What to take from it |
 | ----------------- | -------------------- |
