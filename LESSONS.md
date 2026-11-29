@@ -96,7 +96,14 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   their correlation from step one flattens half of them. Pool a variable's factors when
   scoring. A variable worth little to the loss (the cube: 0.02 nats) is the one lost: in 1 seed
   of 3 at 6 coordinates, 2 of 6 at 8, none of 6 at 12. One seed per setting showed none of
-  this. Of several seeds keep the lowest held-out loss. *Evidence:* cards 116.1, 119, 145, 172-176.
+  this. Of several seeds keep the lowest held-out loss. A state that reads every variable at AUROC 0.98 on its own
+  frames can still fail the agent: used as the scene model's targets it kept the locks and lost the drawer, and the two
+  put-away tasks with it (42% and 8% against 88% and 76%). Judge a state on the frames and the readings the agent needs
+  (the hand on the part, the variable a chain reads most), before a live run. Card 179: the fit, not the rules, decided it.
+  Chosen by the steadiness of each fixture's value between touches (label-free), the state gives og5's live score (90.4%);
+  the lowest-loss fit stays at 64% under the same rules. A check that names a "likely cause" needs the arm that tests it.
+  Measure a cut on the kind of pairs it will judge (distant frames, not consecutive ones): 5 points on the widest cells.
+  *Evidence:* cards 116.1, 119, 145, 172-177, 179.
 - **A cost on how many tokens change merges the agent with what it
   moves** (65% of the cube in the arm's token). Change one loss term per
   arm. *Evidence:* card 124.
@@ -207,6 +214,11 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   detaching $\beta$ in multi-step segment loss) trained in 15.5s on pure random play achieves **100.00%** reachability across 224,448 fresh
   queries (including unseen DoorKey-16x16 and 6-room KeyCorridor) and pairs with batched event-level BFS + P14 superset refutation at all
   BFS depths to reach **97.1%** (vs 98.1% Dijkstra) while running **2.71× faster** overall (**4.53×** on KeyCorridor).
+- **Edges that prediction needs are not the edges an imagined action needs** (card 178). A head that sums every other
+  slot's message lets a part that cannot matter move a prediction (a quarter of drawer pulls), and a search flips that
+  part to make its chain fit. Closing the wrong edges cures it. Finding them by leaving a slot out fails when one slot
+  shows another's state (a handle painted with its lock: the edge is not needed to predict). Set the true edges by hand
+  at the gate first: here that showed the cure would not close the gap (put-away 65% against 84%).
 - **Unify reachability and cell-effect prediction with an additive DeepSet-L1 item encoder and contrast-balanced sampling**
   (card 166): softmax attention over out-of-view items lets distractor opened doors corrupt key/locked-door predictions on unseen 6-room
   layouts (KeyCorridor 77–80%), while multiplicative sigmoid gates die at initialization (`ct_mean = 7.6e-6`). An additive DeepSet with

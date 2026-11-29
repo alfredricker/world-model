@@ -9,34 +9,29 @@ finished system must satisfy. This file governs how we move toward them.
 
 ## Current world
 
-**OGBench `visual-scene`** (the user, 2026-10-31, card
-[113](experiments/113-post-mortem-learned-stack/card.md); Park et al.
-2024). A simulated UR5e arm with a cube, a drawer, a window and two
-buttons. Each button toggles the lock on the drawer or the window.
+**Crafter** (the user, 2026-11-29: switched from Craftium after dropping draft card [180](experiments/180-a-belief-test-bed-in-craftium/card.md) before running, to build and test the portable `(p, z, t)` token-memory, property-statement and backward-chaining brain without 3D adapter bottlenecks; Hafner 2021). A 2D top-down egocentric survival world: scrolling partial view, static resources and crafted structures, wandering mobs, day and night, spoilers, and multi-step tool/condition chains. Against `visual-scene` it removes fixed-camera slots, full observability, static-only dynamics, and fixed object identities. Craftium remains the portability test target once the `(p, z, t)` brain passes in Crafter.
 
 - **The learner receives:**
-  - the 64 × 64 RGB frame;
-  - its previous action: a 5-D end-effector displacement (x, y, z,
-    gripper yaw, gripper opening);
-  - the arm's own state, if OGBench provides it (proprioception, GOAL C1;
-    to be checked in the thinking session);
-  - at test time, a goal given as example frames of the target condition.
-- **The learner never receives** object states, lock states or the
-  evaluator's success flags while learning. OGBench's state observations
-  are for scoring and for upper bounds only.
-- **Experience:** `visual-scene-play-v0`, 1 million transitions of
-  scripted random interaction, without reward (declared, C3).
-- **Portability tests.** Crafter and Craftium (card 107's setup,
-  `tools/card107/setup.sh`) are run when a version is to be adopted, in
-  place of MiniGrid's three tiers. Rule 10's breaking worlds stay as smoke
-  tests where the adapter can read them.
+  - the 64 × 64 RGB egocentric frame;
+  - its previous discrete action (move, turn, do, sleep, place, make);
+  - its own 2D pose (position and facing direction; proprioception, GOAL C1).
+- **The learner never receives** simulator tile IDs, mob positions, inventory labels or milestone rewards while learning. Simulator state is for scoring and upper bounds only.
+- **Experience and goals:** reward-free play (mixed random/scripted at first, declared C3; own play once acting begins). Goals are target conditions (example states or condition specifications, C1).
+- **Portability tests** stay paused (the user, 2026-11-01). Craftium (`tools/card107/cprun`, probe notes in `runs/180/ctl.json`) and rule 10's breaking worlds stay as later portability/smoke tests.
 
 **History.** MiniGrid's DoorKey-8x8, BlockedUnlockPickup and
 ObstructedMaze-Full were the standing evaluation from 2026-10-05, and the
 adoption test until 2026-10-31. Version 27's scores are in
 ARCHITECTURE.md. Crafter was the judged world from 2026-10-11, and
-Craftium from 2026-10-13 (Malagón et al. 2025, card 107). Their cards
-stand as evidence in `experiments/archive/`.
+Craftium from 2026-10-13 (card 107). Their cards stand as evidence in
+`experiments/archive/`. OGBench `visual-scene` (Park et al. 2024) was
+the judged world from 2026-10-31 (card
+[113](experiments/113-post-mortem-learned-stack/card.md)) to 2026-11-29:
+a simulated arm with a cube, a drawer, a window and two buttons that
+lock them, learned from recorded reward-free play, with goals given as
+frames. Versions og1–og6 were built there (cards 114–179); they read
+256-pixel frames, the arm's pose and its contact sensor, and never the
+simulator's object or lock states.
 
 ## Capability ladder
 
@@ -46,14 +41,15 @@ every rung below it has passed.
 | Rung | Property (GOAL.md) | Capability | Test that shows it | Status |
 |---|---|---|---|---|
 | 1 | P6 | System 1 predicts action effects from pixels | Card [114](experiments/114-lock-effects-from-pixels/card.md): from a real frame and the actions after it, the model predicts that a pull opens the drawer or window when unlocked and not when locked (each ≥ 90%), and that a press flips the lock (≥ 90%), at the step the effect shows; within 5 points of the same model on OGBench's state observations. "No change" and "lock-blind" each fail one lock state. Card [114.1](experiments/114.1-counterfactual-lock/card.md): the same with the lock flipped in the simulator and the actions kept (actions alone fail) | passed (114, 114.1) |
-| 2 | P7, P4 | Segment events: boundaries and conditions without labels | Card [115](experiments/115-boundaries-from-surprise/card.md): boundaries from System 1's surprise match the simulator's condition changes (F1 ≥ 0.6 within one model step, 0.15 above plain change, 80% on the changing object); then each object's stable states between boundaries match the simulator's condition variables (set by the conditions card) | open |
-| 3 | P9 | Skills reach single conditions | A goal-conditioned policy reaches one-condition goals given as example frames (drawer open, button pressed, cube at a place) from new starts | sketch |
-| 4 | P12, P19 | Know the conditions of skills | Learned preconditions name the true ones (opening the drawer needs it unlocked), scored against the simulator's state: precision and recall ≥ 0.9, with the curve against distinct occurrences (P19) | sketch |
-| 5 | P12 | Act to reach an unrewarded subgoal that enables a goal | On tasks that need an unlock, the agent presses the button first with no reward for it; success against HIQL's published per-task scores | sketch |
-| 6 | P21 | Deliberate over chains of conditions | `visual-scene`'s longest tasks (up to eight atomic behaviors), with compute reported (P17) | sketch |
-| 7 | P2, P10 | Evaluate conditions from memory | Defined when rung 6 passes | sketch |
+| 2 | P7, P4 | Segment events: boundaries and conditions without labels | Card [115](experiments/115-boundaries-from-surprise/card.md): boundaries from System 1's surprise match the simulator's condition changes (F1 ≥ 0.6 within one model step, 0.15 above plain change, 80% on the changing object); then each object's stable states between boundaries match the simulator's condition variables (set by the conditions card) | shown on `visual-scene`, not by this test. Surprise gave no usable boundaries (card 115, uninterpretable); boundaries come from the arm's contact sensor (card [120](experiments/120-touch-brackets-events/card.md), pass) and conditions from changes of state between touches (card [125.2](experiments/125.2-chain-by-change-of-state/card.md), pass). Without touch or labels, a 12-number state gives every variable its own coordinates in 6 of 6 fits (card [176](experiments/176-every-variable-in-every-seed-at-8-or-12/card.md), pass) |
+| 3 | P9 | Skills reach single conditions | A goal-conditioned policy reaches one-condition goals given as example frames (drawer open, button pressed, cube at a place) from new starts | shown on `visual-scene` with a declared limit: a skill is a remembered touch done again, shifted to where the object is (cards [127](experiments/127-plans-from-remembered-touches/card.md), [128](experiments/128-a-touch-moved-to-where-the-cube-is/card.md), [130](experiments/130-own-tries-first/card.md)). No goal-conditioned policy is learned |
+| 4 | P12, P19 | Know the conditions of skills | Learned preconditions name the true ones (opening the drawer needs it unlocked), scored against the simulator's state: precision and recall ≥ 0.9, with the curve against distinct occurrences (P19) | shown on `visual-scene`, not scored as precision and recall. Which lock a pull depends on is found from memory (card 125.2, pass); the scene model predicts whether a pull works at 91.5% (the action alone 82.7%), and swapping the lock's slot flips 97.1% of its predictions (card [168](experiments/168-consequence-trained-scene-world-model/card.md), fail on 1 of 3 criteria, kept). The P19 curve was not measured |
+| 5 | P12 | Act to reach an unrewarded subgoal that enables a goal | On tasks that need an unlock, the agent presses the button first with no reward for it; success against HIQL's published per-task scores | passed on `visual-scene`: the task that needs an unlock 94%, and 0% without the condition check (card 127); 91.3% in og5 (card [169](experiments/169-zero-heuristic-event-bfs-on-ogbench/card.md)) against HIQL's published 81% |
+| 6 | P21 | Deliberate over chains of conditions | `visual-scene`'s longest tasks (up to eight atomic behaviors), with compute reported (P17) | passed on `visual-scene` (card 169, og5): the tasks of four and eight behaviors 87.3% and 78.0% against HIQL's published 20% and 3%, 2.9 ms per decision; og6 scores 96% and 76% on one seed (card [179](experiments/179-shut-by-two-clusters-and-a-cut-for-distant-frames/card.md)). Declared limit: what a touch does is written in the planner; taking it from the scene model lost 19–21 points on put-away chains (cards 170, 171, 178) |
+| 7 | P2, P10 | Evaluate conditions from memory | In Crafter (portability target: Craftium): conditions out of view (scrolling view, open-set `(p, z, t)` token memory without fixed slots or special flags) and conditions the world changes by itself (wandering mobs, nightfall, spoilers), used by backward chaining over learned property statements (cards 181–184) | next |
 | 8 | P3, P8 | Transfer and composition | Held-out combinations; `visual-puzzle`; Craftium | sketch |
 
+Statuses of rungs 2–7 updated 2026-11-29 (the user): rungs 2–6 are judged on `visual-scene` as recorded above; rung 7 and the portable `(p, z, t)` token-memory + backward-statement brain are built and tested in Crafter (cards 181–184), with Craftium as the portability target.
 Rung 2 (event segmentation) inserted by the user, 2026-11-01; the rungs
 after it moved down one. Rungs replaced by the user, 2026-10-31 (card 113). The former rungs 1–7
 (conditions of effects, conditions from memory, skills, unrewarded
@@ -313,16 +309,21 @@ and a boundary is perceived where a tracked feature changes unpredictably
 (Zacks et al. 2007). Skills are read from the segments. Far-future
 thinking runs over conditions, never over rolled-out latent states.
 
+Statuses updated 2026-11-29 (the user), when the judged world moved to
+Craftium. The first step not built is step 6, belief over conditions,
+and it is built in Craftium; steps 2–5 are rebuilt there only as far as
+step 6 needs them.
+
 | Step | Part | What it is | Before 113 | Status |
 |---|---|---|---|---|
-| 1 | System 1, one step | An action-conditioned transition model over the encoder's patch tokens, for every action and the world's own changes | Series 105 in Crafter, with the view placed by the pose (105.10) | built (cards 114, 114.1) |
-| 2 | Event segmentation | Temporal: boundaries where System 1's prediction of a tracked feature fails beyond its usual error. Perceptual: objects from a pretrained segmenter (masks, correspondence). Conditions are each object's stable states between its boundaries | Common fate grouped tiles into objects (102.2); surprise against expected noise (LITERATURE, series 103) | not started |
-| 3 | Skills (options) in System 1 | A goal-conditioned policy and a learned closeness from reward-free play by hindsight; a skill runs toward a target condition and ends when it holds, stalls or a spoiler fires. The activity between boundaries gives candidate skills. Primitive actions are skills of one step | 097.1 learned walking in MiniGrid and stopped | not started |
-| 4 | Conditions of skills | Preconditions as regions of the encoder's space: where a skill reaching a condition succeeds against where it fails, by contrast over memory and by experiment | One-step effects: imagined alteration (105.4, 106), contrast over memory (111–111.3) | not started |
-| 5 | Statements over skills | ⟨skill and its target condition, conditions at the start, effect, spoilers, reliability⟩. Reliabilities from recall or a network | One-step statements as exact codes and offsets (105.5, 106) | not started |
-| 6 | Belief over conditions | b(condition \| state, memory) for what is out of view: seen now, else remembered and carried forward, else a prior | Card 109 (revise) | not started |
-| 7 | Planning over statements | Backward from the goal over remembered states and statements; forward, one statement at a time, for side effects, the world's own changes and spoilers | 105.5 (world 1) | not started |
-| 8 | Tests with the shape of GOAL P12's examples | `visual-scene`'s chained tasks, then Craftium: a spoiler, a condition kept over an interval, alternatives compared by belief | | not started |
+| 1 | System 1, one step | An action-conditioned transition model over the encoder's patch tokens, for every action and the world's own changes | Series 105 in Crafter, with the view placed by the pose (105.10) | built on `visual-scene` (cards 114, 114.1). og1–og6 do not use it: they predict a touch's effect, not the next frame |
+| 2 | Event segmentation | Temporal: boundaries where System 1's prediction of a tracked feature fails beyond its usual error. Perceptual: objects from a pretrained segmenter (masks, correspondence). Conditions are each object's stable states between its boundaries | Common fate grouped tiles into objects (102.2); surprise against expected noise (LITERATURE, series 103) | built on `visual-scene` in another form. Temporal: the contact sensor brackets a touch (card 120), not surprise (card 115). Conditions: steady states between touches (card 125.2), and a label-free state of 12 numbers (cards 173–176) that supplies the scene model's targets in og6 (card 179). Objects from a pretrained segmenter: not built (cards 116–116.2) |
+| 3 | Skills (options) in System 1 | A goal-conditioned policy and a learned closeness from reward-free play by hindsight; a skill runs toward a target condition and ends when it holds, stalls or a spoiler fires. The activity between boundaries gives candidate skills. Primitive actions are skills of one step | 097.1 learned walking in MiniGrid and stopped | partly, on `visual-scene`: remembered touches replayed and shifted to the object (cards 127–130). No learned policy, no learned closeness |
+| 4 | Conditions of skills | Preconditions as regions of the encoder's space: where a skill reaching a condition succeeds against where it fails, by contrast over memory and by experiment | One-step effects: imagined alteration (105.4, 106), contrast over memory (111–111.3) | built on `visual-scene`: the cause of a condition from memory (card 125.2); whether a pull will work, from the scene model (card 168) |
+| 5 | Statements over skills | ⟨skill and its target condition, conditions at the start, effect, spoilers, reliability⟩. Reliabilities from recall or a network | One-step statements as exact codes and offsets (105.5, 106) | partly, on `visual-scene`: the scene model says whether a touch changes its part; what it changes it to is written in the planner (card 169). Reliabilities from the agent's own tries (card 130). No spoilers |
+| 6 | Belief over conditions | b(condition \| state, memory) for what is out of view: seen now, else remembered and carried forward, else a prior | Card 109 (revise); a belief map in MiniGrid (card 167) | not started on the learned stack. **Next, in Craftium** |
+| 7 | Planning over statements | Backward from the goal over remembered states and statements; forward, one statement at a time, for side effects, the world's own changes and spoilers | 105.5 (world 1) | built on `visual-scene` as a breadth-first search over chains of touches, up to 8 deep (card 169) |
+| 8 | Tests with the shape of GOAL P12's examples | `visual-scene`'s chained tasks, then Craftium: a spoiler, a condition kept over an interval, alternatives compared by belief | | `visual-scene`'s chained tasks done (card 169; og6 in card 179). Craftium: not started |
 
 The planner's evaluation of a plan is a belief, not a time: the product
 of its statements' reliabilities, the beliefs in the conditions it relies

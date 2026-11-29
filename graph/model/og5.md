@@ -60,4 +60,4 @@ links:
   n: 750
   source: card 169
 ---
-og4 with its four scene readings replaced by one network trained on touch consequences ([card 168](../../experiments/168-consequence-trained-scene-world-model/card.md)) and its one-step rule replaced by a search over chains of touches through that network ([card 169](../../experiments/169-zero-heuristic-event-bfs-on-ogbench/card.md)). The current version, adopted by the user 2026-11-27.
+og4 with its four scene readings replaced by one network trained on touch consequences ([card 168](../../experiments/168-consequence-trained-scene-world-model/card.md)) and its one-step rule replaced by a search over chains of touches through that network ([card 169](../../experiments/169-zero-heuristic-event-bfs-on-ogbench/card.md)). Adopted by the user 2026-11-27; followed by og6 (2026-11-29).

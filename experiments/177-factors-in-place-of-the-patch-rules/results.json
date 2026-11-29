@@ -1,0 +1,1625 @@
+{
+ "card": "177",
+ "factor_fit": "k12_s5h",
+ "criterion1": {
+  "nine_cell_mean": 90.35,
+  "bar": 92.0,
+  "og5": 94.9,
+  "gap_to_og5": {
+   "cube table": -0.06,
+   "cube open drawer": 0.37,
+   "cube hidden": -12.17,
+   "drawer 1-4": -13.63,
+   "drawer 4-10": -11.66,
+   "drawer over10": -8.9,
+   "window 1-4": -3.34,
+   "window 4-10": -4.17,
+   "window over10": -4.27,
+   "lock0": 0.03,
+   "lock1": -0.13
+  },
+  "cells_more_than_5_under": [
+   "cube hidden",
+   "drawer 4-10",
+   "drawer over10"
+  ],
+  "pass": false
+ },
+ "criterion2": {
+  "pull_bal": 89.8,
+  "lock_swap_flip_pct": 93.54,
+  "og5_pull": 91.53,
+  "og5_swap": 97.05,
+  "pass": true
+ },
+ "criterion3": {
+  "tasks_pct": [
+   96.0,
+   86.0,
+   92.0,
+   42.0,
+   8.0
+  ],
+  "mean": 64.8,
+  "og5_tasks_pct": [
+   100.0,
+   90.0,
+   98.0,
+   88.0,
+   76.0
+  ],
+  "og5_mean": 90.4,
+  "tasks_more_than_10_under": [
+   4,
+   5
+  ],
+  "steps_when_solved": [
+   139.8,
+   414.9,
+   299.7,
+   354.1,
+   581.8
+  ],
+  "mean_touches": [
+   3.36,
+   8.86,
+   5.46,
+   5.86,
+   7.6
+  ],
+  "pass": false
+ },
+ "main": {
+  "names": [
+   "wnet_k12_s5h_0",
+   "wnet_k12_s5h_1",
+   "wnet_k12_s5h_2"
+  ],
+  "mean": {
+   "pairs": {
+    "cube table": 99.57,
+    "cube open drawer": 92.27,
+    "cube hidden": 80.2,
+    "drawer 1-4": 71.67,
+    "drawer 4-10": 84.27,
+    "drawer over10": 88.33,
+    "window 1-4": 78.13,
+    "window 4-10": 90.33,
+    "window over10": 93.23,
+    "lock0": 91.93,
+    "lock1": 93.0
+   },
+   "mean_non14_bal": 90.35,
+   "consequences": {
+    "pull_bal": 89.8,
+    "drawer_pull_bal": 85.83,
+    "window_pull_bal": 95.13,
+    "counterfactual_lock_flip_pct": 93.54,
+    "counterfactual_imagined_press_flip_pct": 65.24,
+    "drawer_hides_cube_bal": 70.57,
+    "drawer_touch_hides_cube_bal": 67.43
+   }
+  },
+  "per": {
+   "wnet_k12_s5h_0": {
+    "slot_kind": [
+     "lock",
+     "mov",
+     "slide",
+     "slide",
+     "lock"
+    ],
+    "var_map": {
+     "drawer": 3,
+     "window": 2,
+     "lock0": 0,
+     "lock1": 4
+    },
+    "pairs": {
+     "cube table": 99.5,
+     "cube open drawer": 92.1,
+     "cube hidden": 82.8,
+     "drawer 1-4": 71.3,
+     "drawer 4-10": 84.5,
+     "drawer over10": 88.9,
+     "window 1-4": 77.8,
+     "window 4-10": 90.1,
+     "window over10": 93.1,
+     "lock0": 92.0,
+     "lock1": 93.0
+    },
+    "mean_non14_bal": 90.67,
+    "cube_median_cm": {
+     "table": 0.38,
+     "open": 0.95
+    },
+    "consequences": {
+     "pull_bal": 90.8,
+     "drawer_pull_bal": 86.5,
+     "window_pull_bal": 96.5,
+     "n_pulls": [
+      916,
+      762
+     ],
+     "counterfactual_lock_flip_pct": 93.7,
+     "counterfactual_imagined_press_flip_pct": 66.82,
+     "drawer_hides_cube_bal": 68.9,
+     "drawer_touch_hides_cube_bal": 66.0,
+     "n_open_transitions": [
+      101,
+      814
+     ]
+    }
+   },
+   "wnet_k12_s5h_1": {
+    "slot_kind": [
+     "lock",
+     "mov",
+     "slide",
+     "slide",
+     "lock"
+    ],
+    "var_map": {
+     "drawer": 3,
+     "window": 2,
+     "lock0": 0,
+     "lock1": 4
+    },
+    "pairs": {
+     "cube table": 99.7,
+     "cube open drawer": 94.1,
+     "cube hidden": 80.9,
+     "drawer 1-4": 71.3,
+     "drawer 4-10": 84.3,
+     "drawer over10": 88.1,
+     "window 1-4": 78.1,
+     "window 4-10": 90.4,
+     "window over10": 93.2,
+     "lock0": 91.9,
+     "lock1": 93.0
+    },
+    "mean_non14_bal": 90.62,
+    "cube_median_cm": {
+     "table": 0.36,
+     "open": 0.77
+    },
+    "consequences": {
+     "pull_bal": 89.5,
+     "drawer_pull_bal": 85.6,
+     "window_pull_bal": 94.8,
+     "n_pulls": [
+      916,
+      762
+     ],
+     "counterfactual_lock_flip_pct": 92.41,
+     "counterfactual_imagined_press_flip_pct": 66.82,
+     "drawer_hides_cube_bal": 68.6,
+     "drawer_touch_hides_cube_bal": 65.9,
+     "n_open_transitions": [
+      101,
+      814
+     ]
+    }
+   },
+   "wnet_k12_s5h_2": {
+    "slot_kind": [
+     "lock",
+     "mov",
+     "slide",
+     "slide",
+     "lock"
+    ],
+    "var_map": {
+     "drawer": 3,
+     "window": 2,
+     "lock0": 0,
+     "lock1": 4
+    },
+    "pairs": {
+     "cube table": 99.5,
+     "cube open drawer": 90.6,
+     "cube hidden": 76.9,
+     "drawer 1-4": 72.4,
+     "drawer 4-10": 84.0,
+     "drawer over10": 88.0,
+     "window 1-4": 78.5,
+     "window 4-10": 90.5,
+     "window over10": 93.4,
+     "lock0": 91.9,
+     "lock1": 93.0
+    },
+    "mean_non14_bal": 89.76,
+    "cube_median_cm": {
+     "table": 0.37,
+     "open": 0.99
+    },
+    "consequences": {
+     "pull_bal": 89.1,
+     "drawer_pull_bal": 85.4,
+     "window_pull_bal": 94.1,
+     "n_pulls": [
+      916,
+      762
+     ],
+     "counterfactual_lock_flip_pct": 94.52,
+     "counterfactual_imagined_press_flip_pct": 62.08,
+     "drawer_hides_cube_bal": 74.2,
+     "drawer_touch_hides_cube_bal": 70.4,
+     "n_open_transitions": [
+      101,
+      814
+     ]
+    }
+   }
+  }
+ },
+ "other_fits": {
+  "wnet_k12_s0h_0": {
+   "slot_kind": [
+    "lock",
+    "mov",
+    "slide",
+    "slide",
+    "lock"
+   ],
+   "nine_cell": 90.42,
+   "pull": 90.8,
+   "swap": 98.36,
+   "hide": 59.3,
+   "pairs": {
+    "cube table": 99.3,
+    "cube open drawer": 92.6,
+    "cube hidden": 79.6,
+    "drawer 1-4": 82.7,
+    "drawer 4-10": 90.9,
+    "drawer over10": 91.5,
+    "window 1-4": 76.6,
+    "window 4-10": 85.6,
+    "window over10": 89.3,
+    "lock0": 91.9,
+    "lock1": 93.1
+   }
+  },
+  "wnet_k12_s1h_0": {
+   "slot_kind": [
+    "lock",
+    "mov",
+    "other",
+    "slide",
+    "other"
+   ],
+   "nine_cell": 81.66,
+   "pull": 66.9,
+   "swap": 77.42,
+   "hide": 56.0,
+   "pairs": {
+    "cube table": 99.8,
+    "cube open drawer": 92.1,
+    "cube hidden": 79.4,
+    "drawer 1-4": 77.6,
+    "drawer 4-10": 86.1,
+    "drawer over10": 88.7,
+    "window 1-4": 68.6,
+    "window 4-10": 70.2,
+    "window over10": 68.6,
+    "lock0": 92.0,
+    "lock1": 58.0
+   }
+  },
+  "wnet_k12_s2h_0": {
+   "slot_kind": [
+    "lock",
+    "mov",
+    "slide",
+    "slide",
+    "lock"
+   ],
+   "nine_cell": 90.9,
+   "pull": 89.9,
+   "swap": 95.9,
+   "hide": 65.1,
+   "pairs": {
+    "cube table": 99.4,
+    "cube open drawer": 90.4,
+    "cube hidden": 80.8,
+    "drawer 1-4": 77.5,
+    "drawer 4-10": 90.1,
+    "drawer over10": 91.0,
+    "window 1-4": 77.3,
+    "window 4-10": 89.1,
+    "window over10": 92.3,
+    "lock0": 91.9,
+    "lock1": 93.1
+   }
+  },
+  "wnet_k12_s3h_0": {
+   "slot_kind": [
+    "lock",
+    "mov",
+    "slide",
+    "slide",
+    "lock"
+   ],
+   "nine_cell": 88.76,
+   "pull": 90.6,
+   "swap": 77.19,
+   "hide": 52.8,
+   "pairs": {
+    "cube table": 99.5,
+    "cube open drawer": 91.6,
+    "cube hidden": 77.8,
+    "drawer 1-4": 76.5,
+    "drawer 4-10": 84.2,
+    "drawer over10": 87.2,
+    "window 1-4": 74.8,
+    "window 4-10": 84.6,
+    "window over10": 89.9,
+    "lock0": 91.6,
+    "lock1": 92.4
+   }
+  },
+  "wnet_k12_s4h_0": {
+   "slot_kind": [
+    "lock",
+    "mov",
+    "slide",
+    "slide",
+    "lock"
+   ],
+   "nine_cell": 90.64,
+   "pull": 90.5,
+   "swap": 95.92,
+   "hide": 69.1,
+   "pairs": {
+    "cube table": 99.6,
+    "cube open drawer": 90.3,
+    "cube hidden": 84.8,
+    "drawer 1-4": 77.6,
+    "drawer 4-10": 86.4,
+    "drawer over10": 87.3,
+    "window 1-4": 77.5,
+    "window 4-10": 88.7,
+    "window over10": 93.9,
+    "lock0": 91.8,
+    "lock1": 93.0
+   }
+  }
+ },
+ "reported": {
+  "imagined_press_flip_pct": 65.24,
+  "og5_imagined_press": 80.24,
+  "drawer_touch_hides_cube": 67.43,
+  "og5_hide": 82.2
+ },
+ "practice": {
+  "dev50": {
+   "mode": "dev",
+   "seed": 31,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 88.0,
+   "cube_hidden_pct": 0.0,
+   "cube_within_4cm_pct": 100.0,
+   "mean_steps_when_success": 195.8,
+   "mean_touches": 4.96,
+   "mean_bfs_ms": 2.266,
+   "p95_bfs_ms": 2.644,
+   "mean_expansions": 5.7,
+   "p14_recoveries": 12
+  },
+  "mix50": {
+   "mode": "mix",
+   "seed": 32,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 92.0,
+   "cube_hidden_pct": 0.0,
+   "cube_within_4cm_pct": 98.0,
+   "mean_steps_when_success": 307.8,
+   "mean_touches": 5.72,
+   "mean_bfs_ms": 1.688,
+   "p95_bfs_ms": 3.367,
+   "mean_expansions": 7.87,
+   "p14_recoveries": 14
+  },
+  "put50": {
+   "mode": "put",
+   "seed": 33,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 28.0,
+   "cube_hidden_pct": 30.0,
+   "cube_within_4cm_pct": 28.0,
+   "mean_steps_when_success": 337.7,
+   "mean_touches": 5.2,
+   "mean_bfs_ms": 2.606,
+   "p95_bfs_ms": 4.262,
+   "mean_expansions": 9.79,
+   "p14_recoveries": 11
+  },
+  "distinct_touches_tried": 221,
+  "total_tries": 644
+ },
+ "og5_practice": {
+  "dev50": {
+   "mode": "dev",
+   "seed": 31,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 98.0,
+   "cube_hidden_pct": 0.0,
+   "cube_within_4cm_pct": 100.0,
+   "mean_steps_when_success": 140.0,
+   "mean_touches": 3.18,
+   "mean_bfs_ms": 1.58,
+   "p95_bfs_ms": 2.744,
+   "mean_expansions": 4.32,
+   "p14_recoveries": 3
+  },
+  "mix50": {
+   "mode": "mix",
+   "seed": 32,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 78.0,
+   "cube_hidden_pct": 0.0,
+   "cube_within_4cm_pct": 84.0,
+   "mean_steps_when_success": 270.1,
+   "mean_touches": 5.26,
+   "mean_bfs_ms": 1.855,
+   "p95_bfs_ms": 3.442,
+   "mean_expansions": 8.61,
+   "p14_recoveries": 2
+  },
+  "put50": {
+   "mode": "put",
+   "seed": 33,
+   "episodes": 50,
+   "nocond": false,
+   "success_pct": 80.0,
+   "cube_hidden_pct": 86.0,
+   "cube_within_4cm_pct": 82.0,
+   "mean_steps_when_success": 294.8,
+   "mean_touches": 5.22,
+   "mean_bfs_ms": 2.415,
+   "p95_bfs_ms": 3.839,
+   "mean_expansions": 8.0,
+   "p14_recoveries": 3
+  },
+  "distinct_touches_tried": 182,
+  "total_tries": 533
+ },
+ "after_verdict_drawer": {
+  "stages": {
+   "card168": {
+    "targets": {
+     "drawer": {
+      "slot": 3,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.931,
+      "changed_bal": 84.6
+     },
+     "window": {
+      "slot": 2,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.97,
+      "changed_bal": 84.6
+     },
+     "shut_rule": {
+      "container_is_drawer": true,
+      "bal": 91.9,
+      "bal_best_cut_on_the_value": 96.3,
+      "truly_shut_pct": 39.5,
+      "called_shut_pct": 36.4,
+      "called_shut_but_open_cm_median": 11.7
+     },
+     "cube_in_view_target": {
+      "frames_with_target_pct": 85.1,
+      "bal_all": 97.5,
+      "cube_in_drawer": {
+       "n": 1511,
+       "with_target_pct": 92.0,
+       "bal": 96.1
+      }
+     }
+    },
+    "pairs_model": {
+     "drawer": {
+      "best_cut": {
+       "4-10": 96.8,
+       "over10": 98.9
+      },
+      "pairs_scored_pct": 100.0,
+      "own_cut": {
+       "4-10": 96.2,
+       "over10": 97.3
+      }
+     },
+     "window": {
+      "best_cut": {
+       "4-10": 94.3,
+       "over10": 99.0
+      },
+      "pairs_scored_pct": 100.0,
+      "own_cut": {
+       "4-10": 94.6,
+       "over10": 97.6
+      }
+     }
+    }
+   },
+   "k12_s5h": {
+    "targets": {
+     "drawer": {
+      "slot": 3,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.846,
+      "changed_bal": 82.7
+     },
+     "window": {
+      "slot": 2,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.961,
+      "changed_bal": 84.8
+     },
+     "shut_rule": {
+      "container_is_drawer": true,
+      "bal": 68.8,
+      "bal_best_cut_on_the_value": 94.3,
+      "truly_shut_pct": 39.5,
+      "called_shut_pct": 16.2,
+      "called_shut_but_open_cm_median": 5.3
+     },
+     "cube_in_view_target": {
+      "frames_with_target_pct": 81.7,
+      "bal_all": 94.0,
+      "cube_in_drawer": {
+       "n": 1257,
+       "with_target_pct": 76.5,
+       "bal": 93.7
+      }
+     }
+    },
+    "state": {
+     "drawer": {
+      "coordinates": [
+       2,
+       4,
+       5,
+       7,
+       9
+      ],
+      "opening_max_cm": 16.1,
+      "r2_first_direction": 0.777,
+      "r2_coordinates_linear": 0.942,
+      "r2_coordinates_quadratic": 0.962,
+      "r2_whole_state_quadratic": 0.963,
+      "rank_corr_first_direction": 0.926,
+      "median_error_cm": {
+       "all": 0.37,
+       "cube_on_table_hand_away": 0.27,
+       "cube_in_drawer_hand_away": 0.39,
+       "hand_at_part": 0.7
+      },
+      "frames_pct": {
+       "cube_in_drawer": 22.3,
+       "hand_at_part": 19.4
+      },
+      "read_out_fitted_with_cube_on_table": {
+       "shift_cm_cube_on_table": 0.08,
+       "shift_cm_cube_in_drawer": -7.36,
+       "median_error_cm_cube_in_drawer": 2.83
+      },
+      "steps_of_4cm": [
+       {
+        "cm": "0-4",
+        "n": 1823,
+        "mean": 0.85,
+        "sd": 0.71
+       },
+       {
+        "cm": "4-8",
+        "n": 490,
+        "mean": -0.07,
+        "sd": 0.08
+       },
+       {
+        "cm": "8-12",
+        "n": 557,
+        "mean": -0.28,
+        "sd": 0.17
+       },
+       {
+        "cm": "12-16",
+        "n": 605,
+        "mean": -0.93,
+        "sd": 0.2
+       },
+       {
+        "cm": "16-20",
+        "n": 465,
+        "mean": -1.13,
+        "sd": 0.05
+       }
+      ],
+      "separation_of_adjacent_steps": [
+       1.81,
+       1.61,
+       3.52,
+       1.34
+      ]
+     },
+     "window": {
+      "coordinates": [
+       8,
+       11
+      ],
+      "opening_max_cm": 20.1,
+      "r2_first_direction": 0.955,
+      "r2_coordinates_linear": 0.96,
+      "r2_coordinates_quadratic": 0.969,
+      "r2_whole_state_quadratic": 0.978,
+      "rank_corr_first_direction": 0.965,
+      "median_error_cm": {
+       "all": 0.73,
+       "cube_on_table_hand_away": 0.69,
+       "cube_in_drawer_hand_away": 0.45,
+       "hand_at_part": 0.98
+      },
+      "frames_pct": {
+       "cube_in_drawer": 22.3,
+       "hand_at_part": 18.2
+      },
+      "read_out_fitted_with_cube_on_table": {
+       "shift_cm_cube_on_table": -0.02,
+       "shift_cm_cube_in_drawer": -0.35,
+       "median_error_cm_cube_in_drawer": 0.41
+      },
+      "steps_of_4cm": [
+       {
+        "cm": "0-4",
+        "n": 1552,
+        "mean": -1.05,
+        "sd": 0.2
+       },
+       {
+        "cm": "4-8",
+        "n": 406,
+        "mean": -0.52,
+        "sd": 0.2
+       },
+       {
+        "cm": "8-12",
+        "n": 433,
+        "mean": -0.0,
+        "sd": 0.19
+       },
+       {
+        "cm": "12-16",
+        "n": 362,
+        "mean": 0.36,
+        "sd": 0.18
+       },
+       {
+        "cm": "16-20",
+        "n": 902,
+        "mean": 0.95,
+        "sd": 0.25
+       },
+       {
+        "cm": "20-24",
+        "n": 367,
+        "mean": 1.53,
+        "sd": 0.05
+       }
+      ],
+      "separation_of_adjacent_steps": [
+       2.63,
+       2.61,
+       1.95,
+       2.77,
+       3.25
+      ]
+     }
+    },
+    "pairs": {
+     "drawer": {
+      "one frame, first direction": {
+       "best_cut": {
+        "4-10": 80.7,
+        "over10": 92.6
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 88.9,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 87.9,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 84.3,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 90.3,
+        "n": 6974
+       }
+      },
+      "one frame, the factor's coordinates": {
+       "best_cut": {
+        "4-10": 81.3,
+        "over10": 87.8
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 74.3,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 90.0,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 78.7,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 88.2,
+        "n": 6974
+       }
+      },
+      "carried value (the target's form)": {
+       "best_cut": {
+        "4-10": 84.1,
+        "over10": 91.5
+       },
+       "pairs_scored_pct": 86.7,
+       "cube in drawer in either frame": {
+        "bal": 88.8,
+        "n": 3049
+       },
+       "cube on table in both": {
+        "bal": 88.6,
+        "n": 6145
+       },
+       "hand at part in either frame": {
+        "bal": 84.5,
+        "n": 2220
+       },
+       "hand away in both": {
+        "bal": 90.0,
+        "n": 6974
+       }
+      },
+      "model wnet_k12_s5h_0.pt": {
+       "best_cut": {
+        "4-10": 82.6,
+        "over10": 93.4
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 84.5,
+        "over10": 88.9
+       },
+       "cube in drawer in either frame": {
+        "bal": 89.9,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 89.2,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 86.5,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 90.8,
+        "n": 6974
+       },
+       "value_corr_with_truth": 0.88
+      },
+      "model wnet_k12_s5h_1.pt": {
+       "best_cut": {
+        "4-10": 83.2,
+        "over10": 92.9
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 84.3,
+        "over10": 88.1
+       },
+       "cube in drawer in either frame": {
+        "bal": 89.3,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 89.3,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 87.6,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 90.3,
+        "n": 6974
+       },
+       "value_corr_with_truth": 0.882
+      },
+      "model wnet_k12_s5h_2.pt": {
+       "best_cut": {
+        "4-10": 83.2,
+        "over10": 92.8
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 84.0,
+        "over10": 88.0
+       },
+       "cube in drawer in either frame": {
+        "bal": 89.2,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 89.2,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 86.0,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 90.8,
+        "n": 6974
+       },
+       "value_corr_with_truth": 0.877
+      }
+     },
+     "window": {
+      "one frame, first direction": {
+       "best_cut": {
+        "4-10": 88.8,
+        "over10": 98.5
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.8,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.6,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 92.2,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 96.7,
+        "n": 7395
+       }
+      },
+      "one frame, the factor's coordinates": {
+       "best_cut": {
+        "4-10": 88.8,
+        "over10": 98.5
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.8,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.6,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 92.2,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 96.7,
+        "n": 7395
+       }
+      },
+      "carried value (the target's form)": {
+       "best_cut": {
+        "4-10": 87.7,
+        "over10": 97.2
+       },
+       "pairs_scored_pct": 88.1,
+       "cube in drawer in either frame": {
+        "bal": 94.1,
+        "n": 3099
+       },
+       "cube on table in both": {
+        "bal": 94.1,
+        "n": 6373
+       },
+       "hand at part in either frame": {
+        "bal": 89.4,
+        "n": 2077
+       },
+       "hand away in both": {
+        "bal": 95.6,
+        "n": 7395
+       }
+      },
+      "model wnet_k12_s5h_0.pt": {
+       "best_cut": {
+        "4-10": 89.2,
+        "over10": 98.6
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 90.1,
+        "over10": 93.1
+       },
+       "cube in drawer in either frame": {
+        "bal": 94.5,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 96.0,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 90.8,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 97.4,
+        "n": 7395
+       },
+       "value_corr_with_truth": 0.974
+      },
+      "model wnet_k12_s5h_1.pt": {
+       "best_cut": {
+        "4-10": 89.8,
+        "over10": 98.2
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 90.4,
+        "over10": 93.2
+       },
+       "cube in drawer in either frame": {
+        "bal": 94.4,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.9,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 90.8,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 97.2,
+        "n": 7395
+       },
+       "value_corr_with_truth": 0.975
+      },
+      "model wnet_k12_s5h_2.pt": {
+       "best_cut": {
+        "4-10": 88.4,
+        "over10": 98.6
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 90.5,
+        "over10": 93.4
+       },
+       "cube in drawer in either frame": {
+        "bal": 94.6,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.6,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 90.5,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 97.1,
+        "n": 7395
+       },
+       "value_corr_with_truth": 0.974
+      }
+     }
+    }
+   },
+   "k12_s2h": {
+    "targets": {
+     "drawer": {
+      "slot": 3,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.914,
+      "changed_bal": 85.1
+     },
+     "window": {
+      "slot": 2,
+      "frames_with_target_pct": 93.7,
+      "value_corr": 0.96,
+      "changed_bal": 84.7
+     },
+     "shut_rule": {
+      "container_is_drawer": true,
+      "bal": 77.1,
+      "bal_best_cut_on_the_value": 93.3,
+      "truly_shut_pct": 39.5,
+      "called_shut_pct": 23.6,
+      "called_shut_but_open_cm_median": 13.5
+     },
+     "cube_in_view_target": {
+      "frames_with_target_pct": 80.2,
+      "bal_all": 91.5,
+      "cube_in_drawer": {
+       "n": 1122,
+       "with_target_pct": 68.3,
+       "bal": 91.1
+      }
+     }
+    },
+    "state": {
+     "drawer": {
+      "coordinates": [
+       0,
+       2,
+       4,
+       9
+      ],
+      "opening_max_cm": 16.1,
+      "r2_first_direction": 0.923,
+      "r2_coordinates_linear": 0.961,
+      "r2_coordinates_quadratic": 0.978,
+      "r2_whole_state_quadratic": 0.981,
+      "rank_corr_first_direction": 0.964,
+      "median_error_cm": {
+       "all": 0.31,
+       "cube_on_table_hand_away": 0.24,
+       "cube_in_drawer_hand_away": 0.49,
+       "hand_at_part": 0.54
+      },
+      "frames_pct": {
+       "cube_in_drawer": 22.3,
+       "hand_at_part": 19.4
+      },
+      "read_out_fitted_with_cube_on_table": {
+       "shift_cm_cube_on_table": 0.05,
+       "shift_cm_cube_in_drawer": -0.68,
+       "median_error_cm_cube_in_drawer": 0.79
+      },
+      "steps_of_4cm": [
+       {
+        "cm": "0-4",
+        "n": 1823,
+        "mean": -0.93,
+        "sd": 0.48
+       },
+       {
+        "cm": "4-8",
+        "n": 490,
+        "mean": -0.02,
+        "sd": 0.18
+       },
+       {
+        "cm": "8-12",
+        "n": 557,
+        "mean": 0.56,
+        "sd": 0.18
+       },
+       {
+        "cm": "12-16",
+        "n": 605,
+        "mean": 1.14,
+        "sd": 0.15
+       },
+       {
+        "cm": "16-20",
+        "n": 465,
+        "mean": 1.26,
+        "sd": 0.04
+       }
+      ],
+      "separation_of_adjacent_steps": [
+       2.5,
+       3.23,
+       3.51,
+       1.12
+      ]
+     },
+     "window": {
+      "coordinates": [
+       7
+      ],
+      "opening_max_cm": 20.1,
+      "r2_first_direction": 0.95,
+      "r2_coordinates_linear": 0.95,
+      "r2_coordinates_quadratic": 0.95,
+      "r2_whole_state_quadratic": 0.956,
+      "rank_corr_first_direction": 0.962,
+      "median_error_cm": {
+       "all": 1.15,
+       "cube_on_table_hand_away": 1.09,
+       "cube_in_drawer_hand_away": 1.15,
+       "hand_at_part": 1.27
+      },
+      "frames_pct": {
+       "cube_in_drawer": 22.3,
+       "hand_at_part": 18.2
+      },
+      "read_out_fitted_with_cube_on_table": {
+       "shift_cm_cube_on_table": 0.02,
+       "shift_cm_cube_in_drawer": -0.24,
+       "median_error_cm_cube_in_drawer": 1.06
+      },
+      "steps_of_4cm": [
+       {
+        "cm": "0-4",
+        "n": 1552,
+        "mean": -1.08,
+        "sd": 0.26
+       },
+       {
+        "cm": "4-8",
+        "n": 406,
+        "mean": -0.38,
+        "sd": 0.25
+       },
+       {
+        "cm": "8-12",
+        "n": 433,
+        "mean": 0.04,
+        "sd": 0.23
+       },
+       {
+        "cm": "12-16",
+        "n": 362,
+        "mean": 0.44,
+        "sd": 0.17
+       },
+       {
+        "cm": "16-20",
+        "n": 902,
+        "mean": 0.94,
+        "sd": 0.23
+       },
+       {
+        "cm": "20-24",
+        "n": 367,
+        "mean": 1.45,
+        "sd": 0.08
+       }
+      ],
+      "separation_of_adjacent_steps": [
+       2.75,
+       1.74,
+       1.96,
+       2.46,
+       3.05
+      ]
+     }
+    },
+    "pairs": {
+     "drawer": {
+      "one frame, first direction": {
+       "best_cut": {
+        "4-10": 92.5,
+        "over10": 97.1
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.7,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 95.8,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 92.7,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 96.6,
+        "n": 6974
+       }
+      },
+      "one frame, the factor's coordinates": {
+       "best_cut": {
+        "4-10": 92.5,
+        "over10": 97.1
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.8,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 95.9,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 92.6,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 96.6,
+        "n": 6974
+       }
+      },
+      "carried value (the target's form)": {
+       "best_cut": {
+        "4-10": 91.1,
+        "over10": 94.8
+       },
+       "pairs_scored_pct": 86.7,
+       "cube in drawer in either frame": {
+        "bal": 93.2,
+        "n": 3049
+       },
+       "cube on table in both": {
+        "bal": 93.6,
+        "n": 6145
+       },
+       "hand at part in either frame": {
+        "bal": 89.9,
+        "n": 2220
+       },
+       "hand away in both": {
+        "bal": 94.5,
+        "n": 6974
+       }
+      },
+      "model wnet_k12_s2h_0.pt": {
+       "best_cut": {
+        "4-10": 92.5,
+        "over10": 96.2
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 90.1,
+        "over10": 91.0
+       },
+       "cube in drawer in either frame": {
+        "bal": 94.2,
+        "n": 3578
+       },
+       "cube on table in both": {
+        "bal": 95.3,
+        "n": 6961
+       },
+       "hand at part in either frame": {
+        "bal": 91.5,
+        "n": 3565
+       },
+       "hand away in both": {
+        "bal": 96.3,
+        "n": 6974
+       },
+       "value_corr_with_truth": 0.955
+      }
+     },
+     "window": {
+      "one frame, first direction": {
+       "best_cut": {
+        "4-10": 87.1,
+        "over10": 98.7
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.5,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.1,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 91.9,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 96.2,
+        "n": 7395
+       }
+      },
+      "one frame, the factor's coordinates": {
+       "best_cut": {
+        "4-10": 87.1,
+        "over10": 98.7
+       },
+       "pairs_scored_pct": 100.0,
+       "cube in drawer in either frame": {
+        "bal": 94.5,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.1,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 91.9,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 96.2,
+        "n": 7395
+       }
+      },
+      "carried value (the target's form)": {
+       "best_cut": {
+        "4-10": 87.6,
+        "over10": 97.3
+       },
+       "pairs_scored_pct": 88.1,
+       "cube in drawer in either frame": {
+        "bal": 93.3,
+        "n": 3099
+       },
+       "cube on table in both": {
+        "bal": 94.5,
+        "n": 6373
+       },
+       "hand at part in either frame": {
+        "bal": 88.8,
+        "n": 2077
+       },
+       "hand away in both": {
+        "bal": 95.6,
+        "n": 7395
+       }
+      },
+      "model wnet_k12_s2h_0.pt": {
+       "best_cut": {
+        "4-10": 88.5,
+        "over10": 98.2
+       },
+       "pairs_scored_pct": 100.0,
+       "own_cut": {
+        "4-10": 89.1,
+        "over10": 92.3
+       },
+       "cube in drawer in either frame": {
+        "bal": 94.7,
+        "n": 3579
+       },
+       "cube on table in both": {
+        "bal": 95.2,
+        "n": 7049
+       },
+       "hand at part in either frame": {
+        "bal": 90.6,
+        "n": 3233
+       },
+       "hand away in both": {
+        "bal": 96.8,
+        "n": 7395
+       },
+       "value_corr_with_truth": 0.973
+      }
+     }
+    }
+   }
+  },
+  "shut": {
+   "card168": {
+    "rule_22pct": 91.9,
+    "otsu": 90.4,
+    "two_means": 90.1,
+    "best_cut_with_truth": 96.3,
+    "s_closed_on_that_scale": 1.0,
+    "s_open_on_that_scale": 0.03,
+    "value_0_open_to_1_shut": {
+     "shut_all": {
+      "n": 1632,
+      "mean": 0.96,
+      "sd": 0.14
+     },
+     "shut_lock_state_1": {
+      "n": 943,
+      "mean": 0.95,
+      "sd": 0.17
+     },
+     "shut_lock_state_0": {
+      "n": 689,
+      "mean": 0.97,
+      "sd": 0.09
+     },
+     "shut_cube_inside": {
+      "n": 118,
+      "mean": 0.95,
+      "sd": 0.21
+     },
+     "shut_cube_on_table": {
+      "n": 1514,
+      "mean": 0.96,
+      "sd": 0.13
+     },
+     "shut_lock1_cube_on_table": {
+      "n": 880,
+      "mean": 0.95,
+      "sd": 0.17
+     },
+     "shut_lock0_cube_on_table": {
+      "n": 634,
+      "mean": 0.97,
+      "sd": 0.05
+     },
+     "open_8_to_16cm": {
+      "n": 3503,
+      "mean": 0.12,
+      "sd": 0.18
+     },
+     "open_8_to_16cm_lock_state_1": {
+      "n": 1729,
+      "mean": 0.13,
+      "sd": 0.21
+     },
+     "open_8_to_16cm_lock_state_0": {
+      "n": 1774,
+      "mean": 0.11,
+      "sd": 0.14
+     },
+     "between_1_and_4cm": {
+      "n": 1101,
+      "mean": 0.78,
+      "sd": 0.14
+     }
+    },
+    "frames_pct": {
+     "shut_under_half_cm": 20.4,
+     "under_3cm": 38.6,
+     "shut_and_lock_state_1": 58.9
+    }
+   },
+   "k12_s5h": {
+    "rule_22pct": 68.8,
+    "otsu": 91.0,
+    "two_means": 91.2,
+    "best_cut_with_truth": 94.3,
+    "s_closed_on_that_scale": 1.0,
+    "s_open_on_that_scale": 0.07,
+    "value_0_open_to_1_shut": {
+     "shut_all": {
+      "n": 1632,
+      "mean": 0.71,
+      "sd": 0.22
+     },
+     "shut_lock_state_1": {
+      "n": 943,
+      "mean": 0.7,
+      "sd": 0.22
+     },
+     "shut_lock_state_0": {
+      "n": 689,
+      "mean": 0.73,
+      "sd": 0.21
+     },
+     "shut_cube_inside": {
+      "n": 118,
+      "mean": 0.73,
+      "sd": 0.23
+     },
+     "shut_cube_on_table": {
+      "n": 1514,
+      "mean": 0.71,
+      "sd": 0.22
+     },
+     "shut_lock1_cube_on_table": {
+      "n": 880,
+      "mean": 0.7,
+      "sd": 0.22
+     },
+     "shut_lock0_cube_on_table": {
+      "n": 634,
+      "mean": 0.73,
+      "sd": 0.21
+     },
+     "open_8_to_16cm": {
+      "n": 3503,
+      "mean": 0.16,
+      "sd": 0.16
+     },
+     "open_8_to_16cm_lock_state_1": {
+      "n": 1729,
+      "mean": 0.17,
+      "sd": 0.18
+     },
+     "open_8_to_16cm_lock_state_0": {
+      "n": 1774,
+      "mean": 0.16,
+      "sd": 0.15
+     },
+     "between_1_and_4cm": {
+      "n": 1101,
+      "mean": 0.55,
+      "sd": 0.15
+     }
+    },
+    "frames_pct": {
+     "shut_under_half_cm": 20.4,
+     "under_3cm": 38.6,
+     "shut_and_lock_state_1": 58.9
+    }
+   },
+   "k12_s2h": {
+    "rule_22pct": 77.1,
+    "otsu": 88.7,
+    "two_means": 89.1,
+    "best_cut_with_truth": 93.3,
+    "s_closed_on_that_scale": 1.0,
+    "s_open_on_that_scale": 0.05,
+    "value_0_open_to_1_shut": {
+     "shut_all": {
+      "n": 1632,
+      "mean": 0.93,
+      "sd": 0.15
+     },
+     "shut_lock_state_1": {
+      "n": 943,
+      "mean": 0.91,
+      "sd": 0.17
+     },
+     "shut_lock_state_0": {
+      "n": 689,
+      "mean": 0.95,
+      "sd": 0.1
+     },
+     "shut_cube_inside": {
+      "n": 118,
+      "mean": 0.91,
+      "sd": 0.21
+     },
+     "shut_cube_on_table": {
+      "n": 1514,
+      "mean": 0.93,
+      "sd": 0.15
+     },
+     "shut_lock1_cube_on_table": {
+      "n": 880,
+      "mean": 0.91,
+      "sd": 0.18
+     },
+     "shut_lock0_cube_on_table": {
+      "n": 634,
+      "mean": 0.96,
+      "sd": 0.08
+     },
+     "open_8_to_16cm": {
+      "n": 3503,
+      "mean": 0.13,
+      "sd": 0.17
+     },
+     "open_8_to_16cm_lock_state_1": {
+      "n": 1729,
+      "mean": 0.14,
+      "sd": 0.2
+     },
+     "open_8_to_16cm_lock_state_0": {
+      "n": 1774,
+      "mean": 0.12,
+      "sd": 0.14
+     },
+     "between_1_and_4cm": {
+      "n": 1101,
+      "mean": 0.63,
+      "sd": 0.13
+     }
+    },
+    "frames_pct": {
+     "shut_under_half_cm": 20.4,
+     "under_3cm": 38.6,
+     "shut_and_lock_state_1": 58.9
+    }
+   }
+  }
+ }
+}

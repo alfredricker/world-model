@@ -1,0 +1,1549 @@
+{
+ "card": "178",
+ "verdict": "fail at the gate",
+ "gate": {
+  "edges_kept": {
+   "how": "exclusion",
+   "z": [
+    [
+     0.0,
+     1.0,
+     1.8,
+     1.4,
+     0.8
+    ],
+    [
+     0.8,
+     0.0,
+     0.7,
+     0.9,
+     3.3
+    ],
+    [
+     2.0,
+     -2.1,
+     0.0,
+     -0.8,
+     -1.2
+    ],
+    [
+     -0.0,
+     -2.9,
+     0.1,
+     0.0,
+     -1.6
+    ],
+    [
+     0.0,
+     0.4,
+     -1.0,
+     -1.4,
+     0.0
+    ]
+   ],
+   "rise": [
+    [
+     0.0,
+     0.0017,
+     0.0042,
+     0.0022,
+     0.0017
+    ],
+    [
+     0.0026,
+     0.0,
+     0.0022,
+     0.0023,
+     0.0092
+    ],
+    [
+     0.012,
+     -0.007,
+     0.0,
+     -0.0039,
+     -0.0056
+    ],
+    [
+     -0.0,
+     -0.0129,
+     0.0005,
+     0.0,
+     -0.0042
+    ],
+    [
+     0.0001,
+     0.0005,
+     -0.0011,
+     -0.0009,
+     0.0
+    ]
+   ],
+   "holdout_transitions": 1544,
+   "edges": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "drop": 0.5,
+   "z_keep": 3.0,
+   "switch": 2800
+  },
+  "edges_hand": {
+   "how": "hand",
+   "edges": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "drop": 0.5,
+   "z_keep": 3.0,
+   "switch": 2800
+  },
+  "cross": {
+   "kept": {
+    "touch on drawer | window swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     }
+    },
+    "touch on drawer | drawer's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     }
+    },
+    "touch on drawer | window's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     }
+    },
+    "touch on window | drawer swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     }
+    },
+    "touch on window | drawer's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     }
+    },
+    "touch on window | window's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 9.4,
+      "works_then_blocked_pct": 8.4,
+      "end_moves_median_thresholds": 0.18,
+      "end_moves_over_one_threshold_pct": 5.2
+     }
+    },
+    "touch on drawer's lock | drawer swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on drawer's lock | window swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on drawer's lock | window's lock swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | drawer swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | window swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | drawer's lock swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    }
+   },
+   "hand": {
+    "touch on drawer | window swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     }
+    },
+    "touch on drawer | drawer's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 1.4,
+      "works_then_blocked_pct": 0.2,
+      "end_moves_median_thresholds": 0.19,
+      "end_moves_over_one_threshold_pct": 12.4,
+      "cube_in_view_after_flips_pct": 0.2
+     },
+     "other state": {
+      "flips_pct": 88.9,
+      "works_then_blocked_pct": 99.9,
+      "end_moves_median_thresholds": 2.14,
+      "end_moves_over_one_threshold_pct": 100.0,
+      "cube_in_view_after_flips_pct": 2.5
+     }
+    },
+    "touch on drawer | window's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0,
+      "cube_in_view_after_flips_pct": 0.0
+     }
+    },
+    "touch on window | drawer swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     }
+    },
+    "touch on window | drawer's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     }
+    },
+    "touch on window | window's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.0,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 8.1,
+      "works_then_blocked_pct": 7.0,
+      "end_moves_median_thresholds": 0.16,
+      "end_moves_over_one_threshold_pct": 4.9
+     }
+    },
+    "touch on drawer's lock | drawer swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on drawer's lock | window swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on drawer's lock | window's lock swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | drawer swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | window swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    },
+    "touch on window's lock | drawer's lock swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     }
+    }
+   }
+  },
+  "cross_card168_card171": {
+   "card168": {
+    "touch on drawer | window swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.2,
+      "end_moves_median_thresholds": 0.03,
+      "end_moves_over_one_threshold_pct": 0.2,
+      "cube_in_view_after_flips_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 4.3,
+      "works_then_blocked_pct": 2.5,
+      "end_moves_median_thresholds": 0.31,
+      "end_moves_over_one_threshold_pct": 12.9,
+      "cube_in_view_after_flips_pct": 2.3
+     }
+    },
+    "touch on drawer | drawer's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.2,
+      "end_moves_median_thresholds": 0.06,
+      "end_moves_over_one_threshold_pct": 0.3,
+      "cube_in_view_after_flips_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 93.8,
+      "works_then_blocked_pct": 99.8,
+      "end_moves_median_thresholds": 2.81,
+      "end_moves_over_one_threshold_pct": 100.0,
+      "cube_in_view_after_flips_pct": 20.4
+     }
+    },
+    "touch on drawer | window's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.3,
+      "end_moves_median_thresholds": 0.03,
+      "end_moves_over_one_threshold_pct": 0.1,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 3.1,
+      "works_then_blocked_pct": 1.4,
+      "end_moves_median_thresholds": 0.33,
+      "end_moves_over_one_threshold_pct": 12.8,
+      "cube_in_view_after_flips_pct": 1.5
+     }
+    },
+    "touch on window | drawer swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.02,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 2.5,
+      "works_then_blocked_pct": 0.7,
+      "end_moves_median_thresholds": 0.18,
+      "end_moves_over_one_threshold_pct": 9.1
+     }
+    },
+    "touch on window | drawer's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.3,
+      "end_moves_median_thresholds": 0.03,
+      "end_moves_over_one_threshold_pct": 0.4
+     },
+     "other state": {
+      "flips_pct": 3.2,
+      "works_then_blocked_pct": 1.4,
+      "end_moves_median_thresholds": 0.2,
+      "end_moves_over_one_threshold_pct": 7.6
+     }
+    },
+    "touch on window | window's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.01,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 84.4,
+      "works_then_blocked_pct": 87.8,
+      "end_moves_median_thresholds": 1.73,
+      "end_moves_over_one_threshold_pct": 74.5
+     }
+    },
+    "touch on drawer's lock | drawer swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.7,
+      "works_then_blocked_pct": 0.3
+     }
+    },
+    "touch on drawer's lock | window swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 0.7,
+      "works_then_blocked_pct": 0.4
+     }
+    },
+    "touch on drawer's lock | window's lock swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 1.8,
+      "works_then_blocked_pct": 1.2
+     }
+    },
+    "touch on window's lock | drawer swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.4
+     }
+    },
+    "touch on window's lock | window swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 1.0,
+      "works_then_blocked_pct": 0.6
+     }
+    },
+    "touch on window's lock | drawer's lock swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 0.3,
+      "works_then_blocked_pct": 0.3
+     }
+    }
+   },
+   "card171": {
+    "touch on drawer | window swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.02,
+      "end_moves_over_one_threshold_pct": 1.1,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 4.6,
+      "works_then_blocked_pct": 2.6,
+      "end_moves_median_thresholds": 0.42,
+      "end_moves_over_one_threshold_pct": 26.7,
+      "cube_in_view_after_flips_pct": 2.4
+     }
+    },
+    "touch on drawer | drawer's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.05,
+      "end_moves_over_one_threshold_pct": 0.5,
+      "cube_in_view_after_flips_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 94.2,
+      "works_then_blocked_pct": 99.5,
+      "end_moves_median_thresholds": 1.91,
+      "end_moves_over_one_threshold_pct": 80.0,
+      "cube_in_view_after_flips_pct": 19.4
+     }
+    },
+    "touch on drawer | window's lock swapped": {
+     "n": 1200,
+     "same state": {
+      "flips_pct": 0.4,
+      "works_then_blocked_pct": 0.3,
+      "end_moves_median_thresholds": 0.04,
+      "end_moves_over_one_threshold_pct": 3.1,
+      "cube_in_view_after_flips_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 4.2,
+      "works_then_blocked_pct": 2.9,
+      "end_moves_median_thresholds": 0.42,
+      "end_moves_over_one_threshold_pct": 25.1,
+      "cube_in_view_after_flips_pct": 1.8
+     }
+    },
+    "touch on window | drawer swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0,
+      "end_moves_median_thresholds": 0.01,
+      "end_moves_over_one_threshold_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 2.2,
+      "works_then_blocked_pct": 0.9,
+      "end_moves_median_thresholds": 0.19,
+      "end_moves_over_one_threshold_pct": 9.5
+     }
+    },
+    "touch on window | drawer's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.5,
+      "works_then_blocked_pct": 0.3,
+      "end_moves_median_thresholds": 0.04,
+      "end_moves_over_one_threshold_pct": 1.0
+     },
+     "other state": {
+      "flips_pct": 3.4,
+      "works_then_blocked_pct": 1.8,
+      "end_moves_median_thresholds": 0.2,
+      "end_moves_over_one_threshold_pct": 13.4
+     }
+    },
+    "touch on window | window's lock swapped": {
+     "n": 1101,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.1,
+      "end_moves_median_thresholds": 0.01,
+      "end_moves_over_one_threshold_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 53.2,
+      "works_then_blocked_pct": 50.1,
+      "end_moves_median_thresholds": 2.23,
+      "end_moves_over_one_threshold_pct": 73.3
+     }
+    },
+    "touch on drawer's lock | drawer swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 1.7,
+      "works_then_blocked_pct": 0.7
+     }
+    },
+    "touch on drawer's lock | window swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.1,
+      "works_then_blocked_pct": 0.1
+     },
+     "other state": {
+      "flips_pct": 2.4,
+      "works_then_blocked_pct": 1.7
+     }
+    },
+    "touch on drawer's lock | window's lock swapped": {
+     "n": 1530,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 1.4,
+      "works_then_blocked_pct": 0.9
+     }
+    },
+    "touch on window's lock | drawer swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.0,
+      "works_then_blocked_pct": 0.0
+     },
+     "other state": {
+      "flips_pct": 1.5,
+      "works_then_blocked_pct": 0.7
+     }
+    },
+    "touch on window's lock | window swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.2,
+      "works_then_blocked_pct": 0.2
+     },
+     "other state": {
+      "flips_pct": 1.8,
+      "works_then_blocked_pct": 1.1
+     }
+    },
+    "touch on window's lock | drawer's lock swapped": {
+     "n": 1435,
+     "same state": {
+      "flips_pct": 0.6,
+      "works_then_blocked_pct": 0.7
+     },
+     "other state": {
+      "flips_pct": 1.0,
+      "works_then_blocked_pct": 0.7
+     }
+    }
+   }
+  },
+  "dev": {
+   "og5": {
+    "mix_pct": 86.67,
+    "put_pct": 83.33,
+    "put_touches": 161,
+    "needless": 6,
+    "needless_pct": 3.7,
+    "needless_reading_off_goal": 5,
+    "touches_per_put_episode": 5.5,
+    "search_ms_put": 2.027,
+    "put_failures": 5,
+    "failures_with_two_or_more_needless": 0,
+    "failures_gave_up": 4
+   },
+   "c171": {
+    "mix_pct": 83.33,
+    "put_pct": 90.0,
+    "put_touches": 220,
+    "needless": 25,
+    "needless_pct": 11.4,
+    "needless_reading_off_goal": 7,
+    "touches_per_put_episode": 7.37,
+    "search_ms_put": 10.123,
+    "put_failures": 3,
+    "failures_with_two_or_more_needless": 1,
+    "failures_gave_up": 1
+   },
+   "hand": {
+    "mix_pct": 90.0,
+    "put_pct": 76.67,
+    "put_touches": 207,
+    "needless": 11,
+    "needless_pct": 5.3,
+    "needless_reading_off_goal": 10,
+    "touches_per_put_episode": 7.0,
+    "search_ms_put": 10.811,
+    "put_failures": 7,
+    "failures_with_two_or_more_needless": 1,
+    "failures_gave_up": 3
+   },
+   "kept": {
+    "mix_pct": 56.67,
+    "put_pct": 30.0,
+    "put_touches": 194,
+    "needless": 10,
+    "needless_pct": 5.2,
+    "needless_reading_off_goal": 9,
+    "touches_per_put_episode": 6.97,
+    "search_ms_put": 11.252,
+    "put_failures": 21,
+    "failures_with_two_or_more_needless": 2,
+    "failures_gave_up": 15
+   },
+   "problems_identical_to_og5": {
+    "c171 mix": 30,
+    "c171 locked_put": 30,
+    "hand mix": 30,
+    "hand locked_put": 30,
+    "kept mix": 30,
+    "kept locked_put": 30
+   }
+  },
+  "recorded_measures": {
+   "kept": {
+    "fit_sec": 122.3,
+    "one_touch": {
+     "n": {
+      "transitions": 1544,
+      "press_flips": 488,
+      "pulls_that_move": 470,
+      "pulls_across_middle": 447,
+      "table_moves": 330,
+      "put_ins": 25,
+      "drawer_touches_cube_inside": 86,
+      "of_which_hidden_after": 38
+     },
+     "model": {
+      "press_flip": 98.2,
+      "pull_moves": 71.5,
+      "pull_moves_per_slide": {
+       "1": 75.6,
+       "3": 67.0
+      },
+      "pull_across_middle": 72.3,
+      "pull_across_middle_per_slide": {
+       "1": 75.3,
+       "3": 68.8
+      },
+      "table_move": 94.5,
+      "put_in": 80.0,
+      "hidden_after_drawer_touch_bal": 74.0,
+      "unchanged_kept": 99.3,
+      "whole_state": 81.4,
+      "whole_state_when_something_changed": 81.4
+     },
+     "no change": {
+      "press_flip": 0.0,
+      "pull_moves": 0.0,
+      "pull_moves_per_slide": {
+       "1": 0.0,
+       "3": 0.0
+      },
+      "pull_across_middle": 0.0,
+      "pull_across_middle_per_slide": {
+       "1": 0.0,
+       "3": 0.0
+      },
+      "table_move": 0.0,
+      "put_in": 0.0,
+      "hidden_after_drawer_touch_bal": 48.6,
+      "unchanged_kept": 100.0,
+      "whole_state": 14.0,
+      "whole_state_when_something_changed": 0.0
+     },
+     "written (og5)": {
+      "press_flip": 100.0,
+      "pull_moves": 79.8,
+      "pull_moves_per_slide": {
+       "1": 78.9,
+       "3": 80.8
+      },
+      "pull_across_middle": 79.9,
+      "pull_across_middle_per_slide": {
+       "1": 78.7,
+       "3": 81.2
+      },
+      "table_move": 98.5,
+      "put_in": 88.0,
+      "hidden_after_drawer_touch_bal": 48.6,
+      "unchanged_kept": 97.2,
+      "whole_state": 76.2,
+      "whole_state_when_something_changed": 84.6
+     },
+     "model_error": {
+      "slide_abs_err_on_moved_pulls": {
+       "1": [
+        0.048,
+        0.205,
+        0.39
+       ],
+       "3": [
+        0.105,
+        0.3,
+        0.849
+       ]
+      },
+      "slide_cut": {
+       "1": 0.18,
+       "3": 0.18
+      },
+      "table_move_cm": [
+       0.72,
+       1.13,
+       1.89
+      ],
+      "mov_cut_cm": 1.8,
+      "p_chg_own_slot_on_table_moves": 97.9,
+      "pulls_across_middle_predicted_to_move": {
+       "1": 99.2,
+       "3": 98.1
+      },
+      "match_given_predicted_to_move": {
+       "1": 75.9,
+       "3": 70.1
+      },
+      "end_reading_spread_on_pulls_across_middle": {
+       "1": {
+        "lo": [
+         -1.365,
+         -1.291,
+         -0.858
+        ],
+        "hi": [
+         1.161,
+         1.186,
+         1.192
+        ]
+       },
+       "3": {
+        "lo": [
+         -1.28,
+         -1.243,
+         -0.97
+        ],
+        "hi": [
+         0.732,
+         1.161,
+         1.252
+        ]
+       }
+      },
+      "predicted_end_spread": {
+       "1": {
+        "lo": [
+         -1.348,
+         -1.205,
+         -1.129
+        ],
+        "hi": [
+         1.131,
+         1.174,
+         1.194
+        ]
+       },
+       "3": {
+        "lo": [
+         -1.296,
+         -1.221,
+         -1.032
+        ],
+        "hi": [
+         0.808,
+         1.11,
+         1.217
+        ]
+       }
+      }
+     }
+    },
+    "three_touches": {
+     "n": 1384,
+     "whole_state": 72.8,
+     "last_touch_from_real_reading": 87.5,
+     "nothing_changes": 3.8,
+     "each_touch_from_real_reading": 78.4,
+     "per_slot": {
+      "0:lock": 98.1,
+      "1:slide": 95.7,
+      "2:mov": 86.4,
+      "3:slide": 88.9,
+      "4:lock": 99.1
+     },
+     "per_slot_each_touch_from_real": {
+      "0:lock": 98.4,
+      "1:slide": 96.6,
+      "2:mov": 87.9,
+      "3:slide": 92.8,
+      "4:lock": 99.6
+     },
+     "per_slot_last_touch_from_real": {
+      "0:lock": 98.7,
+      "1:slide": 98.4,
+      "2:mov": 93.6,
+      "3:slide": 95.7,
+      "4:lock": 99.6
+     }
+    },
+    "hidden_after_imagined_put_in": {
+     "n": 19,
+     "hidden_after": 7,
+     "bal": 57.7,
+     "acc": 57.9,
+     "bal_last_touch_from_real": 63.1,
+     "acc_last_touch_from_real": 68.4
+    },
+    "pull_end_in_range": {
+     "n": 470,
+     "model": 93.6,
+     "remembered_range": 95.7,
+     "per_slide": {
+      "1": 96.3,
+      "3": 90.6
+     },
+     "mean_width_model": 0.427,
+     "mean_width_remembered": 0.363,
+     "width_ratio": 1.18
+    }
+   },
+   "hand": {
+    "fit_sec": 122.3,
+    "one_touch": {
+     "n": {
+      "transitions": 1544,
+      "press_flips": 487,
+      "pulls_that_move": 469,
+      "pulls_across_middle": 448,
+      "table_moves": 330,
+      "put_ins": 26,
+      "drawer_touches_cube_inside": 86,
+      "of_which_hidden_after": 38
+     },
+     "model": {
+      "press_flip": 97.9,
+      "pull_moves": 72.9,
+      "pull_moves_per_slide": {
+       "1": 73.6,
+       "3": 72.2
+      },
+      "pull_across_middle": 73.2,
+      "pull_across_middle_per_slide": {
+       "1": 73.2,
+       "3": 73.2
+      },
+      "table_move": 94.8,
+      "put_in": 76.9,
+      "hidden_after_drawer_touch_bal": 80.8,
+      "unchanged_kept": 99.3,
+      "whole_state": 81.9,
+      "whole_state_when_something_changed": 81.7
+     },
+     "no change": {
+      "press_flip": 0.0,
+      "pull_moves": 0.0,
+      "pull_moves_per_slide": {
+       "1": 0.0,
+       "3": 0.0
+      },
+      "pull_across_middle": 0.0,
+      "pull_across_middle_per_slide": {
+       "1": 0.0,
+       "3": 0.0
+      },
+      "table_move": 0.0,
+      "put_in": 3.8,
+      "hidden_after_drawer_touch_bal": 48.6,
+      "unchanged_kept": 100.0,
+      "whole_state": 14.1,
+      "whole_state_when_something_changed": 0.0
+     },
+     "written (og5)": {
+      "press_flip": 100.0,
+      "pull_moves": 80.2,
+      "pull_moves_per_slide": {
+       "1": 78.9,
+       "3": 81.6
+      },
+      "pull_across_middle": 80.1,
+      "pull_across_middle_per_slide": {
+       "1": 78.7,
+       "3": 81.8
+      },
+      "table_move": 98.5,
+      "put_in": 84.6,
+      "hidden_after_drawer_touch_bal": 48.6,
+      "unchanged_kept": 97.2,
+      "whole_state": 76.2,
+      "whole_state_when_something_changed": 84.9
+     },
+     "model_error": {
+      "slide_abs_err_on_moved_pulls": {
+       "1": [
+        0.044,
+        0.216,
+        0.381
+       ],
+       "3": [
+        0.087,
+        0.27,
+        0.904
+       ]
+      },
+      "slide_cut": {
+       "1": 0.18,
+       "3": 0.18
+      },
+      "table_move_cm": [
+       0.68,
+       1.09,
+       1.87
+      ],
+      "mov_cut_cm": 1.8,
+      "p_chg_own_slot_on_table_moves": 98.2,
+      "pulls_across_middle_predicted_to_move": {
+       "1": 99.2,
+       "3": 98.6
+      },
+      "match_given_predicted_to_move": {
+       "1": 73.8,
+       "3": 74.3
+      },
+      "end_reading_spread_on_pulls_across_middle": {
+       "1": {
+        "lo": [
+         -1.363,
+         -1.288,
+         -0.86
+        ],
+        "hi": [
+         1.161,
+         1.186,
+         1.192
+        ]
+       },
+       "3": {
+        "lo": [
+         -1.279,
+         -1.245,
+         -0.967
+        ],
+        "hi": [
+         0.733,
+         1.16,
+         1.249
+        ]
+       }
+      },
+      "predicted_end_spread": {
+       "1": {
+        "lo": [
+         -1.348,
+         -1.193,
+         -1.091
+        ],
+        "hi": [
+         1.132,
+         1.174,
+         1.194
+        ]
+       },
+       "3": {
+        "lo": [
+         -1.303,
+         -1.227,
+         -1.04
+        ],
+        "hi": [
+         0.793,
+         1.185,
+         1.241
+        ]
+       }
+      }
+     }
+    },
+    "three_touches": {
+     "n": 1384,
+     "whole_state": 75.0,
+     "last_touch_from_real_reading": 87.9,
+     "nothing_changes": 3.8,
+     "each_touch_from_real_reading": 78.6,
+     "per_slot": {
+      "0:lock": 98.0,
+      "1:slide": 95.5,
+      "2:mov": 87.1,
+      "3:slide": 90.8,
+      "4:lock": 99.2
+     },
+     "per_slot_each_touch_from_real": {
+      "0:lock": 98.1,
+      "1:slide": 96.4,
+      "2:mov": 88.6,
+      "3:slide": 92.4,
+      "4:lock": 99.6
+     },
+     "per_slot_last_touch_from_real": {
+      "0:lock": 98.5,
+      "1:slide": 98.3,
+      "2:mov": 93.9,
+      "3:slide": 95.7,
+      "4:lock": 99.6
+     }
+    },
+    "hidden_after_imagined_put_in": {
+     "n": 20,
+     "hidden_after": 7,
+     "bal": 74.7,
+     "acc": 80.0,
+     "bal_last_touch_from_real": 78.6,
+     "acc_last_touch_from_real": 85.0
+    },
+    "pull_end_in_range": {
+     "n": 469,
+     "model": 93.6,
+     "remembered_range": 95.9,
+     "per_slide": {
+      "1": 95.9,
+      "3": 91.0
+     },
+     "mean_width_model": 0.414,
+     "mean_width_remembered": 0.358,
+     "width_ratio": 1.16
+    }
+   }
+  }
+ },
+ "lock_read_from_slots_heldout_pct": {
+  "card168": {
+   "own lock slot": 95.9,
+   "drawer's slot": 82.6,
+   "window's slot": 52.0
+  },
+  "card171": {
+   "own lock slot": 95.9,
+   "drawer's slot": 80.0,
+   "window's slot": 50.9
+  },
+  "178 kept": {
+   "own lock slot": 95.8,
+   "drawer's slot": 93.9,
+   "window's slot": 56.6,
+   "pull_bal_heldout": [
+    91.0,
+    88.6,
+    96.1
+   ]
+  },
+  "178 hand": {
+   "own lock slot": 95.8,
+   "drawer's slot": 92.4,
+   "window's slot": 58.9,
+   "pull_bal_heldout": [
+    91.4,
+    89.4,
+    96.1
+   ]
+  }
+ },
+ "after_verdict_fresh": {
+  "og5": {
+   "mix_pct": 86.0,
+   "put_pct": 84.0,
+   "put_touches": 506,
+   "needless": 14,
+   "needless_pct": 2.8,
+   "needless_reading_off_goal": 11,
+   "touches_per_put_episode": 5.19,
+   "search_ms_put": 1.936,
+   "put_failures": 16,
+   "failures_with_two_or_more_needless": 1,
+   "failures_gave_up": 13
+  },
+  "c171": {
+   "mix_pct": 79.0,
+   "put_pct": 63.0,
+   "put_touches": 853,
+   "needless": 139,
+   "needless_pct": 16.3,
+   "needless_reading_off_goal": 20,
+   "touches_per_put_episode": 8.63,
+   "search_ms_put": 12.068,
+   "put_failures": 37,
+   "failures_with_two_or_more_needless": 24,
+   "failures_gave_up": 10
+  },
+  "hand": {
+   "mix_pct": 91.0,
+   "put_pct": 65.0,
+   "put_touches": 628,
+   "needless": 29,
+   "needless_pct": 4.6,
+   "needless_reading_off_goal": 28,
+   "touches_per_put_episode": 6.52,
+   "search_ms_put": 11.235,
+   "put_failures": 35,
+   "failures_with_two_or_more_needless": 4,
+   "failures_gave_up": 24
+  },
+  "problems_identical_to_og5": {
+   "c171 mix": 100,
+   "c171 locked_put": 100,
+   "hand mix": 100,
+   "hand locked_put": 100
+  }
+ },
+ "locate": {
+  "both": {
+   "success_pct": 62.0,
+   "touches": 842,
+   "needless": 135,
+   "needless_pct": 16.0,
+   "reading_agrees": 97,
+   "outcome": {
+    "stays with all four recalled": 67,
+    "gone with all four slots recalled": 30,
+    "the reading itself says off goal": 38
+   },
+   "gone_with_one_slot_recalled": {
+    "0": 15,
+    "2": 18,
+    "3": 12,
+    "4": 9
+   },
+   "plan_shorter_by": {
+    "0": 60,
+    "2": 24,
+    "-2": 2,
+    "1": 4,
+    "-4": 1,
+    "4": 4,
+    "-1": 1,
+    "3": 1
+   },
+   "all_decisions": {
+    "decisions": 842,
+    "twin_all changes the first touch": 206,
+    "twin_all gives a shorter plan": 99,
+    "twin_all gives a longer plan or none": 79
+   },
+   "touches_blocked_as_read_and_working_once_recalled": {
+    "slide(2,lo)": 1,
+    "slide(2,hi)": 1,
+    "slide(3,lo)": 6
+   },
+   "median_distance_read_to_twin": {
+    "needless": {
+     "0": 0.708,
+     "2": 0.05,
+     "3": 0.097,
+     "4": 0.416
+    },
+    "other": {
+     "0": 0.622,
+     "2": 0.125,
+     "3": 0.104,
+     "4": 0.276
+    }
+   }
+  },
+  "card170": {
+   "success_pct": 64.0,
+   "touches": 824,
+   "needless": 104,
+   "needless_pct": 12.6,
+   "reading_agrees": 80,
+   "outcome": {
+    "stays with all four recalled": 53,
+    "the reading itself says off goal": 24,
+    "gone with all four slots recalled": 27
+   },
+   "gone_with_one_slot_recalled": {
+    "0": 19,
+    "2": 8,
+    "3": 6,
+    "4": 8
+   },
+   "plan_shorter_by": {
+    "0": 45,
+    "1": 3,
+    "4": 11,
+    "2": 14,
+    "-2": 3,
+    "6": 2,
+    "5": 1,
+    "-1": 1
+   },
+   "all_decisions": {
+    "decisions": 824,
+    "twin_all changes the first touch": 145,
+    "twin_all gives a shorter plan": 123,
+    "twin_all gives a longer plan or none": 68
+   },
+   "touches_blocked_as_read_and_working_once_recalled": {
+    "slide(2,hi)": 1,
+    "slide(3,hi)": 1,
+    "slide(3,lo)": 2
+   },
+   "median_distance_read_to_twin": {
+    "needless": {
+     "0": 0.582,
+     "2": 0.163,
+     "3": 0.253,
+     "4": 0.266
+    },
+    "other": {
+     "0": 0.573,
+     "2": 0.194,
+     "3": 0.246,
+     "4": 0.348
+    }
+   }
+  },
+  "without_detour": {
+   "both": {
+    "names": {
+     "2": "window",
+     "4": "window's lock",
+     "3": "drawer",
+     "0": "drawer's lock"
+    },
+    "outcome": {
+     "runs through, end state misses the goal": 63,
+     "stopped: a touch predicted to do nothing": 28,
+     "reaches the goal in imagination": 5,
+     "no there-and-back in the plan": 1
+    },
+    "stopped_at": {
+     "slide(3) (after imagined touches)": 15,
+     "slide(3) (first touch)": 6,
+     "press(0) (after imagined touches)": 3,
+     "slide(2) (after imagined touches)": 2,
+     "slide(2) (first touch)": 2
+    },
+    "missed": {
+     "slide 3": 29,
+     "cube": 15,
+     "slide 3 + cube": 15,
+     "slide 2": 1,
+     "lock 4": 1,
+     "lock 0 + slide 3": 1,
+     "lock 0 + cube": 1
+    },
+    "p_of_stopped_touch_median": 0.395,
+    "p_of_same_touch_inside_the_plan_median": 0.987
+   },
+   "card170": {
+    "names": {
+     "2": "window",
+     "4": "window's lock",
+     "3": "drawer",
+     "0": "drawer's lock"
+    },
+    "outcome": {
+     "reaches the goal in imagination": 1,
+     "runs through, end state misses the goal": 51,
+     "stopped: a touch predicted to do nothing": 28
+    },
+    "stopped_at": {
+     "slide(2) (first touch)": 22,
+     "slide(3) (after imagined touches)": 3,
+     "slide(2) (after imagined touches)": 2,
+     "slide(3) (first touch)": 1
+    },
+    "missed": {
+     "slide 3": 24,
+     "cube": 13,
+     "slide 3 + cube": 13,
+     "lock 0 + lock 4": 1
+    },
+    "p_of_stopped_touch_median": 0.006,
+    "p_of_same_touch_inside_the_plan_median": 0.999
+   }
+  }
+ }
+}

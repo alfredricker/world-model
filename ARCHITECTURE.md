@@ -1,5 +1,5 @@
 ---
-arch_version: og5
+arch_version: og6
 ---
 
 # Architecture
@@ -7,6 +7,50 @@ arch_version: og5
 Two lines of versions exist (the user, 2026-11-11): numbers 1–27 are
 the MiniGrid agent; **og1, og2, …** are the OGBench agent, which shares
 no code with it.
+
+Version og6 ([card 179](experiments/179-shut-by-two-clusters-and-a-cut-for-distant-frames/card.md),
+2026-11-29, adopted by the user at a stated loss; portability tests
+paused) is og5 with the scene model's training targets for the
+fixtures read from a label-free state in place of five rules over
+image patches. `SceneWNet`, its training loop, the planner, the
+skills and the own-tries rule are og5's.
+- **Label-free state** (cards 173–176): a frame is mapped to 12
+  bounded numbers by an encoder trained only to pick the near moment
+  of an episode, with the arm's pose given; no decoder, touch or
+  label. Fit `runs/174/k12_s0h.pt`.
+- **Targets from it** (cards 177, 179): each touched place is tied to
+  the coordinates its touches move; a fixture's value is the first
+  principal direction of those coordinates, carried over the stretch
+  between touches; a lock's two states and "the drawer is shut" are
+  each one of two clusters of the value; "two readings differ" is cut
+  at 1.35 times the 94th percentile of the value's change between
+  frames with no touch of the part between them.
+- **Which fit:** among fits in which every slide finds its lock, the
+  one whose fixture values are steadiest between touches (seed 0 of
+  six).
+- **Results:** live, tasks 1–5: 98, 84, 98, 96, 76%, mean 90.4% (og5
+  on the same 250 episodes: 100, 90, 98, 88, 76%; 90.4%; one model
+  seed, one evaluation seed). Card 168's reading test, three model
+  seeds: nine pair cells 93.0% (og5 94.9%, og4 84.4%); cube hidden
+  93.8% (og5 92.4%); pulls predicted 90.2% (og5 91.5%); swapping the
+  lock's slot flips 97.5% of predictions (og5 97.1%).
+- **Loss accepted for the general form** (AGENTS, exception for
+  general forms; the margin set before the run was 5 points per cell,
+  the user accepted 5.7 afterwards): the window's 4–10 cm cell 88.8%
+  against og5's 94.5%; a touch that closes the drawer hides the cube
+  76.9% against 82.2%; an imagined press flips a pull's prediction
+  71.9% against 80.2%; task 2 six points under. To be won back.
+- **Known limits:** the fit decides: with the same rules the fit
+  picked by lowest held-out loss scores 64.4% live and gives up on the
+  put-away tasks; the steadiness rule was written after all six fits'
+  test scores were known and has ranked only those six. Still
+  hand-set: the touched places, the movable group, the carried value,
+  the cube's tracking, and og5's written effects and guards in the
+  planner. The state needs a fixed camera and the pose.
+  Code: `tools/card179/` (`fslots9.py`, `cut9.py`, `ev179.py`,
+  `plan179.py`), `tools/card172/factors.py`; weights
+  `runs/179/wnet_k12_s0h_0.pt`, counts
+  `runs/179/live_wnet_k12_s0h_0/own.json`.
 
 Version og5 ([card 168](experiments/168-consequence-trained-scene-world-model/card.md)
 and [card 169](experiments/169-zero-heuristic-event-bfs-on-ogbench/card.md),
@@ -47,6 +91,9 @@ own-tries rule are og4's.
   press flips a pull's prediction in 80.2% of cases; 40 of 71 failed
   episodes are the agent giving up near the end of a chain, 26 of them
   in task 5; a replay still does not react to the scene while it runs.
+  Taking the effects from the scene model instead (cards 170, 171, 178)
+  is level on short chains and 19–21 points under on put-away chains,
+  with or without the true dependences between slots; set aside.
   Code: `tools/card168/model.py`, `tools/card169/plan.py`; weights
   `runs/168/scene_wnet_0.pt`, counts `runs/169/own.json`.
 
@@ -1027,3 +1074,4 @@ At every step:
 | og3 | 2026-11-11 | 129.2 | og2 with one skill and one comparison with the goal: groups of places from two-way moves, appearance per place and aim per group switched on by tests on memory; nothing names the cube. Tasks 1–3: 84, 90, 72% (og2: 84, 96, 86); adopted by the user with the task 3 loss stated |
 | og4 | 2026-11-11 | 130 | og3 plus version 27's own-tries rule: a failed touch is not recalled again in the episode; the agent's own success counts choose among the 10 best matches. Tasks 1–3: 100, 86, 82%; five-task mean 53.6%. |
 | og5 | 2026-11-27 | 168, 169 | og4's four scene readings replaced by one consequence-trained network (`SceneWNet`), and `know.npz` with the one-step rule replaced by a search over chains of touches through it; five-task mean 90.5% against 53.6%. Two components at once, adopted by the user; portability tests paused |
+| og6 | 2026-11-29 | 179 | og5 with the scene model's fixture targets read from a label-free 12-coordinate state (cards 173–176) in place of five patch rules and the hand-set bands for "shut"; planner unchanged. Five-task mean 90.4% against og5's 90.4% on the same episodes; reading test 93.0% against 94.9%, one cell 5.7 points under. Card verdict fail (2 of 3); adopted by the user at the stated loss; portability tests paused |
