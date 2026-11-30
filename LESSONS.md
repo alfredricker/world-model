@@ -13,7 +13,9 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   that the answer can be known from what the model sees.** Unlocks were
   0.018% of transitions; card 143 had 2 frames of the cube in the drawer;
   card 183's script never faced stone without a pickaxe (0 failed tries
-  in 1,081). *Evidence:* old:gamma; cards 001, 143, 183.
+  in 1,081); a script that keeps itself fed recorded 13 losses to an
+  empty vital, none to thirst (188: record the neglect on purpose).
+  *Evidence:* old:gamma; cards 001, 143, 183, 188.
 - **Measure the upper bound and the trivial baseline in the test world,
   under the scoring rule itself.** 100% was taken as the bound where
   knowing the key gives 94% (072); random answers scored F1 0.33 on dense
@@ -21,15 +23,17 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   the truth, not one step (171: 65.6%, not 83.8%). Two agents share
   problems only if the generator has its own random stream (170, 171).
   Pairs chosen by truth hide the one-variable changes that sort variables
-  onto coordinates (172, 173).
+  onto coordinates (172, 173). Run the upper bound on the drafted family
+  first (188: 0 of 16 through a night); 16 worlds do not fix a level
+  (189: 19% and 88% read 48% and 69% on 50, under a bar of 80%).
 - **Check that a test's hazard or contrast bites before building on it.**
   A penned skeleton hurt 0 of 16 oracle runs; a zombie chases from beyond
   view; a memoryless agent found a table 56% of the time by wandering.
   Run the arm with no check at all: it shows the hazard hurts (16 of 16)
   where the baseline only fails by turning back and forth. Check the
   baseline leaves room under the bar's own measure (cr2 finished alive
-  in 96% where the bar asked for 25 points more). No pen holds a Crafter
-  zombie beside a path. *Evidence:* cards 184, 185, 187.
+  in 96% where the bar asked for 25 points more; retreat alone finished
+  81% of a family meant to defeat it). *Evidence:* cards 184, 185, 187, 189.
 - **Run a baseline given every input except the cue under test, and test
   the cue counterfactually.** Actions alone were right on 95–98.5% of
   locked pulls. *Evidence:* cards 114, 114.1.
@@ -56,8 +60,7 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   offset 3.32 cm where never labelled, map plus a bounded shift 1.21. Fit
   in stages. *Evidence:* cards 128, 141, 142, 144.
 - **Where the hand let go is as good a label as where it closed,** if the
-  object was in the hand (1.7 cm against 27.7). Targets sharing one
-  softmax compete. *Evidence:* cards 129, 143.
+  object was in the hand (1.7 cm against 27.7). *Evidence:* cards 129, 143.
 - **Places joined by remembered moves both ways are one variable, but
   merge only what the group shares** (task 2: 96% → 54% when merged).
   Decide by recall, not a threshold on raw distance (77% → 93%).
@@ -71,8 +74,6 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   steadiest between touches (og5's live 90.4% against 64%). A state that
   reads every variable at AUROC 0.98 can still fail the agent: judge it
   on the frames the agent needs. *Evidence:* cards 172–177, 179.
-- **A cost on how many tokens change merges the agent with what it
-  moves** (card 124).
 
 ## Generalisation
 
@@ -129,12 +130,22 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   *Evidence:* cards 163, 164, 167.
 - **A hazard needs a response where the agent stands and a cost on the
   way, not only a check at the target.** A field read from the pain
-  signal, a retreat that interrupts the plan and paths that pay for
-  hazard: unhurt 32 → 82% under a chasing zombie, 12 → 97% past its
-  yard; each alone fails one of the two. Retreat to the least-hazard
-  neighbour corners the agent; retreat along a short path does not, and
-  neither ends a chase (upper bound 86%). Settings picked among ties on
-  validation worlds read 94–96% there. *Evidence:* card 187.
+  signal, a retreat along a short path (the least-hazard neighbour
+  corners the agent) and paths that pay for hazard: unhurt 32 → 82%
+  under a chasing zombie, 12 → 97% past its yard. Retreat ends no chase;
+  a learned statement that removes the flagged token does (48 → 67%
+  where no zombie is ever removed, the upper bound). What a response
+  costs matters more than where the hazard is: each zombie cleared costs
+  a hit, and striking back only once hurt gave 14 of the 19 points.
+  Settings picked on validation did not hold (94–96% read 82%).
+  *Evidence:* cards 187, 189.
+- **A need is a body token that comes before pain nothing nearby
+  explains; hand "this slot shows a safe token" to the planner already
+  in place.** Fit every slot together at two horizons: danger soon
+  starts it, safe for long stops it. 400 daytime steps survived with
+  the goal made, 0 → 94%. A slot no statement changes cannot be wanted:
+  energy rises 11 steps after sleeping, and one-step contrast learns no
+  statement for it. *Evidence:* card 188.
 - **Edges that prediction needs are not the edges an imagined action
   needs.** A head that sums every slot's message lets a part that cannot
   matter move a prediction; leaving a slot out fails when one slot shows
@@ -153,8 +164,6 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   only, overruled a third of the tokens written in the dark and fell
   below plain last-seen: compare a learned belief with last-seen in each
   condition. *Evidence:* cards 096.1, 106, 170, 182, 182.1.
-- **Bound a learned bias** (unbounded: fit in one seed of two; bounded,
-  3 of 3; cards 105.1, 105.6).
 - **Latent self-prediction erases what actions change; test action
   sensitivity before training.** *Evidence:* GRL-105–108; cards 001, 052.
 - **Softmax attention must spend its weight, so it learns from tokens
@@ -163,12 +172,6 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   live. Keep what a token is apart from where it lies (75 of 75 untried
   headings); factor traversability from relative offsets and propagate
   to a fixed point. *Evidence:* cards 102.1, 162, 165, 166.
-- **Give a sparse model each fact once, and run an ordinary model in the
-  same agent** (160: 9% against a perceptron's 41%). Ask the model about
-  the present situation, not a second structure with its own rule of
-  evidence (161: 40 → 84%).
-- **Energy forms (set aside; cards 146–159):** pass every pattern's
-  energy between layers, not the winner (92.0 against 35.3).
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 
@@ -178,7 +181,6 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   back. *Evidence:* cards 098.6–098.8, 103.5, 104.
 - **Place a view by the agent's own motion, not by matching alone**
   (learned view motion misplaced 15–24% of blocked moves; 102.5–105.9).
-- **Pretrained depth sees terrain, not creatures** (107).
 - **Tie a tile to the same place in another frame only where nothing
   shows it changed.** A pull between a place's tokens across frames read
   static classes at night and erased cows, each tied to the grass it
@@ -215,8 +217,9 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **Change pass/fail criteria at most once; then open a new experiment.**
   Log every loss term separately, time a change under the run's own load,
   profile before a long run, wait on a file a run writes (074.2, 092, 105.1).
-- **A script that resets its arguments loses flags read later** (twice in
-  cards 182–184: read every flag at the top). Put every flag and family
-  in a result's file name (three overwrites in cards 185–187). GPU fits
-  are not repeatable to the last digit, and Crafter is not repeatable
+- **A script that resets its arguments loses flags read later** (three
+  times in cards 182–188: read every flag at the top). Put every flag and
+  family in a result's file name (three overwrites in cards 185–187), and
+  check an ablation does something (188's first ran no maintenance). GPU
+  fits are not repeatable to the last digit, and Crafter is not repeatable
   from its seed until creatures are ordered by position (card 186).

@@ -1,5 +1,5 @@
 ---
-arch_version: cr2
+arch_version: cr3
 ---
 
 # Architecture
@@ -8,6 +8,47 @@ Three lines of versions exist: numbers 1–27 are the MiniGrid agent;
 **og1–og6** are the OGBench agent (the user, 2026-11-11); **cr1, …**
 are the Crafter agent over open `(p, z, t)` tokens (the user,
 2026-11-29). The three share no code.
+
+Version cr3 (cards [186](experiments/186-persistent-and-world-condition-revision/card.md)
+and [187](experiments/187-threat-interruption-and-path-aware-danger/card.md),
+2026-11-29, adopted by the user: "adopt 186 and 187 as cr3"; portability
+tests paused) is cr2 with a wider revision of statements and a response
+to hazards. Each card failed one of its three criteria; what is adopted
+is the two together, with the limits below. Run with `--cr3`.
+- **Revision that covers the world and lasts** (card 186): a statement
+  that fires with every condition met and no effect, as often as its
+  record makes a surprise, is revised. Suspects are body slots outside
+  the tokens of its recorded successes and tokens near the agent that
+  were present at nine in ten successes and are absent now, ranked by
+  the recorded failures that resemble the present. One is tested at a
+  time; what a working retry confirms is kept and carried to later
+  episodes.
+- **Hazard field** (card 187): the hazard of a cell is how often
+  health fell in recorded play with a flagged token at that distance
+  (1, 0.63–0.70, 0.10, 0.02–0.06 at 1 to 4 cells), for flagged tokens
+  in view and, spread over where each is believed to be, for card
+  185's sightings.
+- **System 1:** before planning, if the hazard at the agent's cell is
+  0.5 or more, the plan is interrupted and the agent takes the first
+  step of the cheapest way to a cell with hazard at most 0.15; the
+  plan resumes there.
+- **Paths that pay for hazard:** every walk minimises steps plus 10
+  times the hazard of each cell entered.
+- **Results of the two together** (three seeds, 50 episodes,
+  `runs/cr3/`): remembered table 100%; wood pickaxe 96, 96, 100%;
+  stone pickaxe 92, 96, 96% (cr2 96% in each seed: one world lower in
+  seed 0); two wood 100%; a zombie's yard seen recently 100%, seen
+  long ago 100%; wood pickaxe unhurt with a zombie chasing 84, 80,
+  82% (cr2 32%); wood past a zombie's yard on the short way 98, 98,
+  96% (cr2 12%). Card 186 alone: a deleted world condition found
+  again in 94, 96, 96% of episodes; a changed rule learned, 100, 100,
+  97%. System 1 0.16 ms a step; planning 0.28 ms a decision.
+- **Known limits:** retreat does not end a chase (card 189 tests a
+  way); nothing keeps food, drink and energy up (card 188 tests a
+  way); by day only, tokens written in the dark are not handled; the
+  two thresholds and the path weight are set by hand; a kept
+  condition is never removed; kept conditions start empty in every
+  fresh world outside card 186's chains; walking reads the true map.
 
 Version cr2 ([card 185](experiments/185-region-belief-for-moving-tokens-and-spoilers/card.md),
 2026-11-29, adopted by the user; portability tests paused) is cr1 with
@@ -1180,3 +1221,4 @@ At every step:
 | og6 | 2026-11-29 | 179 | og5 with the scene model's fixture targets read from a label-free 12-coordinate state (cards 173–176) in place of five patch rules and the hand-set bands for "shut"; planner unchanged. Five-task mean 90.4% against og5's 90.4% on the same episodes; reading test 93.0% against 94.9%, one cell 5.7 points under. Card verdict fail (2 of 3); adopted by the user at the stated loss; portability tests paused |
 | cr1 | 2026-11-29 | 181–184.1 | First Crafter agent over label-free `(p, z, t)` tokens: a tile encoder tied by the pose, a two-token memory per world cell with a learned persistence head, statements by contrast over token properties, backward chaining with a forward pass on body tokens, and statements revised by the agent's own tries. Remembered table 100% (56% without memory); wood pickaxe 96%, stone pickaxe 100% in three seeds (oracle 96%, 100%). Cards 182, 183 and 184 failed criteria; adopted by the user after 184.1 passed; portability tests paused |
 | cr2 | 2026-11-29 | 185 | cr1 plus sightings of tokens that move, each with a learned belief that a like token is within 0, 2, 4 cells, read by the spoiler check. A zombie's yard seen 6–14 steps ago: 100, 98, 100% safe against 56, 0, 90%; seen 150+ steps ago and gone: 100% against 50% without drift. cr1's families unchanged. Adopted by the user; portability tests paused |
+| cr3 | 2026-11-29 | 186, 187 | cr2 plus statements revised over body and world conditions with what is confirmed carried across episodes, a hazard field read from the pain signal, a retreat that interrupts the plan and paths that pay for hazard. Wood pickaxe unhurt with a zombie chasing 84, 80, 82% against 32%; wood past a zombie's yard 98, 98, 96% against 12%; stone pickaxe 92, 96, 96% against 96%. Both cards failed one criterion of three; adopted by the user; portability tests paused |

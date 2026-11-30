@@ -48,4 +48,4 @@ links:
   n: 150
   source: card 185
 ---
-cr1 with a memory of sightings: the last look at a cell whose token a learned head does not expect to stay, with the head's belief that a like token is within 0, 2 or 4 cells, read by the planner's spoiler check ([card 185](../../experiments/185-region-belief-for-moving-tokens-and-spoilers/card.md)). The current version, adopted by the user 2026-11-29. Limits: no response to a hazard that reaches the agent, danger checked only at the target, by day only ([ARCHITECTURE](../../ARCHITECTURE.md)).
+cr1 with a memory of sightings: the last look at a cell whose token a learned head does not expect to stay, with the head's belief that a like token is within 0, 2 or 4 cells, read by the planner's spoiler check ([card 185](../../experiments/185-region-belief-for-moving-tokens-and-spoilers/card.md)). Adopted by the user 2026-11-29; followed by [cr3](cr3.md). Limits: no response to a hazard that reaches the agent, danger checked only at the target, by day only ([ARCHITECTURE](../../ARCHITECTURE.md)).

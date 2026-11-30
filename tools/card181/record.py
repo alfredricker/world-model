@@ -22,6 +22,7 @@ arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sy
 T, N, SEED0 = int(arg("--steps", 600)), int(arg("--episodes", 140)), int(arg("--seed0", 181000))
 EPS, WORKERS, NAME = float(arg("--eps", 0.15)), int(arg("--workers", 8)), arg("--name", "play")
 POKE = int(arg("--poke", 0))        # card 183: per episode, this many `do` on stone before a wood pickaxe is held (half as many on coal, and on iron before a stone pickaxe)
+NEGLECT = float(arg("--neglect", 0))   # card 188: chance, per episode and per vital, that the script lets food, drink or energy run out and restores it only after 10-80 steps at nothing
 REVISIT = float(arg("--revisit", 0))   # card 185: chance a step of leaving for 6-260 steps and walking back (five times less with no creature in view)
 NOOP, LEFT, RIGHT, UP, DOWN, DO, SLEEP, P_STONE, P_TABLE, P_FURN, P_PLANT = range(11)
 MAKE = dict(wood_pickaxe=11, stone_pickaxe=12, iron_pickaxe=13, wood_sword=14, stone_sword=15, iron_sword=16)
@@ -51,6 +52,11 @@ class Explorer:
         self.last_inv = dict(self.p.inventory)
         self.night, self.shel, self.shel_left = False, None, 0
         self.dusk = float(rng.choice([0.5, 0.5, 0.5, 0.35, 0.2]))    # the light below which this episode's script takes shelter
+        V3 = ("drink", "food", "energy")
+        self.ng = {k: bool(rng.random() < NEGLECT) for k in V3} if NEGLECT else {}
+        self.ng_wait = {k: int(rng.integers(10, 80)) for k in V3} if NEGLECT else {}
+        self.ng_fill = {k: int(rng.integers(2, 10)) for k in V3} if NEGLECT else {}
+        self.zero = dict.fromkeys(V3, 0)
 
     # ---- the night ----
     def blocked(self, c):
@@ -90,7 +96,7 @@ class Explorer:
         p, inv = self.p, self.p.inventory
         me, face = tuple(int(v) for v in p.pos), tuple(int(v) for v in p.facing)
         if self.sealed():
-            return SLEEP if inv["energy"] < 9 else NOOP
+            return SLEEP if inv["energy"] < 9 and not self.ng.get("energy") else NOOP
         if not inv["wood_pickaxe"]:
             return None
         if self.shel is None or self.shel_left <= 0:
@@ -256,6 +262,8 @@ class Explorer:
             if rng.random() < 0.45 and len(self.marks) > 1:
                 self.walk_to, self.walk_left = self.marks[rng.integers(len(self.marks) - 1)], 70
         self.last_inv = dict(inv)
+        for k in self.zero:
+            self.zero[k] = self.zero[k] + 1 if inv[k] == 0 else 0
         if p.sleeping:
             return NOOP, True
         for d in D4:                                               # an adjacent zombie: face it and hit
@@ -295,16 +303,20 @@ class Explorer:
         p, inv, rng = self.p, self.p.inventory, self.rng
         prep = 100 <= self.e._step % 300 < 150                        # before dusk: fill up
         self.drinking = inv["drink"] <= (6 if prep else 3) or (self.drinking and inv["drink"] < 9)
+        if self.ng.get("drink"):
+            self.drinking = self.zero["drink"] >= self.ng_wait["drink"] or (self.drinking and inv["drink"] < self.ng_fill["drink"])
         if self.drinking:
             a = self.use(mat="water")
             if a is not None:
                 return a
         self.eating = inv["food"] <= (6 if prep else 4) or (self.eating and inv["food"] < 8)
+        if self.ng.get("food"):
+            self.eating = self.zero["food"] >= self.ng_wait["food"] or (self.eating and inv["food"] < self.ng_fill["food"])
         if self.eating:
             a = self.use(kind="Cow")
             if a is not None:
                 return a
-        if inv["energy"] <= 1:
+        if (self.zero["energy"] >= self.ng_wait["energy"]) if self.ng.get("energy") else inv["energy"] <= 1:
             return SLEEP
         for mat, tool in (("stone", "wood_pickaxe"), ("coal", "wood_pickaxe"), ("iron", "stone_pickaxe")):
             if self.poke[mat] > 0 and not inv[tool]:       # card 183: tries the script would never make

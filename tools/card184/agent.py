@@ -202,13 +202,20 @@ def load_head(path):
 
 
 class Agent:
-    def __init__(self, env, percept, mem, stm, mode, goal, rng, revise="block", support=None, region=None, theta=None, bank=None, hz=None):
+    def __init__(self, env, percept, mem, stm, mode, goal, rng, revise="block", support=None, region=None, theta=None, bank=None, hz=None, qb=None):
+        # card 188: qb = dict(protos, short, long = risk of each slot's tokens of unexplained pain within 30 and 150 steps, tb, ts)
+        # or dict(truth = the tokens of each vital's counts) for the upper bound; None = cr3
+        self.qb, self.maint, self.maint_log, self.rest, self.in_maint = qb, None, [], False, False
         # card 187: hz = dict(k=hazard by distance, on=interrupt, ti, tr = thresholds to interrupt and to resume, lam=steps a unit
         # of hazard is worth on a path, truth=add every zombie's true position (the upper bound)); None = cr2
         self.hz, self.D, self.flee, self.d_log, self.s1_ms, self.nav_ms, self.onsets = hz, None, False, [], [], [], 0
         if hz is not None:
             self.KT, self.RK = hazard_tables(hz["k"])
             self.D = np.zeros((64, 64), np.float32)
+        # card 189: hz["clear"] = wait | approach, hz["sclear"] = index of the statement that clears a spoiler in front,
+        # hz["kc"] = retreat steps (of the last 2 kc) after which the agent stops retreating and clears
+        self.clear, self.cornered, self.clear_onsets, self.strikes, self.h_last = False, False, 0, 0, env._player.health
+        self.fh = deque(maxlen=2 * int(hz["kc"])) if hz is not None and hz.get("clear") else None
         # card 186 (revise == "world"): bank = {statement index: conditions confirmed in earlier episodes}
         self.bank = bank if bank is not None else {}
         self.protos, self.tau_w = stm.get("protos"), float(stm.get("tau", 0.6))
@@ -314,6 +321,7 @@ class Agent:
         if self.hz["lam"] > 0 and not self.hz.get("local"):
             r = self.path_h(s, lambda c: self.D[c] <= self.hz["tr"], 10)
             if r is not None and r != "here":
+                self.cornered = False
                 return MOVE[r]
         best = None
         for a, (dx, dy) in [(NOOP, (0, 0))] + [(MOVE[d], d) for d in D4]:
@@ -324,7 +332,38 @@ class Agent:
             key = (round(float(self.D[n]), 3), min(on) if on else 9.0, a == NOOP)
             if best is None or key < best[0]:
                 best = (key, a)
+        self.cornered = best[1] == NOOP                 # card 189: no step lowers the hazard
         return best[1]
+
+    def strike(self):
+        """Card 189, System 1: use the learned statement that clears a spoiler in front. The nearest token in view that
+        the spoiler query flags and the statement's front condition accepts: beside the agent, turn to it and fire the
+        statement; further off, turn toward it and wait (or walk up to it). None when no such token is in view."""
+        S = self.S[self.hz["sclear"]]
+        s = np.array(self.p.pos, int)
+        if self.hz.get("ctruth"):                       # the upper bound: where the zombies are
+            pts = np.array([o.pos for o in self.w.objects if type(o).__name__ == "Zombie"], int).reshape(-1, 2)
+            pts = pts[(np.abs(pts - s) <= (4, 3)).all(1)]
+        else:
+            fc = next(c for c in S["conds"] if c["kind"] == "world" and c["where"] == "front")
+            xs, ys, z = self.mem.view
+            m = self.hb(fc, z) & (z @ self.sp["w"] + self.sp["b"] >= 0)
+            pts = np.stack([xs[m], ys[m]], 1)
+        if not len(pts):
+            return None
+        f = tuple(int(v) for v in self.p.facing)
+        infront = (pts == s + np.array(f)).all(1)       # one already in front is struck until it is gone
+        tgt = pts[int(infront.argmax())] if infront.any() else pts[int(np.abs(pts - s).sum(1).argmin())]
+        dx, dy = int(tgt[0] - s[0]), int(tgt[1] - s[1])
+        if abs(dx) + abs(dy) == 1:
+            if f == (dx, dy):
+                self.strikes += 1
+                return S["action"]
+            return MOVE[(dx, dy)]
+        if self.hz["clear"] == "approach":              # no way to it: None, and the retreat goes on
+            return self.nav((int(tgt[0]), int(tgt[1])), "front")
+        d = (int(np.sign(dx)), 0) if abs(dx) >= abs(dy) else (0, int(np.sign(dy)))
+        return NOOP if f == d else MOVE[d]
 
     def nav(self, tgt, region):
         def ok(c):
@@ -471,7 +510,52 @@ class Agent:
             sim = self.apply(X, sim)
         return None
 
+    # ---- card 188: a body slot whose token comes before unexplained pain is restored before the goal goes on
+    def slot_state(self, s, Zb):
+        """(in danger, safe, the condition "the slot shows a safe token") for body slot s."""
+        q = self.qb
+        if "truth" in q:                                # the upper bound: true counts, danger at 2 or less, safe at 6 or more
+            n = self.p.inventory[q["names"][s]]
+            return n <= 2, n >= 6, dict(kind="body", where=s, support=q["truth"][s][6:], live=True)
+        k = int(np.linalg.norm(q["protos"][s] - Zb[s], axis=1).argmin())
+        ok = (q["long"][s] > 0) & (q["long"][s] <= q["ts"])
+        if q["ts"] <= 0:                                # ablation: safe as soon as the token is not a danger token
+            ok = (q["long"][s] > 0) & (q["short"][s] < q["tb"])
+        return q["short"][s][k] >= q["tb"], bool(ok[k]), dict(kind="body", where=s, support=q["protos"][s][ok], live=True)
+
+    def maintain(self, Zb, Zw, toks):
+        q = self.qb
+        slots = list(q["names"]) if "truth" in q else list(range(1, len(Zb)))
+        st = {s: self.slot_state(s, Zb) for s in slots}
+        if self.maint is not None and st[self.maint][1]:
+            self.maint_log.append((self.t, int(self.maint), "safe"))
+            self.maint = None
+        cands = ([self.maint] if self.maint is not None else []) + [s for s in slots if st[s][0] and s != self.maint]
+        for s in cands:
+            c = st[s][2]
+            if not len(c["support"]):
+                continue
+            for Pn in self.producers_body(c):
+                r = self.fire(Pn, Zb, Zw, toks, [], 0)
+                if r is not None:
+                    if self.maint != s:
+                        self.maint_log.append((self.t, int(s), "start"))
+                    self.maint = s
+                    return r
+        if self.maint is not None:
+            self.maint_log.append((self.t, int(self.maint), "no way"))
+            self.maint = None
+        return None
+
     def plan(self, Zb, Zw, toks):
+        self.in_maint = False
+        if self.qb is not None:
+            r = self.maintain(Zb, Zw, toks)
+            if r is not None:
+                self.in_maint = True
+                return r
+        if self.rest and self.goal_met(Zb):             # nothing is wanted: the agent stays where it is
+            return ("idle", None, None, [])
         for G in self.producers_goal():
             r = self.fire(G, Zb, Zw, toks, [], 0)
             if r is None:
@@ -514,6 +598,7 @@ class Agent:
                         self.block[id(S)] = self.t + 15
             else:
                 self.fails[id(S)] = 0
+        pain, self.h_last = self.p.health < self.h_last, self.p.health    # the declared pain signal (card 183)
         if self.hz is not None:                                           # card 187: the hazard field, then System 1
             t0 = time.perf_counter()
             self.field()
@@ -523,10 +608,26 @@ class Agent:
             if self.hz["on"]:
                 self.flee = d0 > self.hz["tr"] if self.flee else d0 >= self.hz["ti"]
             a = self.retreat() if self.flee else None
+            kind = "flee"
+            if self.fh is not None:                                       # card 189: retreat first; clear when retreat is not ending it
+                self.fh.append(int(self.flee))
+                if not self.flee:
+                    if self.clear:
+                        self.fh.clear()
+                    self.clear = False
+                else:
+                    if not self.clear and (sum(self.fh) >= self.hz["kc"] or self.cornered or (pain and self.hz.get("pain"))):
+                        c = self.strike()
+                        if c is not None:
+                            self.clear, self.clear_onsets = True, self.clear_onsets + 1
+                    if self.clear:
+                        c = self.strike()
+                        if c is not None:
+                            a, kind = c, "clear"
             self.s1_ms.append(1000 * (time.perf_counter() - t0))
             if self.flee:
                 self.onsets += not was
-                self.kinds.append("flee")
+                self.kinds.append(kind)
                 self.last, self.last_Zb, self.last_Zw, self.last_toks = ("flee", None, None, []), Zb, Zw, toks
                 self.t += 1
                 return int(a)
@@ -536,6 +637,8 @@ class Agent:
         t0 = time.perf_counter()
         if r[0] == "act":
             a = r[1]
+        elif r[0] == "idle":
+            a = NOOP
         elif r[0] == "nav":
             a = self.nav(r[1], r[2])
             if a is None:
@@ -544,7 +647,7 @@ class Agent:
         else:
             a = self.explore()
         self.nav_ms.append(1000 * (time.perf_counter() - t0))
-        self.kinds.append(r[0])
+        self.kinds.append(("m:" if self.in_maint else "") + r[0])
         self.last, self.last_Zb, self.last_Zw, self.last_toks = r, Zb, Zw, toks
         self.t += 1
         return int(a)
