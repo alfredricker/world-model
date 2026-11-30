@@ -1,0 +1,501 @@
+{
+ "card": "193",
+ "verdict": "fail",
+ "decision": "stop",
+ "note": "stopped at the feasibility gate; the main run was not made",
+ "gate_seed0_16_goal_and_alive": {
+  "cr5": {
+   "19": 2,
+   "17": 0,
+   "20": 13
+  },
+  "cr5_walkable_field_only": {
+   "19": 2,
+   "17": 0,
+   "20": 14
+  },
+  "cr5_room_threat_and_before_sleep": {
+   "19": 2,
+   "17": 0,
+   "20": 11
+  },
+  "cr5_room_also_when_nothing_wanted": {
+   "19": 1,
+   "17": 0,
+   "20": 10
+  },
+  "upper_bound": {
+   "19": 2,
+   "17": 1,
+   "20": 15
+  },
+  "upper_bound_room_threat_and_before_sleep": {
+   "19": 6,
+   "17": 5,
+   "20": 14
+  },
+  "upper_bound_room_also_when_nothing_wanted": {
+   "19": 2,
+   "17": 3,
+   "20": 15
+  },
+  "bars": {
+   "19": "upper bound 12 of 16, agent 10 of 16",
+   "17": "agent 8 of 16"
+  }
+ },
+ "deaths_8a": {
+  "upper_bound": {
+   "creature": 14,
+   "deprivation": 0
+  },
+  "upper_bound_room": {
+   "creature": 8,
+   "deprivation": 2
+  },
+  "cr5": {
+   "creature": 5,
+   "deprivation": 8,
+   "lava": 1
+  },
+  "cr5_room": {
+   "creature": 7,
+   "deprivation": 7
+  }
+ },
+ "rooms": {
+  "steps_in_closed_rooms": 7510,
+  "creature_hits_inside": 6,
+  "all_on_the_step_the_room_is_opened": true,
+  "cr5_room": {
+   "19": {
+    "started": 13,
+    "closed": 10,
+    "hits_while_building": 25,
+    "wait_steps": 787
+   },
+   "17": {
+    "started": 8,
+    "closed": 8,
+    "hits_while_building": 3,
+    "wait_steps": 518
+   },
+   "20": {
+    "started": 12,
+    "closed": 9,
+    "hits_while_building": 0,
+    "wait_steps": 530,
+    "deaths_by_deprivation": 3
+   }
+  },
+  "upper_bound_room": {
+   "19": {
+    "started": 10,
+    "closed": 7,
+    "hits_while_building": 19,
+    "wait_steps": 390
+   },
+   "17": {
+    "started": 10,
+    "closed": 10,
+    "hits_while_building": 16
+   },
+   "20": {
+    "started": 13,
+    "closed": 11
+   }
+  }
+ },
+ "validation_upper_bound_8a": {
+  "no_room": "5 of 16",
+  "eighteen_settings": "0 to 7 of 16"
+ },
+ "speed_ms": {
+  "system1_with_room": 0.39,
+  "worst": 6.0,
+  "cr5": 0.14,
+  "field_walkable": 0.1,
+  "field_cr5": 0.02
+ },
+ "families": {
+  "19": "8a: 400 steps, night falls, energy held, goal a stone pickaxe, success = goal and alive",
+  "17": "mode A: 400 unmodified steps, nothing held",
+  "20": "600 steps, full daylight held, every vital running"
+ },
+ "datacheck": {
+  "pairs": {
+   "s0": {
+    "front_after": {
+     "1": {
+      "name": "eat_cow",
+      "action": 5,
+      "moves_toward": 10178,
+      "share_moved": 1.0
+     },
+     "3": {
+      "name": "collect_wood",
+      "action": 5,
+      "moves_toward": 10510,
+      "share_moved": 1.0
+     },
+     "4": {
+      "name": "collect_stone",
+      "action": 5,
+      "moves_toward": 1367,
+      "share_moved": 1.0
+     },
+     "5": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 10580,
+      "share_moved": 1.0
+     },
+     "6": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 995,
+      "share_moved": 1.0
+     },
+     "7": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1168,
+      "share_moved": 0.9340753424657534
+     },
+     "8": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 875,
+      "share_moved": 1.0
+     },
+     "9": {
+      "name": "place_stone",
+      "action": 7,
+      "moves_toward": 134,
+      "share_moved": 0.0
+     },
+     "10": {
+      "name": "place_table",
+      "action": 8,
+      "moves_toward": 9,
+      "share_moved": 0.0
+     },
+     "11": {
+      "name": "place_furnace",
+      "action": 9,
+      "moves_toward": 1,
+      "share_moved": 0.0
+     }
+    },
+    "pairs": [
+     {
+      "closes": 9,
+      "closes_name": "place_stone",
+      "opens": 4,
+      "opens_name": "collect_stone",
+      "opener_gives_what_closing_uses": true,
+      "reliability": [
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "pair": {
+     "sbar": 9,
+     "sbrk": 4
+    }
+   },
+   "s1": {
+    "front_after": {
+     "1": {
+      "name": "eat_cow",
+      "action": 5,
+      "moves_toward": 9983,
+      "share_moved": 1.0
+     },
+     "3": {
+      "name": "collect_wood",
+      "action": 5,
+      "moves_toward": 10436,
+      "share_moved": 1.0
+     },
+     "4": {
+      "name": "collect_stone",
+      "action": 5,
+      "moves_toward": 1375,
+      "share_moved": 1.0
+     },
+     "5": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 10533,
+      "share_moved": 1.0
+     },
+     "6": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1190,
+      "share_moved": 0.9159663865546218
+     },
+     "7": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 996,
+      "share_moved": 1.0
+     },
+     "8": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1119,
+      "share_moved": 0.9088471849865952
+     },
+     "9": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 862,
+      "share_moved": 1.0
+     },
+     "10": {
+      "name": "place_stone",
+      "action": 7,
+      "moves_toward": 130,
+      "share_moved": 0.0
+     },
+     "11": {
+      "name": "place_table",
+      "action": 8,
+      "moves_toward": 9,
+      "share_moved": 0.0
+     },
+     "12": {
+      "name": "place_furnace",
+      "action": 9,
+      "moves_toward": 1,
+      "share_moved": 0.0
+     }
+    },
+    "pairs": [
+     {
+      "closes": 10,
+      "closes_name": "place_stone",
+      "opens": 4,
+      "opens_name": "collect_stone",
+      "opener_gives_what_closing_uses": true,
+      "reliability": [
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "pair": {
+     "sbar": 10,
+     "sbrk": 4
+    }
+   },
+   "s2": {
+    "front_after": {
+     "1": {
+      "name": "eat_cow",
+      "action": 5,
+      "moves_toward": 10222,
+      "share_moved": 1.0
+     },
+     "3": {
+      "name": "collect_wood",
+      "action": 5,
+      "moves_toward": 10512,
+      "share_moved": 1.0
+     },
+     "4": {
+      "name": "collect_stone",
+      "action": 5,
+      "moves_toward": 1365,
+      "share_moved": 1.0
+     },
+     "5": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 10594,
+      "share_moved": 1.0
+     },
+     "6": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1195,
+      "share_moved": 0.9129707112970711
+     },
+     "7": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1001,
+      "share_moved": 1.0
+     },
+     "8": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1197,
+      "share_moved": 0.9114452798663325
+     },
+     "9": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 867,
+      "share_moved": 1.0
+     },
+     "10": {
+      "name": "place_stone",
+      "action": 7,
+      "moves_toward": 126,
+      "share_moved": 0.0
+     },
+     "11": {
+      "name": "place_table",
+      "action": 8,
+      "moves_toward": 9,
+      "share_moved": 0.0
+     },
+     "12": {
+      "name": "place_furnace",
+      "action": 9,
+      "moves_toward": 1,
+      "share_moved": 0.0
+     }
+    },
+    "pairs": [
+     {
+      "closes": 10,
+      "closes_name": "place_stone",
+      "opens": 4,
+      "opens_name": "collect_stone",
+      "opener_gives_what_closing_uses": true,
+      "reliability": [
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "pair": {
+     "sbar": 10,
+     "sbrk": 4
+    }
+   },
+   "truth": {
+    "front_after": {
+     "1": {
+      "name": "eat_cow",
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "2": {
+      "name": "collect_drink",
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 0.0
+     },
+     "3": {
+      "name": "collect_wood",
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "4": {
+      "name": "collect_stone",
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "5": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "6": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "7": {
+      "name": null,
+      "action": 5,
+      "moves_toward": 1000,
+      "share_moved": 1.0
+     },
+     "8": {
+      "name": "place_stone",
+      "action": 7,
+      "moves_toward": 1000,
+      "share_moved": 0.0
+     },
+     "9": {
+      "name": "place_table",
+      "action": 8,
+      "moves_toward": 1000,
+      "share_moved": 0.0
+     },
+     "10": {
+      "name": "place_furnace",
+      "action": 9,
+      "moves_toward": 1000,
+      "share_moved": 0.0
+     }
+    },
+    "pairs": [
+     {
+      "closes": 8,
+      "closes_name": "place_stone",
+      "opens": 4,
+      "opens_name": "collect_stone",
+      "opener_gives_what_closing_uses": true,
+      "reliability": [
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "pair": {
+     "sbar": 8,
+     "sbrk": 4
+    }
+   }
+  },
+  "sites": {
+   "worlds": 50,
+   "with_a_site_within_60": 50,
+   "median_steps": 9.0,
+   "within_10": 32,
+   "within_20": 49,
+   "within_30": 50,
+   "pocket_within_20": 36,
+   "dig_within_20": 49
+  },
+  "hazard_inside": {
+   "zombie_1_outside_cr5": {
+    "hazard_at_agent": 0.622832179069519,
+    "walls_ignored": 0.622832179069519,
+    "closed": true,
+    "field_ms": 0.022941739989619236
+   },
+   "zombie_1_outside_walkable": {
+    "hazard_at_agent": 0.0,
+    "walls_ignored": 0.622832179069519,
+    "closed": true,
+    "field_ms": 0.1017554600002768
+   },
+   "zombie_2_outside_cr5": {
+    "hazard_at_agent": 0.08413703739643097,
+    "walls_ignored": 0.08413703739643097,
+    "closed": true,
+    "field_ms": 0.02288894000230357
+   },
+   "zombie_2_outside_walkable": {
+    "hazard_at_agent": 0.0,
+    "walls_ignored": 0.08413703739643097,
+    "closed": true,
+    "field_ms": 0.10224588999335538
+   }
+  }
+ }
+}

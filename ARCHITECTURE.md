@@ -1,5 +1,5 @@
 ---
-arch_version: cr3
+arch_version: cr5
 ---
 
 # Architecture
@@ -8,6 +8,95 @@ Three lines of versions exist: numbers 1–27 are the MiniGrid agent;
 **og1–og6** are the OGBench agent (the user, 2026-11-11); **cr1, …**
 are the Crafter agent over open `(p, z, t)` tokens (the user,
 2026-11-29). The three share no code.
+
+Version cr5 (card [191](experiments/191-delayed-effect-statements/card.md),
+2026-11-30, adopted by the user: "adopt 191 as cr5"; portability tests
+paused) is cr4 with statements whose effect arrives late. The card
+failed one criterion of three, on a success test stricter than its own
+wording. Run with `--cr5`.
+- **A try ends when control is back.** While the declared "asleep" is
+  on, the agent has no control. The statement learner of card 183
+  (`--bracket`) compares the state at the action with the state at the
+  first step the agent is awake again, in place of the next step.
+- **Drift is not an effect.** Over a long try a body token changes by
+  itself. A change counts only when the tries make it five times as
+  often as stretches of recorded play of the same length in which the
+  agent kept control and did not take the action.
+- **What is learned:** one new statement in every seed, "sleep moves
+  energy to full" (509 recorded tries, reliability 0.98, no condition);
+  it predicts the energy token at waking for all 177 held-out sleeps.
+  cr4's statements are unchanged. The statement is appended to cr4's
+  list (`--stm 191`), and cr4's planner and body maintenance use it
+  with no change. Asleep, the agent does nothing and judges the try on
+  waking.
+- **Results** (three seeds, 50 episodes, `runs/191/`): alive with the
+  stone pickaxe after 600 daytime steps with every vital running 86,
+  86, 88% (cr4 0%; a hand-written sleep statement on true counts 82,
+  86, 96%); cr4's ten families unchanged (1,498 of 1,500 episodes
+  identical); planning 0.25 ms a decision.
+- **Known limits:** with energy starting at 2, the goal is made with
+  no health lost to any empty vital in 64, 84, 50% of episodes (upper
+  bound 86, 84, 84%): the agent wakes from about 100 steps asleep with
+  food and drink both low and restores one at a time (card 194: the
+  most urgent slot first, with the slots a sleep lowers made safe before
+  it, reaches the upper bound at 76%; kept behind `--urg 0.02 --pre`,
+  not adopted). It sleeps where it stands: the statement has no
+  condition, and a zombie hits a sleeper for 7 of 9 health. A room the
+  agent closes itself into with its learned place and collect
+  statements keeps creatures out and does not carry a night (card 193,
+  stopped at its gate: 2 of 16 with and without; behind `--dpath
+  --shelter`). Closing in and filling the body when a learned forecast
+  of hazard reads high takes a night from 7 to 28% survived and
+  unmodified 400 steps from 1 to 19%, at 13 points lost by day (card
+  195, no-go at its gate, to be revised; behind `--fc`). When it sleeps depends
+  on the seed (energy 4 in two seeds, about 1 in the third), because
+  card 188's threshold sits inside its scorer's noise. The statement
+  also carries what the wait costs (drink lost, health gained). cr4's
+  limits stand, a night in the open first among them.
+
+Version cr4 (cards [188](experiments/188-homeostatic-survival-and-goal-reweighing/card.md)
+and [189](experiments/189-ending-a-chase-by-clearing-spoilers/card.md),
+2026-11-29, adopted by the user: "adopt 188+189 as cr4"; portability
+tests paused) is cr3 with body slots kept out of danger and a way to
+end a chase. Card 188 passed on families pinned at its gate; card 189
+failed one criterion of three. Run with `--cr4`.
+- **Body risk** (card 188): a scorer fitted on the pain signal gives,
+  for each token a body slot can show, the risk of pain that nothing
+  nearby explains within 30 and within 150 steps. No slot is named;
+  empty food, energy and drink come out highest.
+- **Maintenance before the goal:** when a slot shows a token whose
+  30-step risk is 0.05 or more, the condition "this slot shows a token
+  whose 150-step risk is at most 0.17" goes to the planner before the
+  goal, through the statements that change that slot. It stays until
+  the slot is safe; the goal then resumes.
+- **Clearing** (card 189): System 1 retreats first. After 30 of the
+  last 60 steps in retreat, when no step lowers the hazard, or once
+  hurt, it fires the learned statement that removes a flagged token in
+  front (found with no class and no combat rule), walking up to the
+  token when it is not adjacent, and strikes until the token is gone.
+- **Results of the two together** (three seeds, 50 episodes,
+  `runs/cr4/`): every family of cr3 as cr3 (remembered table 100%;
+  wood pickaxe 96, 96, 100%; stone pickaxe 92, 96, 96%; two wood 100%;
+  both yards 100%; wood past a zombie's yard 98, 98, 96%); wood
+  pickaxe unhurt with a zombie chasing 84, 78, 80% (cr3 84, 80, 82%);
+  stone pickaxe made alive where no zombie is ever removed 60, 70, 70%
+  (cr3 38, 48, 58%; the same agent with true zombie positions 64, 70,
+  74%); stone pickaxe and alive after 400 daytime steps 92, 92, 94%
+  (cr3 0%; card 188 alone 94%); goal with no health lost when food or
+  drink starts at 2: 86, 90, 94% (cr3 0%). System 1 0.10 ms a step;
+  planning 0.25 ms a decision.
+- **Known limits:** by day only: on 400 steps of unmodified Crafter
+  every arm dies (2, 2, 0%), after dark or with energy empty. A night
+  in the open is not survived even with true tile classes and zombie
+  positions (2 nights of 16, card 190), so the limit is the response,
+  not the tokens. No statement of cr4 restores energy, and the
+  families above hold it (card 191 learns one for sleep: kept, behind
+  `--stm 191`, not adopted). With no goal given the agent scores 9.5%
+  on Crafter's 22 achievements (card 192); each zombie cleared costs a hit of 2 of
+  9 health, and nothing makes the agent want a sword first; the four
+  thresholds (hazard, retreat limit, two body risks) and the path
+  weight are set by hand; a kept condition is never removed; walking
+  reads the true map.
 
 Version cr3 (cards [186](experiments/186-persistent-and-world-condition-revision/card.md)
 and [187](experiments/187-threat-interruption-and-path-aware-danger/card.md),
@@ -1222,3 +1311,5 @@ At every step:
 | cr1 | 2026-11-29 | 181–184.1 | First Crafter agent over label-free `(p, z, t)` tokens: a tile encoder tied by the pose, a two-token memory per world cell with a learned persistence head, statements by contrast over token properties, backward chaining with a forward pass on body tokens, and statements revised by the agent's own tries. Remembered table 100% (56% without memory); wood pickaxe 96%, stone pickaxe 100% in three seeds (oracle 96%, 100%). Cards 182, 183 and 184 failed criteria; adopted by the user after 184.1 passed; portability tests paused |
 | cr2 | 2026-11-29 | 185 | cr1 plus sightings of tokens that move, each with a learned belief that a like token is within 0, 2, 4 cells, read by the spoiler check. A zombie's yard seen 6–14 steps ago: 100, 98, 100% safe against 56, 0, 90%; seen 150+ steps ago and gone: 100% against 50% without drift. cr1's families unchanged. Adopted by the user; portability tests paused |
 | cr3 | 2026-11-29 | 186, 187 | cr2 plus statements revised over body and world conditions with what is confirmed carried across episodes, a hazard field read from the pain signal, a retreat that interrupts the plan and paths that pay for hazard. Wood pickaxe unhurt with a zombie chasing 84, 80, 82% against 32%; wood past a zombie's yard 98, 98, 96% against 12%; stone pickaxe 92, 96, 96% against 96%. Both cards failed one criterion of three; adopted by the user; portability tests paused |
+| cr4 | 2026-11-29 | 188, 189 | cr3 plus body slots kept out of danger (a scorer fitted on the pain signal names the body tokens that come before pain nothing nearby explains; "this slot shows a safe token" goes to the planner before the goal) and clearing (System 1 fires the learned statement that removes a flagged token in front once retreat has not ended a chase, when cornered or once hurt). 400 daytime steps with the stone pickaxe made 92, 92, 94% against 0%; pursuers never removed 60, 70, 70% against 38, 48, 58%; cr3's families unchanged. Card 188 passed on families pinned at its gate, card 189 failed one criterion of three; adopted by the user; portability tests paused |
+| cr5 | 2026-11-30 | 191 | cr4 plus statements whose effect arrives late: a try ends at the first step the agent has control again (the declared "asleep"), and a body change over a long try counts only when the tries make it five times as often as stretches of the same length without the action. One statement is added in every seed, "sleep moves energy to full". Alive with the stone pickaxe after 600 daytime steps, every vital running, 86, 86, 88% against 0%; cr4's families unchanged. The card failed one criterion of three (energy starting at 2, on a success test stricter than its wording: 64, 84, 50% against an upper bound of 86, 84, 84%); adopted by the user; portability tests paused |

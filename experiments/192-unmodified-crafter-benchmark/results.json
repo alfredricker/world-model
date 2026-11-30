@@ -1,0 +1,840 @@
+{
+ "card": "192",
+ "verdict": "fail",
+ "decision": "keep",
+ "note": "run on cr4 with card 191's sleep statement; there is no cr5 (card 190 stopped at its gate). Both judged criteria could not be passed at the gate; the main run is a measurement",
+ "criteria": {
+  "mode_a_unmodified_400_steps": "fail: 2, 0, 0% (cr4 4, 2, 0%; upper bound 6%); bar 70%",
+  "mode_b_crafter_score": "fail: 9.9, 12.0, 11.8% (mean 11.2) against cr4 with the selector 8.4, 10.4, 9.7% (mean 9.5), upper bound 11.4%, ceiling 14.3%; bar 15% and 10 points over cr4; steps survived 236, 217, 226 against a bar of 350",
+  "retention_and_compute": "pass: cr4 families identical (card 191 run); planning 0.33 ms, worst 5.1 ms"
+ },
+ "ceiling": {
+  "reachable": 13,
+  "of": 22,
+  "score": 14.288740906607787,
+  "not_learned": [
+   "collect_coal",
+   "collect_iron",
+   "collect_diamond",
+   "collect_sapling",
+   "place_plant",
+   "eat_plant",
+   "make_iron_pickaxe",
+   "make_iron_sword",
+   "defeat_skeleton"
+  ],
+  "recorded_counts": {
+   "collect_coal": 5,
+   "collect_sapling": 23,
+   "place_plant": 12
+  }
+ },
+ "published_for_scale": {
+  "random": 1.6,
+  "PPO": 4.6,
+  "Rainbow": 4.3,
+  "DreamerV2": 10.0,
+  "DreamerV3": 14.5,
+  "human": 50.5
+ },
+ "arms": {
+  "agent": {
+   "0": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.84,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 11,
+      "creature": 89,
+      "lava": 0
+     },
+     "deaths_in_dark": 89,
+     "died_at": 235.54,
+     "unlocked": 9.74,
+     "sleeps": 1.21,
+     "asleep": 28.17,
+     "crafter_score": 9.861749650249958,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 83.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 0.0,
+      "collect_stone": 94.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 81.0,
+      "eat_cow": 91.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 84.0,
+      "make_stone_sword": 46.0,
+      "make_wood_pickaxe": 95.0,
+      "make_wood_sword": 39.0,
+      "place_furnace": 0.0,
+      "place_plant": 0.0,
+      "place_stone": 70.0,
+      "place_table": 98.0,
+      "wake_up": 93.0
+     },
+     "survived": 235.54,
+     "effects_made": 8.85,
+     "gave_up": 0.1,
+     "steps": 235.54,
+     "asleep_at_death": 12,
+     "plan_ms": {
+      "mean": 0.33854751083286494,
+      "worst": 5.143761001818348
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.02,
+     "goal": 0.96,
+     "dead": 0.98,
+     "death_by": {
+      "deprivation": 11,
+      "creature": 38,
+      "lava": 0
+     },
+     "deaths_in_dark": 45,
+     "died_at": 198.40816326530611,
+     "unlocked": 5.86,
+     "sleeps": 0.12,
+     "asleep": 16.78,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 202.44,
+     "asleep_at_death": 6,
+     "plan_ms": {
+      "mean": 0.19877396278653753,
+      "worst": 2.7041479988838546
+     }
+    }
+   },
+   "1": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.8,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 9,
+      "creature": 91,
+      "lava": 0
+     },
+     "deaths_in_dark": 89,
+     "died_at": 216.74,
+     "unlocked": 9.5,
+     "sleeps": 1.17,
+     "asleep": 24.89,
+     "crafter_score": 11.994373723059757,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 83.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 1.0,
+      "collect_stone": 90.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 1.0,
+      "defeat_zombie": 60.0,
+      "eat_cow": 87.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 80.0,
+      "make_stone_sword": 28.999999999999996,
+      "make_wood_pickaxe": 91.0,
+      "make_wood_sword": 28.999999999999996,
+      "place_furnace": 51.0,
+      "place_plant": 0.0,
+      "place_stone": 60.0,
+      "place_table": 96.0,
+      "wake_up": 92.0
+     },
+     "survived": 216.74,
+     "effects_made": 8.55,
+     "gave_up": 0.1,
+     "steps": 216.74,
+     "asleep_at_death": 12,
+     "plan_ms": {
+      "mean": 0.3197614708219801,
+      "worst": 4.886309001449263
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.0,
+     "goal": 0.96,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 9,
+      "creature": 41,
+      "lava": 0
+     },
+     "deaths_in_dark": 48,
+     "died_at": 196.78,
+     "unlocked": 5.78,
+     "sleeps": 0.2,
+     "asleep": 21.84,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 196.78,
+     "asleep_at_death": 8,
+     "plan_ms": {
+      "mean": 0.193053717157011,
+      "worst": 3.144951002468588
+     }
+    }
+   },
+   "2": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.6,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 15,
+      "creature": 85,
+      "lava": 0
+     },
+     "deaths_in_dark": 93,
+     "died_at": 225.64,
+     "unlocked": 9.99,
+     "sleeps": 1.11,
+     "asleep": 20.47,
+     "crafter_score": 11.7825824974684,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 89.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 41.0,
+      "collect_stone": 88.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 64.0,
+      "eat_cow": 85.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 60.0,
+      "make_stone_sword": 69.0,
+      "make_wood_pickaxe": 92.0,
+      "make_wood_sword": 36.0,
+      "place_furnace": 0.0,
+      "place_plant": 0.0,
+      "place_stone": 87.0,
+      "place_table": 93.0,
+      "wake_up": 95.0
+     },
+     "survived": 225.64,
+     "effects_made": 8.85,
+     "gave_up": 0.09,
+     "steps": 225.64,
+     "asleep_at_death": 3,
+     "plan_ms": {
+      "mean": 0.32972107323569694,
+      "worst": 4.7411220002686605
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.0,
+     "goal": 0.96,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 21,
+      "creature": 29,
+      "lava": 0
+     },
+     "deaths_in_dark": 49,
+     "died_at": 213.34,
+     "unlocked": 5.88,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 213.34,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.1724099738776937,
+      "worst": 2.680713001609547
+     }
+    }
+   }
+  },
+  "cr4": {
+   "0": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.84,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 34,
+      "creature": 65,
+      "lava": 1
+     },
+     "deaths_in_dark": 75,
+     "died_at": 248.31,
+     "unlocked": 9.31,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": 8.384277435723751,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 95.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 0.0,
+      "collect_stone": 98.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 89.0,
+      "eat_cow": 93.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 84.0,
+      "make_stone_sword": 50.0,
+      "make_wood_pickaxe": 100.0,
+      "make_wood_sword": 42.0,
+      "place_furnace": 1.0,
+      "place_plant": 0.0,
+      "place_stone": 79.0,
+      "place_table": 100.0,
+      "wake_up": 0.0
+     },
+     "survived": 248.31,
+     "effects_made": 8.47,
+     "gave_up": 0.14,
+     "steps": 248.31,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.3416549377842373,
+      "worst": 5.556970998441102
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.04,
+     "goal": 0.96,
+     "dead": 0.96,
+     "death_by": {
+      "deprivation": 17,
+      "creature": 31,
+      "lava": 0
+     },
+     "deaths_in_dark": 44,
+     "died_at": 214.35416666666666,
+     "unlocked": 6.28,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 221.78,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.19883150038170272,
+      "worst": 2.7436939999461174
+     }
+    }
+   },
+   "1": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.92,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 16,
+      "creature": 84,
+      "lava": 0
+     },
+     "deaths_in_dark": 88,
+     "died_at": 229.39,
+     "unlocked": 9.85,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": 10.395248742621602,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 94.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 2.0,
+      "collect_stone": 98.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 65.0,
+      "eat_cow": 95.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 92.0,
+      "make_stone_sword": 46.0,
+      "make_wood_pickaxe": 98.0,
+      "make_wood_sword": 32.0,
+      "place_furnace": 77.0,
+      "place_plant": 0.0,
+      "place_stone": 87.0,
+      "place_table": 99.0,
+      "wake_up": 0.0
+     },
+     "survived": 229.39,
+     "effects_made": 9.03,
+     "gave_up": 0.19,
+     "steps": 229.39,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.3321900536719054,
+      "worst": 5.774845998530509
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.02,
+     "goal": 0.96,
+     "dead": 0.98,
+     "death_by": {
+      "deprivation": 9,
+      "creature": 40,
+      "lava": 0
+     },
+     "deaths_in_dark": 44,
+     "died_at": 215.59183673469389,
+     "unlocked": 6.18,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 219.28,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.18964573760129322,
+      "worst": 2.2716909988957923
+     }
+    }
+   },
+   "2": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.0,
+     "goal": 0.54,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 24,
+      "creature": 76,
+      "lava": 0
+     },
+     "deaths_in_dark": 88,
+     "died_at": 221.72,
+     "unlocked": 9.61,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": 9.700866688592695,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 95.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 43.0,
+      "collect_stone": 96.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 66.0,
+      "eat_cow": 93.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 54.0,
+      "make_stone_sword": 83.0,
+      "make_wood_pickaxe": 99.0,
+      "make_wood_sword": 37.0,
+      "place_furnace": 0.0,
+      "place_plant": 0.0,
+      "place_stone": 96.0,
+      "place_table": 99.0,
+      "wake_up": 0.0
+     },
+     "survived": 221.72,
+     "effects_made": 8.53,
+     "gave_up": 0.16,
+     "steps": 221.72,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.31800806088722994,
+      "worst": 5.552061000344111
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.0,
+     "goal": 0.96,
+     "dead": 1.0,
+     "death_by": {
+      "deprivation": 21,
+      "creature": 29,
+      "lava": 0
+     },
+     "deaths_in_dark": 49,
+     "died_at": 213.34,
+     "unlocked": 5.88,
+     "sleeps": 0.0,
+     "asleep": 0.0,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 213.34,
+     "asleep_at_death": 0,
+     "plan_ms": {
+      "mean": 0.17102070328355753,
+      "worst": 2.2714510014338885
+     }
+    }
+   }
+  },
+  "upper_bound": {
+   "0": {
+    "mode_b": {
+     "n": 100,
+     "success": 0.01,
+     "goal": 0.39,
+     "dead": 0.99,
+     "death_by": {
+      "deprivation": 10,
+      "creature": 89,
+      "lava": 0
+     },
+     "deaths_in_dark": 63,
+     "died_at": 282.7070707070707,
+     "unlocked": 9.58,
+     "sleeps": 1.04,
+     "asleep": 32.63,
+     "crafter_score": 11.415534130175805,
+     "unlocked_pct": {
+      "collect_coal": 0.0,
+      "collect_diamond": 0.0,
+      "collect_drink": 94.0,
+      "collect_iron": 0.0,
+      "collect_sapling": 0.0,
+      "collect_stone": 72.0,
+      "collect_wood": 100.0,
+      "defeat_skeleton": 0.0,
+      "defeat_zombie": 97.0,
+      "eat_cow": 85.0,
+      "eat_plant": 0.0,
+      "make_iron_pickaxe": 0.0,
+      "make_iron_sword": 0.0,
+      "make_stone_pickaxe": 39.0,
+      "make_stone_sword": 67.0,
+      "make_wood_pickaxe": 81.0,
+      "make_wood_sword": 33.0,
+      "place_furnace": 55.00000000000001,
+      "place_plant": 0.0,
+      "place_stone": 56.00000000000001,
+      "place_table": 94.0,
+      "wake_up": 85.0
+     },
+     "survived": 289.88,
+     "effects_made": 8.44,
+     "gave_up": 0.15,
+     "steps": 289.88,
+     "asleep_at_death": 17,
+     "plan_ms": {
+      "mean": 0.17402324034394703,
+      "worst": 5.040423002355965
+     }
+    },
+    "mode_a": {
+     "n": 50,
+     "success": 0.06,
+     "goal": 0.96,
+     "dead": 0.94,
+     "death_by": {
+      "deprivation": 13,
+      "creature": 34,
+      "lava": 0
+     },
+     "deaths_in_dark": 42,
+     "died_at": 228.29787234042553,
+     "unlocked": 7.0,
+     "sleeps": 0.06,
+     "asleep": 6.92,
+     "crafter_score": null,
+     "unlocked_pct": null,
+     "survived": null,
+     "effects_made": null,
+     "gave_up": null,
+     "steps": 238.6,
+     "asleep_at_death": 4,
+     "plan_ms": {
+      "mean": 0.07526126278474767,
+      "worst": 0.7194249992608093
+     }
+    }
+   }
+  }
+ },
+ "gate": {
+  "agent": {
+   "mode_b": {
+    "n": 20,
+    "success": 0.0,
+    "goal": 0.8,
+    "dead": 1.0,
+    "death_by": {
+     "deprivation": 3,
+     "creature": 17,
+     "lava": 0
+    },
+    "deaths_in_dark": 18,
+    "died_at": 217.45,
+    "unlocked": 9.2,
+    "sleeps": 1.2,
+    "asleep": 25.05,
+    "crafter_score": 9.438477154898573,
+    "unlocked_pct": {
+     "collect_coal": 0.0,
+     "collect_diamond": 0.0,
+     "collect_drink": 75.0,
+     "collect_iron": 0.0,
+     "collect_sapling": 0.0,
+     "collect_stone": 90.0,
+     "collect_wood": 100.0,
+     "defeat_skeleton": 0.0,
+     "defeat_zombie": 80.0,
+     "eat_cow": 90.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": 80.0,
+     "make_stone_sword": 40.0,
+     "make_wood_pickaxe": 90.0,
+     "make_wood_sword": 30.0,
+     "place_furnace": 0.0,
+     "place_plant": 0.0,
+     "place_stone": 60.0,
+     "place_table": 95.0,
+     "wake_up": 90.0
+    },
+    "survived": 217.45,
+    "effects_made": 8.2,
+    "gave_up": 0.05,
+    "steps": 217.45,
+    "asleep_at_death": 2,
+    "plan_ms": {
+     "mean": 0.3100304369106043,
+     "worst": 3.566556999430759
+    }
+   },
+   "mode_a": {
+    "n": 16,
+    "success": 0.0,
+    "goal": 1.0,
+    "dead": 1.0,
+    "death_by": {
+     "deprivation": 4,
+     "creature": 12,
+     "lava": 0
+    },
+    "deaths_in_dark": 14,
+    "died_at": 202.75,
+    "unlocked": 6.1875,
+    "sleeps": 0.125,
+    "asleep": 14.9375,
+    "crafter_score": null,
+    "unlocked_pct": null,
+    "survived": null,
+    "effects_made": null,
+    "gave_up": null,
+    "steps": 202.75,
+    "asleep_at_death": 2,
+    "plan_ms": {
+     "mean": 0.18616331574353467,
+     "worst": 2.5017909974849317
+    }
+   }
+  },
+  "cr4": {
+   "mode_b": {
+    "n": 20,
+    "success": 0.0,
+    "goal": 0.75,
+    "dead": 1.0,
+    "death_by": {
+     "deprivation": 7,
+     "creature": 13,
+     "lava": 0
+    },
+    "deaths_in_dark": 16,
+    "died_at": 246.25,
+    "unlocked": 8.95,
+    "sleeps": 0.0,
+    "asleep": 0.0,
+    "crafter_score": 7.8817714422732,
+    "unlocked_pct": {
+     "collect_coal": 0.0,
+     "collect_diamond": 0.0,
+     "collect_drink": 85.0,
+     "collect_iron": 0.0,
+     "collect_sapling": 0.0,
+     "collect_stone": 95.0,
+     "collect_wood": 100.0,
+     "defeat_skeleton": 0.0,
+     "defeat_zombie": 95.0,
+     "eat_cow": 90.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": 75.0,
+     "make_stone_sword": 50.0,
+     "make_wood_pickaxe": 100.0,
+     "make_wood_sword": 35.0,
+     "place_furnace": 0.0,
+     "place_plant": 0.0,
+     "place_stone": 70.0,
+     "place_table": 100.0,
+     "wake_up": 0.0
+    },
+    "survived": 246.25,
+    "effects_made": 8.05,
+    "gave_up": 0.1,
+    "steps": 246.25,
+    "asleep_at_death": 0,
+    "plan_ms": {
+     "mean": 0.32864695293772217,
+     "worst": 3.369189998920774
+    }
+   },
+   "mode_a": {
+    "n": 16,
+    "success": 0.0625,
+    "goal": 1.0,
+    "dead": 0.9375,
+    "death_by": {
+     "deprivation": 6,
+     "creature": 9,
+     "lava": 0
+    },
+    "deaths_in_dark": 14,
+    "died_at": 214.2,
+    "unlocked": 6.1875,
+    "sleeps": 0.0,
+    "asleep": 0.0,
+    "crafter_score": null,
+    "unlocked_pct": null,
+    "survived": null,
+    "effects_made": null,
+    "gave_up": null,
+    "steps": 225.8125,
+    "asleep_at_death": 0,
+    "plan_ms": {
+     "mean": 0.19256936026255186,
+     "worst": 2.572044999396894
+    }
+   }
+  },
+  "upper_bound": {
+   "mode_b": {
+    "n": 20,
+    "success": 0.0,
+    "goal": 0.3,
+    "dead": 1.0,
+    "death_by": {
+     "deprivation": 1,
+     "creature": 19,
+     "lava": 0
+    },
+    "deaths_in_dark": 11,
+    "died_at": 258.8,
+    "unlocked": 9.05,
+    "sleeps": 0.9,
+    "asleep": 26.6,
+    "crafter_score": 10.816400195131516,
+    "unlocked_pct": {
+     "collect_coal": 0.0,
+     "collect_diamond": 0.0,
+     "collect_drink": 95.0,
+     "collect_iron": 0.0,
+     "collect_sapling": 0.0,
+     "collect_stone": 70.0,
+     "collect_wood": 100.0,
+     "defeat_skeleton": 0.0,
+     "defeat_zombie": 100.0,
+     "eat_cow": 85.0,
+     "eat_plant": 0.0,
+     "make_iron_pickaxe": 0.0,
+     "make_iron_sword": 0.0,
+     "make_stone_pickaxe": 30.0,
+     "make_stone_sword": 55.00000000000001,
+     "make_wood_pickaxe": 80.0,
+     "make_wood_sword": 25.0,
+     "place_furnace": 50.0,
+     "place_plant": 0.0,
+     "place_stone": 50.0,
+     "place_table": 90.0,
+     "wake_up": 75.0
+    },
+    "survived": 258.8,
+    "effects_made": 7.95,
+    "gave_up": 0.2,
+    "steps": 258.8,
+    "asleep_at_death": 4,
+    "plan_ms": {
+     "mean": 0.15964340316683595,
+     "worst": 2.664552001078846
+    }
+   },
+   "mode_a": {
+    "n": 16,
+    "success": 0.0625,
+    "goal": 1.0,
+    "dead": 0.9375,
+    "death_by": {
+     "deprivation": 5,
+     "creature": 10,
+     "lava": 0
+    },
+    "deaths_in_dark": 14,
+    "died_at": 231.0,
+    "unlocked": 6.875,
+    "sleeps": 0.0625,
+    "asleep": 4.875,
+    "crafter_score": null,
+    "unlocked_pct": null,
+    "survived": null,
+    "effects_made": null,
+    "gave_up": null,
+    "steps": 241.5625,
+    "asleep_at_death": 0,
+    "plan_ms": {
+     "mean": 0.07286664189209388,
+     "worst": 2.6390540006104857
+    }
+   }
+  }
+ }
+}

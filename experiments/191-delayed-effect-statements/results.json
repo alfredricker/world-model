@@ -1,0 +1,1463 @@
+{
+ "card": "191",
+ "verdict": "fail",
+ "decision": "keep",
+ "note": "criterion 2 fails on 6c as pinned (no health lost to any empty vital); on the card's own measure (no health lost with energy empty) all three criteria pass",
+ "criteria": {
+  "delayed_effect_statement_learned": "pass: energy token at waking predicted for 100, 100, 100% of 177 held-out sleeps (bar 90%); named statements precision 0.95, 0.952, 0.952 and recall 0.864, 0.909, 0.909, identical to cr4",
+  "energy_survival_and_resume": "fail as pinned: 600 daytime steps 86, 86, 88% (cr4 0%; upper bound 82, 86, 96%): pass; 6c as run 64, 84, 50% (upper bound 86, 84, 84%): 18.7 points under. On the card's measure 6c is 96, 94, 96% (upper bound 92, 94, 90%)",
+  "no_regression": "pass: every cr4 family identical in score; 1,498 of 1,500 episodes identical; planning 0.25 ms, worst 2.8 ms"
+ },
+ "criterion_change": "at the gate: criterion 2 judged against the upper bound (within 5 points in the mean, no more than 10 under in a seed, 60 over cr4) instead of a level of 85%; and the balanced accuracy of criterion 1 replaced by the share of held-out sleeps whose energy token at waking is predicted (held-out sleeps almost never fail)",
+ "families": {
+  "21": "6c as run: energy starts at 2, full daylight held, 300 steps, wood and stone pickaxe in turn",
+  "20": "600 steps, full daylight held, food, drink and energy running, goal a stone pickaxe"
+ },
+ "six_c": {
+  "pinned_measure": {
+   "agent": [
+    64,
+    84,
+    50
+   ],
+   "cr4": [
+    0,
+    0,
+    0
+   ],
+   "upper_bound": [
+    86,
+    84,
+    84
+   ]
+  },
+  "card_measure": {
+   "agent": [
+    96,
+    94,
+    96
+   ],
+   "cr4": [
+    0,
+    0,
+    0
+   ],
+   "upper_bound": [
+    92,
+    94,
+    90
+   ]
+  }
+ },
+ "gate": {
+  "seed": 0,
+  "episodes": 16,
+  "agent": {
+   "21": 12,
+   "20": 13,
+   "16_as_drafted": 8
+  },
+  "cr4": {
+   "21": 0,
+   "20": 0,
+   "16_as_drafted": 0
+  },
+  "upper_bound": {
+   "21": 12,
+   "20": 12,
+   "16_as_drafted": 10
+  },
+  "six_c_card_measure": {
+   "agent": 16,
+   "upper_bound": 13
+  }
+ },
+ "datacheck": {
+  "train": {
+   "steps": 70323,
+   "sleep_actions_awake": 515,
+   "sleeps": 515,
+   "share_of_steps_asleep": 0.2285169859078822,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 493,
+   "length": {
+    "mean": 33.32251521298174,
+    "median": 12.0,
+    "max": 79.0,
+    "min": 3.0
+   },
+   "energy_at_start": {
+    "2": 6,
+    "3": 70,
+    "4": 141,
+    "5": 7,
+    "6": 1,
+    "8": 268
+   },
+   "energy_at_wake": {
+    "3": 2,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "8": 1,
+    "9": 484
+   },
+   "energy_rose": 0.9939148073022313,
+   "woke_full": 0.9817444219066938,
+   "food_change": {
+    "mean": -0.6551724137931034,
+    "fell": 0.563894523326572
+   },
+   "drink_change": {
+    "mean": -0.8620689655172413,
+    "fell": 0.6125760649087221
+   },
+   "health_fell": 0.02028397565922921,
+   "hit_by_a_creature_asleep": 0.014198782961460446,
+   "light_at_start": {
+    "mean": 0.35862452429091984,
+    "under_0_5": 0.7495145631067961
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.003883495145631068,
+   "energy_levels_awake": {
+    "2": 114,
+    "3": 1490,
+    "4": 4885,
+    "5": 7468,
+    "6": 7586,
+    "7": 7595,
+    "8": 8015,
+    "9": 17100
+   }
+  },
+  "poke": {
+   "steps": 7699,
+   "sleep_actions_awake": 26,
+   "sleeps": 26,
+   "share_of_steps_asleep": 0.12560072736719055,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 16,
+   "length": {
+    "mean": 46.3125,
+    "median": 57.0,
+    "max": 79.0,
+    "min": 12.0
+   },
+   "energy_at_start": {
+    "2": 3,
+    "3": 3,
+    "4": 4,
+    "8": 6
+   },
+   "energy_at_wake": {
+    "9": 16
+   },
+   "energy_rose": 1.0,
+   "woke_full": 1.0,
+   "food_change": {
+    "mean": -1.0625,
+    "fell": 0.8125
+   },
+   "drink_change": {
+    "mean": -1.0625,
+    "fell": 0.6875
+   },
+   "health_fell": 0.0,
+   "hit_by_a_creature_asleep": 0.0,
+   "light_at_start": {
+    "mean": 0.236369789004899,
+    "under_0_5": 0.9230769230769231
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.0,
+   "energy_levels_awake": {
+    "1": 19,
+    "2": 114,
+    "3": 459,
+    "4": 851,
+    "5": 1017,
+    "6": 1023,
+    "7": 1023,
+    "8": 1029,
+    "9": 1197
+   }
+  },
+  "revisit": {
+   "steps": 26491,
+   "sleep_actions_awake": 138,
+   "sleeps": 138,
+   "share_of_steps_asleep": 0.1700577554641199,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 136,
+   "length": {
+    "mean": 33.98529411764706,
+    "median": 12.0,
+    "max": 79.0,
+    "min": 5.0
+   },
+   "energy_at_start": {
+    "1": 5,
+    "2": 4,
+    "3": 20,
+    "4": 34,
+    "5": 2,
+    "8": 71
+   },
+   "energy_at_wake": {
+    "1": 2,
+    "2": 2,
+    "4": 1,
+    "9": 131
+   },
+   "energy_rose": 0.9852941176470589,
+   "woke_full": 0.9632352941176471,
+   "food_change": {
+    "mean": -0.6691176470588235,
+    "fell": 0.5661764705882353
+   },
+   "drink_change": {
+    "mean": -0.875,
+    "fell": 0.6470588235294118
+   },
+   "health_fell": 0.029411764705882353,
+   "hit_by_a_creature_asleep": 0.03676470588235294,
+   "light_at_start": {
+    "mean": 0.34694854038104456,
+    "under_0_5": 0.7391304347826086
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.0,
+   "energy_levels_awake": {
+    "1": 21,
+    "2": 214,
+    "3": 696,
+    "4": 1939,
+    "5": 2786,
+    "6": 3233,
+    "7": 3598,
+    "8": 3711,
+    "9": 5788
+   }
+  },
+  "neglect": {
+   "steps": 99521,
+   "sleep_actions_awake": 458,
+   "sleeps": 458,
+   "share_of_steps_asleep": 0.15433928517599302,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 417,
+   "length": {
+    "mean": 36.02637889688249,
+    "median": 12.0,
+    "max": 101.0,
+    "min": 2.0
+   },
+   "energy_at_start": {
+    "0": 36,
+    "2": 7,
+    "3": 35,
+    "4": 125,
+    "5": 1,
+    "6": 1,
+    "8": 212
+   },
+   "energy_at_wake": {
+    "0": 4,
+    "1": 3,
+    "2": 2,
+    "3": 1,
+    "4": 2,
+    "5": 1,
+    "6": 2,
+    "7": 2,
+    "8": 19,
+    "9": 381
+   },
+   "energy_rose": 0.9616306954436451,
+   "woke_full": 0.9136690647482014,
+   "food_change": {
+    "mean": -0.7074340527577938,
+    "fell": 0.5875299760191847
+   },
+   "drink_change": {
+    "mean": -0.9016786570743405,
+    "fell": 0.6235011990407674
+   },
+   "health_fell": 0.09592326139088729,
+   "hit_by_a_creature_asleep": 0.03836930455635491,
+   "light_at_start": {
+    "mean": 0.42914952508552107,
+    "under_0_5": 0.6877729257641921
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.004366812227074236,
+   "energy_levels_awake": {
+    "0": 5670,
+    "1": 3132,
+    "2": 3365,
+    "3": 4161,
+    "4": 7201,
+    "5": 10098,
+    "6": 10436,
+    "7": 10498,
+    "8": 11182,
+    "9": 18418
+   }
+  },
+  "test": {
+   "steps": 25000,
+   "sleep_actions_awake": 173,
+   "sleeps": 173,
+   "share_of_steps_asleep": 0.2278,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 168,
+   "length": {
+    "mean": 34.70238095238095,
+    "median": 12.0,
+    "max": 79.0,
+    "min": 12.0
+   },
+   "energy_at_start": {
+    "2": 7,
+    "3": 21,
+    "4": 46,
+    "5": 3,
+    "8": 91
+   },
+   "energy_at_wake": {
+    "9": 168
+   },
+   "energy_rose": 1.0,
+   "woke_full": 1.0,
+   "food_change": {
+    "mean": -0.6964285714285714,
+    "fell": 0.6309523809523809
+   },
+   "drink_change": {
+    "mean": -0.8988095238095238,
+    "fell": 0.6190476190476191
+   },
+   "health_fell": 0.005952380952380952,
+   "hit_by_a_creature_asleep": 0.0,
+   "light_at_start": {
+    "mean": 0.35418130436086503,
+    "under_0_5": 0.7398843930635838
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.0,
+   "energy_levels_awake": {
+    "2": 59,
+    "3": 541,
+    "4": 1700,
+    "5": 2676,
+    "6": 2697,
+    "7": 2710,
+    "8": 2853,
+    "9": 6069
+   }
+  },
+  "neglect_test": {
+   "steps": 17098,
+   "sleep_actions_awake": 75,
+   "sleeps": 75,
+   "share_of_steps_asleep": 0.1546964557258159,
+   "started_by_action_6": 1.0,
+   "ended_awake_in_episode": 71,
+   "length": {
+    "mean": 37.83098591549296,
+    "median": 12.0,
+    "max": 101.0,
+    "min": 5.0
+   },
+   "energy_at_start": {
+    "0": 4,
+    "2": 2,
+    "3": 9,
+    "4": 21,
+    "8": 35
+   },
+   "energy_at_wake": {
+    "1": 1,
+    "8": 2,
+    "9": 68
+   },
+   "energy_rose": 0.9859154929577465,
+   "woke_full": 0.9577464788732394,
+   "food_change": {
+    "mean": -0.6901408450704225,
+    "fell": 0.6056338028169014
+   },
+   "drink_change": {
+    "mean": -0.9859154929577465,
+    "fell": 0.6619718309859155
+   },
+   "health_fell": 0.07042253521126761,
+   "hit_by_a_creature_asleep": 0.028169014084507043,
+   "light_at_start": {
+    "mean": 0.38868611929317315,
+    "under_0_5": 0.7466666666666667
+   },
+   "sleep_actions_with_no_sleep": 0,
+   "energy_changes_one_step_after_the_action": 0.0,
+   "energy_levels_awake": {
+    "0": 827,
+    "1": 558,
+    "2": 571,
+    "3": 772,
+    "4": 1364,
+    "5": 1764,
+    "6": 1767,
+    "7": 1767,
+    "8": 1841,
+    "9": 3222
+   }
+  }
+ },
+ "summary": {
+  "learner": {
+   "0": {
+    "delayed": [
+     "wake_up"
+    ],
+    "totals": {
+     "learned": 20,
+     "correct": 19,
+     "truth": 22,
+     "recovered": 19,
+     "precision": 0.95,
+     "recall": 0.8636363636363636
+    },
+    "totals_cr4": {
+     "learned": 20,
+     "correct": 19,
+     "truth": 22,
+     "recovered": 19,
+     "precision": 0.95,
+     "recall": 0.8636363636363636
+    },
+    "seconds": 144.48414254188538,
+    "ram": 5.892852,
+    "gpu": 4.149512704,
+    "wake_up": {
+     "tries": {
+      "tries": 509,
+      "successes": 499
+     },
+     "reliability": 0.9803536345776032,
+     "conditions": 0,
+     "test": {
+      "tries": 177,
+      "successes": 177
+     },
+     "effect_on_test": {
+      "health": {
+       "tries": 177,
+       "token_seen_before": 0.22598870056497175,
+       "token_after_predicted": 0.15819209039548024,
+       "slot_changed": 0.3898305084745763,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "drink": {
+       "tries": 177,
+       "token_seen_before": 0.8361581920903954,
+       "token_after_predicted": 0.3163841807909605,
+       "slot_changed": 0.6214689265536724,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "energy": {
+       "tries": 177,
+       "token_seen_before": 1.0,
+       "token_after_predicted": 1.0,
+       "slot_changed": 1.0,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      }
+     },
+     "overlap": 0.996,
+     "unexplained": 10
+    },
+    "unmatched": [
+     [
+      "noop",
+      292,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      384,
+      []
+     ],
+     [
+      "do",
+      81,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ],
+     [
+      "do",
+      31,
+      []
+     ]
+    ],
+    "unmatched_cr4": [
+     [
+      "noop",
+      438,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      384,
+      []
+     ],
+     [
+      "do",
+      81,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ],
+     [
+      "do",
+      31,
+      []
+     ]
+    ]
+   },
+   "1": {
+    "delayed": [
+     "wake_up"
+    ],
+    "totals": {
+     "learned": 21,
+     "correct": 20,
+     "truth": 22,
+     "recovered": 20,
+     "precision": 0.9523809523809523,
+     "recall": 0.9090909090909091
+    },
+    "totals_cr4": {
+     "learned": 21,
+     "correct": 20,
+     "truth": 22,
+     "recovered": 20,
+     "precision": 0.9523809523809523,
+     "recall": 0.9090909090909091
+    },
+    "seconds": 159.20216608047485,
+    "ram": 5.894704,
+    "gpu": 4.149512704,
+    "wake_up": {
+     "tries": {
+      "tries": 509,
+      "successes": 499
+     },
+     "reliability": 0.9803536345776032,
+     "conditions": 0,
+     "test": {
+      "tries": 177,
+      "successes": 177
+     },
+     "effect_on_test": {
+      "health": {
+       "tries": 177,
+       "token_seen_before": 0.22598870056497175,
+       "token_after_predicted": 0.15819209039548024,
+       "slot_changed": 0.3898305084745763,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "drink": {
+       "tries": 177,
+       "token_seen_before": 0.8361581920903954,
+       "token_after_predicted": 0.3163841807909605,
+       "slot_changed": 0.6214689265536724,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "energy": {
+       "tries": 177,
+       "token_seen_before": 1.0,
+       "token_after_predicted": 1.0,
+       "slot_changed": 1.0,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      }
+     },
+     "overlap": 0.996,
+     "unexplained": 10
+    },
+    "unmatched": [
+     [
+      "noop",
+      292,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      359,
+      []
+     ],
+     [
+      "do",
+      43,
+      []
+     ],
+     [
+      "do",
+      81,
+      []
+     ],
+     [
+      "do",
+      41,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ]
+    ],
+    "unmatched_cr4": [
+     [
+      "noop",
+      438,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      359,
+      []
+     ],
+     [
+      "do",
+      43,
+      []
+     ],
+     [
+      "do",
+      81,
+      []
+     ],
+     [
+      "do",
+      41,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ]
+    ]
+   },
+   "2": {
+    "delayed": [
+     "wake_up"
+    ],
+    "totals": {
+     "learned": 21,
+     "correct": 20,
+     "truth": 22,
+     "recovered": 20,
+     "precision": 0.9523809523809523,
+     "recall": 0.9090909090909091
+    },
+    "totals_cr4": {
+     "learned": 21,
+     "correct": 20,
+     "truth": 22,
+     "recovered": 20,
+     "precision": 0.9523809523809523,
+     "recall": 0.9090909090909091
+    },
+    "seconds": 160.69060683250427,
+    "ram": 5.884092,
+    "gpu": 4.149512704,
+    "wake_up": {
+     "tries": {
+      "tries": 509,
+      "successes": 499
+     },
+     "reliability": 0.9803536345776032,
+     "conditions": 0,
+     "test": {
+      "tries": 177,
+      "successes": 177
+     },
+     "effect_on_test": {
+      "health": {
+       "tries": 177,
+       "token_seen_before": 0.22598870056497175,
+       "token_after_predicted": 0.1864406779661017,
+       "slot_changed": 0.3898305084745763,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "drink": {
+       "tries": 177,
+       "token_seen_before": 0.8361581920903954,
+       "token_after_predicted": 0.3163841807909605,
+       "slot_changed": 0.6214689265536724,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      },
+      "energy": {
+       "tries": 177,
+       "token_seen_before": 1.0,
+       "token_after_predicted": 1.0,
+       "slot_changed": 1.0,
+       "steps": {
+        "mean": 34.68926553672316,
+        "max": 79
+       }
+      }
+     },
+     "overlap": 0.996,
+     "unexplained": 10
+    },
+    "unmatched": [
+     [
+      "noop",
+      292,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      383,
+      []
+     ],
+     [
+      "do",
+      34,
+      []
+     ],
+     [
+      "do",
+      82,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ],
+     [
+      "do",
+      31,
+      []
+     ]
+    ],
+    "unmatched_cr4": [
+     [
+      "noop",
+      438,
+      [
+       "drink"
+      ]
+     ],
+     [
+      "do",
+      383,
+      []
+     ],
+     [
+      "do",
+      34,
+      []
+     ],
+     [
+      "do",
+      82,
+      []
+     ],
+     [
+      "do",
+      30,
+      []
+     ],
+     [
+      "do",
+      31,
+      []
+     ]
+    ]
+   }
+  },
+  "arms": {
+   "cr4": {
+    "0": {
+     "21": {
+      "success": 0.0,
+      "goal": 1.0,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 50,
+       "creature": 0,
+       "lava": 0
+      },
+      "deprivation_losses": 8.96,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 2,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 52,
+       "2": 42
+      },
+      "drinks": 4.7,
+      "cows": 0.8,
+      "died_at": 213.32
+     },
+     "20": {
+      "success": 0.0,
+      "goal": 1.0,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 47,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 8.24,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 31,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 94,
+       "2": 102
+      },
+      "drinks": 11.56,
+      "cows": 1.74,
+      "died_at": 410.26
+     },
+     "plan": {
+      "mean": 0.1624652503818663,
+      "worst": 2.638543002831284
+     }
+    },
+    "1": {
+     "21": {
+      "success": 0.0,
+      "goal": 0.96,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 50,
+       "creature": 0,
+       "lava": 0
+      },
+      "deprivation_losses": 8.96,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 2,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 47,
+       "2": 50
+      },
+      "drinks": 4.72,
+      "cows": 0.5,
+      "died_at": 213.36
+     },
+     "20": {
+      "success": 0.0,
+      "goal": 1.0,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 49,
+       "creature": 1,
+       "lava": 0
+      },
+      "deprivation_losses": 8.98,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 3,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 99,
+       "2": 133
+      },
+      "drinks": 13.0,
+      "cows": 1.78,
+      "died_at": 429.42
+     },
+     "plan": {
+      "mean": 0.1692917736991895,
+      "worst": 2.996627998072654
+     }
+    },
+    "2": {
+     "21": {
+      "success": 0.0,
+      "goal": 1.0,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 50,
+       "creature": 0,
+       "lava": 0
+      },
+      "deprivation_losses": 8.92,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 3,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 49,
+       "2": 32
+      },
+      "drinks": 2.0,
+      "cows": 0.64,
+      "died_at": 212.72
+     },
+     "20": {
+      "success": 0.0,
+      "goal": 1.0,
+      "dead": 1.0,
+      "death_by": {
+       "deprivation": 48,
+       "creature": 2,
+       "lava": 0
+      },
+      "deprivation_losses": 8.84,
+      "asleep": 0.0,
+      "sleeps": 0.0,
+      "creature_hits": 23,
+      "creature_hits_asleep": 0,
+      "starts_by_slot": {
+       "1": 97,
+       "2": 110
+      },
+      "drinks": 10.38,
+      "cows": 1.68,
+      "died_at": 407.36
+     },
+     "plan": {
+      "mean": 0.16735555733610652,
+      "worst": 3.8340380015142728
+     }
+    }
+   },
+   "sleep": {
+    "0": {
+     "21": {
+      "success": 0.64,
+      "goal": 0.96,
+      "dead": 0.0,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 0,
+       "lava": 0
+      },
+      "deprivation_losses": 0.7,
+      "asleep": 108.38,
+      "sleeps": 0.98,
+      "creature_hits": 9,
+      "creature_hits_asleep": 7,
+      "starts_by_slot": {
+       "1": 52,
+       "2": 47,
+       "3": 98
+      },
+      "drinks": 5.9,
+      "cows": 0.94,
+      "died_at": null
+     },
+     "20": {
+      "success": 0.86,
+      "goal": 1.0,
+      "dead": 0.14,
+      "death_by": {
+       "deprivation": 4,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 2.14,
+      "asleep": 113.76,
+      "sleeps": 1.76,
+      "creature_hits": 43,
+      "creature_hits_asleep": 15,
+      "starts_by_slot": {
+       "1": 135,
+       "2": 112,
+       "3": 112
+      },
+      "drinks": 14.7,
+      "cows": 2.3,
+      "died_at": 372.14285714285717
+     },
+     "plan": {
+      "mean": 0.17627903661518096,
+      "worst": 2.772379000816727
+     }
+    },
+    "1": {
+     "21": {
+      "success": 0.84,
+      "goal": 0.94,
+      "dead": 0.02,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 1,
+       "lava": 0
+      },
+      "deprivation_losses": 0.18,
+      "asleep": 107.36,
+      "sleeps": 1.0,
+      "creature_hits": 15,
+      "creature_hits_asleep": 8,
+      "starts_by_slot": {
+       "1": 49,
+       "2": 49,
+       "3": 92
+      },
+      "drinks": 4.92,
+      "cows": 0.8,
+      "died_at": 219.0
+     },
+     "20": {
+      "success": 0.86,
+      "goal": 1.0,
+      "dead": 0.14,
+      "death_by": {
+       "deprivation": 5,
+       "creature": 2,
+       "lava": 0
+      },
+      "deprivation_losses": 2.86,
+      "asleep": 119.52,
+      "sleeps": 1.86,
+      "creature_hits": 29,
+      "creature_hits_asleep": 15,
+      "starts_by_slot": {
+       "1": 122,
+       "2": 131,
+       "3": 128
+      },
+      "drinks": 13.76,
+      "cows": 2.02,
+      "died_at": 436.42857142857144
+     },
+     "plan": {
+      "mean": 0.17328400134957092,
+      "worst": 1.299052997637773
+     }
+    },
+    "2": {
+     "21": {
+      "success": 0.5,
+      "goal": 1.0,
+      "dead": 0.04,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 2,
+       "lava": 0
+      },
+      "deprivation_losses": 0.9,
+      "asleep": 87.34,
+      "sleeps": 0.92,
+      "creature_hits": 28,
+      "creature_hits_asleep": 15,
+      "starts_by_slot": {
+       "1": 51,
+       "2": 45,
+       "3": 54
+      },
+      "drinks": 4.3,
+      "cows": 0.9,
+      "died_at": 197.5
+     },
+     "20": {
+      "success": 0.88,
+      "goal": 1.0,
+      "dead": 0.12,
+      "death_by": {
+       "deprivation": 3,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 2.54,
+      "asleep": 91.3,
+      "sleeps": 0.9,
+      "creature_hits": 37,
+      "creature_hits_asleep": 6,
+      "starts_by_slot": {
+       "1": 144,
+       "2": 152,
+       "3": 70
+      },
+      "drinks": 14.72,
+      "cows": 2.4,
+      "died_at": 454.3333333333333
+     },
+     "plan": {
+      "mean": 0.17312533671218233,
+      "worst": 2.823325998178916
+     }
+    }
+   },
+   "ub": {
+    "0": {
+     "21": {
+      "success": 0.86,
+      "goal": 0.94,
+      "dead": 0.06,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 0.06,
+      "asleep": 81.02,
+      "sleeps": 0.92,
+      "creature_hits": 24,
+      "creature_hits_asleep": 11,
+      "starts_by_slot": {
+       "1": 48,
+       "2": 79,
+       "3": 91
+      },
+      "drinks": 6.52,
+      "cows": 0.86,
+      "died_at": 95.33333333333333
+     },
+     "20": {
+      "success": 0.82,
+      "goal": 1.0,
+      "dead": 0.18,
+      "death_by": {
+       "deprivation": 2,
+       "creature": 7,
+       "lava": 0
+      },
+      "deprivation_losses": 1.36,
+      "asleep": 130.0,
+      "sleeps": 1.34,
+      "creature_hits": 84,
+      "creature_hits_asleep": 32,
+      "starts_by_slot": {
+       "1": 130,
+       "2": 180,
+       "3": 93
+      },
+      "drinks": 15.82,
+      "cows": 1.98,
+      "died_at": 465.55555555555554
+     },
+     "plan": {
+      "mean": 0.07267496371121182,
+      "worst": 3.3094649988925084
+     }
+    },
+    "1": {
+     "21": {
+      "success": 0.84,
+      "goal": 0.96,
+      "dead": 0.04,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 2,
+       "lava": 0
+      },
+      "deprivation_losses": 0.2,
+      "asleep": 79.66,
+      "sleeps": 0.94,
+      "creature_hits": 19,
+      "creature_hits_asleep": 10,
+      "starts_by_slot": {
+       "1": 49,
+       "2": 78,
+       "3": 87
+      },
+      "drinks": 6.34,
+      "cows": 0.8,
+      "died_at": 40.0
+     },
+     "20": {
+      "success": 0.86,
+      "goal": 1.0,
+      "dead": 0.14,
+      "death_by": {
+       "deprivation": 4,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 1.28,
+      "asleep": 126.18,
+      "sleeps": 1.4,
+      "creature_hits": 39,
+      "creature_hits_asleep": 15,
+      "starts_by_slot": {
+       "1": 123,
+       "2": 177,
+       "3": 88
+      },
+      "drinks": 15.56,
+      "cows": 1.98,
+      "died_at": 408.57142857142856
+     },
+     "plan": {
+      "mean": 0.07610553721536543,
+      "worst": 1.6308769991155714
+     }
+    },
+    "2": {
+     "21": {
+      "success": 0.84,
+      "goal": 0.94,
+      "dead": 0.06,
+      "death_by": {
+       "deprivation": 0,
+       "creature": 3,
+       "lava": 0
+      },
+      "deprivation_losses": 0.18,
+      "asleep": 79.4,
+      "sleeps": 0.92,
+      "creature_hits": 23,
+      "creature_hits_asleep": 11,
+      "starts_by_slot": {
+       "1": 46,
+       "2": 79,
+       "3": 88
+      },
+      "drinks": 6.22,
+      "cows": 0.82,
+      "died_at": 95.0
+     },
+     "20": {
+      "success": 0.96,
+      "goal": 1.0,
+      "dead": 0.04,
+      "death_by": {
+       "deprivation": 1,
+       "creature": 1,
+       "lava": 0
+      },
+      "deprivation_losses": 1.16,
+      "asleep": 133.76,
+      "sleeps": 1.5,
+      "creature_hits": 49,
+      "creature_hits_asleep": 29,
+      "starts_by_slot": {
+       "1": 131,
+       "2": 183,
+       "3": 97
+      },
+      "drinks": 16.04,
+      "cows": 2.0,
+      "died_at": 364.0
+     },
+     "plan": {
+      "mean": 0.07311547888645357,
+      "worst": 3.006225000717677
+     }
+    }
+   }
+  },
+  "families": {
+   "0": {
+    "1": [
+     1.0,
+     1.0
+    ],
+    "2": [
+     0.94,
+     0.94
+    ],
+    "3": [
+     1.0,
+     1.0
+    ],
+    "5": [
+     1.0,
+     1.0
+    ],
+    "6": [
+     1.0,
+     1.0
+    ],
+    "10": [
+     0.84,
+     0.84
+    ],
+    "11": [
+     0.98,
+     0.98
+    ],
+    "13": [
+     0.6,
+     0.6
+    ],
+    "18": [
+     0.92,
+     0.92
+    ],
+    "15": [
+     0.86,
+     0.86
+    ],
+    "identical_episodes": [
+     499,
+     500
+    ],
+    "asleep_steps": 5,
+    "plan": {
+     "mean": 0.2540485642087663,
+     "worst": 2.8331350004009437
+    },
+    "s1": {
+     "mean": 0.10492820744209654,
+     "worst": 6.145205999928294
+    }
+   },
+   "1": {
+    "1": [
+     1.0,
+     1.0
+    ],
+    "2": [
+     0.96,
+     0.96
+    ],
+    "3": [
+     1.0,
+     1.0
+    ],
+    "5": [
+     1.0,
+     1.0
+    ],
+    "6": [
+     1.0,
+     1.0
+    ],
+    "10": [
+     0.78,
+     0.78
+    ],
+    "11": [
+     0.98,
+     0.98
+    ],
+    "13": [
+     0.7,
+     0.7
+    ],
+    "18": [
+     0.92,
+     0.92
+    ],
+    "15": [
+     0.9,
+     0.9
+    ],
+    "identical_episodes": [
+     499,
+     500
+    ],
+    "asleep_steps": 22,
+    "plan": {
+     "mean": 0.25282728462451515,
+     "worst": 2.3907289978524204
+    },
+    "s1": {
+     "mean": 0.10315763743021499,
+     "worst": 3.2508129988855217
+    }
+   },
+   "2": {
+    "1": [
+     1.0,
+     1.0
+    ],
+    "2": [
+     0.98,
+     0.98
+    ],
+    "3": [
+     1.0,
+     1.0
+    ],
+    "5": [
+     1.0,
+     1.0
+    ],
+    "6": [
+     1.0,
+     1.0
+    ],
+    "10": [
+     0.8,
+     0.8
+    ],
+    "11": [
+     0.96,
+     0.96
+    ],
+    "13": [
+     0.7,
+     0.7
+    ],
+    "18": [
+     0.94,
+     0.94
+    ],
+    "15": [
+     0.94,
+     0.94
+    ],
+    "identical_episodes": [
+     500,
+     500
+    ],
+    "asleep_steps": 0,
+    "plan": {
+     "mean": 0.25631069276453045,
+     "worst": 2.81204400016577
+    },
+    "s1": {
+     "mean": 0.10100087605070872,
+     "worst": 4.2378800026199315
+    }
+   }
+  },
+  "sleep": {}
+ }
+}

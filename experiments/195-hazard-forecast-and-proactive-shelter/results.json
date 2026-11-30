@@ -1,0 +1,306 @@
+{
+ "card": "195",
+ "verdict": "fail",
+ "decision": "revise",
+ "note": "no-go at the feasibility gate (upper bound 5 of 16 on mode A where 6 were asked; agent 2 worlds over cr5 on 8a where 4 were asked); the main arms were then measured on 50 episodes and three seeds, not for a verdict",
+ "forecast": {
+  "auroc_tokens_now_and_12_ago": [
+   0.851,
+   0.864,
+   0.879
+  ],
+  "auroc_tokens_now": [
+   0.85,
+   0.857,
+   0.887
+  ],
+  "auroc_pixel_statistics": [
+   0.847,
+   0.851,
+   0.871
+  ],
+  "auroc_true_daylight": [
+   0.84,
+   0.847,
+   0.866
+  ],
+  "level_built": [
+   0.4,
+   0.39,
+   0.43
+  ],
+  "high_at_full_light_at_level_built": [
+   0.14,
+   0.09,
+   0.06
+  ],
+  "level_two_modes": [
+   0.53,
+   0.53,
+   0.52
+  ],
+  "steps_after_dusk_begins_two_modes_median": {
+   "tokens": [
+    41,
+    41,
+    30
+   ],
+   "true_daylight": [
+    47,
+    42,
+    31
+   ]
+  }
+ },
+ "gate_seed0_16": {
+  "cr5": [
+   2,
+   0,
+   13
+  ],
+  "cr5_room_193": [
+   2,
+   0,
+   11
+  ],
+  "leave_rule_alone": [
+   4,
+   1,
+   10
+  ],
+  "forecast_no_fill": [
+   3,
+   1,
+   9
+  ],
+  "forecast_room_fill": [
+   4,
+   1,
+   12
+  ],
+  "pixel_statistics": [
+   4,
+   1,
+   12
+  ],
+  "with_card_194": [
+   4,
+   2,
+   12
+  ],
+  "upper_bound": [
+   2,
+   1,
+   15
+  ],
+  "upper_bound_clock": [
+   9,
+   5,
+   15
+  ],
+  "families": [
+   "19 (8a)",
+   "17 (mode A)",
+   "20 (600 daytime steps)"
+  ],
+  "go": {
+   "a_auroc": "0.851 >= 0.85: met",
+   "b_upper_bound": "9 >= 8 met; 5 >= 6 not met",
+   "c_agent_over_cr5": "2 over, 4 asked: not met",
+   "d_daytime": "12 >= 12: met"
+  }
+ },
+ "validation_seed0_16": {
+  "cr5": [
+   4,
+   0,
+   16
+  ],
+  "leave_rule_alone": [
+   5,
+   7,
+   14
+  ],
+  "forecast_two_modes": [
+   2,
+   8,
+   15
+  ],
+  "forecast_level_built": [
+   4,
+   7,
+   15
+  ],
+  "upper_bound_clock": [
+   8,
+   8,
+   14
+  ]
+ },
+ "measured_50_episodes": {
+  "agent": {
+   "19": [
+    26,
+    26,
+    32
+   ],
+   "17": [
+    12,
+    20,
+    26
+   ],
+   "20": [
+    68,
+    74,
+    78
+   ]
+  },
+  "cr5": {
+   "19": [
+    12,
+    4,
+    4
+   ],
+   "17": [
+    2,
+    0,
+    0
+   ],
+   "20": [
+    86,
+    86,
+    88
+   ]
+  },
+  "leave_rule_alone": {
+   "19": [
+    22,
+    16,
+    16
+   ],
+   "17": [
+    12,
+    10,
+    16
+   ],
+   "20": [
+    72,
+    86,
+    80
+   ]
+  },
+  "upper_bound_clock": {
+   "19": 42,
+   "17": 30,
+   "20": 86
+  },
+  "upper_bound": {
+   "19": 10,
+   "17": 6,
+   "20": 88
+  },
+  "agent_rooms": {
+   "episodes_with_a_room_closed": {
+    "19": [
+     30,
+     29,
+     29
+    ],
+    "17": [
+     28,
+     28,
+     32
+    ]
+   },
+   "closed_before_any_hit": {
+    "19": [
+     22,
+     14,
+     22
+    ],
+    "17": [
+     6,
+     16,
+     16
+    ]
+   },
+   "steps_from_high_to_closed": {
+    "19": [
+     32,
+     37,
+     27
+    ]
+   },
+   "first_high_step": {
+    "19": [
+     129,
+     138,
+     124
+    ]
+   }
+  },
+  "upper_bound_rooms": {
+   "episodes_with_a_room_closed": {
+    "19": 38,
+    "17": 36
+   },
+   "closed_before_any_hit": {
+    "19": 31,
+    "17": 18
+   }
+  },
+  "deaths_by_empty_vital_of_50": {
+   "agent": {
+    "19": [
+     9,
+     12,
+     12
+    ],
+    "17": [
+     19,
+     14,
+     19
+    ],
+    "20": [
+     14,
+     11,
+     11
+    ]
+   },
+   "cr5": {
+    "19": [
+     13,
+     10,
+     22
+    ],
+    "17": [
+     11,
+     9,
+     21
+    ],
+    "20": [
+     4,
+     5,
+     3
+    ]
+   }
+  },
+  "creature_hits_asleep_mode_a": {
+   "agent": [
+    11,
+    12,
+    5
+   ],
+   "cr5": [
+    31,
+    41,
+    0
+   ]
+  },
+  "speed_ms": {
+   "system1": 0.38,
+   "planning": 0.34,
+   "worst": 6.3
+  }
+ }
+}

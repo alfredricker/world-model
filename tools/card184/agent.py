@@ -205,7 +205,11 @@ class Agent:
     def __init__(self, env, percept, mem, stm, mode, goal, rng, revise="block", support=None, region=None, theta=None, bank=None, hz=None, qb=None):
         # card 188: qb = dict(protos, short, long = risk of each slot's tokens of unexplained pain within 30 and 150 steps, tb, ts)
         # or dict(truth = the tokens of each vital's counts) for the upper bound; None = cr3
-        self.qb, self.maint, self.maint_log, self.rest, self.in_maint = qb, None, [], False, False
+        self.qb, self.maint, self.maint_log, self.rest, self.in_maint, self.topping = qb, None, [], False, False, False
+        # card 194: urg = None (cr5: the slot being restored is kept until it is safe) | the margin by which another slot's
+        # 30-step risk must exceed the current slot's for the agent to turn to it
+        # pre = before a statement that takes control away fires, every other slot its body changes must show a safe token
+        self.urg, self.mopen, self.switches, self.q_now, self.pre, self.pre_n = None, set(), 0, {}, False, 0
         # card 187: hz = dict(k=hazard by distance, on=interrupt, ti, tr = thresholds to interrupt and to resume, lam=steps a unit
         # of hazard is worth on a path, truth=add every zombie's true position (the upper bound)); None = cr2
         self.hz, self.D, self.flee, self.d_log, self.s1_ms, self.nav_ms, self.onsets = hz, None, False, [], [], [], 0
@@ -216,6 +220,17 @@ class Agent:
         # hz["kc"] = retreat steps (of the last 2 kc) after which the agent stops retreating and clears
         self.clear, self.cornered, self.clear_onsets, self.strikes, self.h_last = False, False, 0, 0, env._player.health
         self.fh = deque(maxlen=2 * int(hz["kc"])) if hz is not None and hz.get("clear") else None
+        # card 193: hz["dpath"] = a flagged token's hazard reaches a cell only along cells that can be walked;
+        # hz["shelter"] = dict(sbar, sbrk = the learned statements that make the front cell unwalkable and walkable again,
+        # x = steps with no hazard near before the agent leaves, r = how far a place to close is looked for)
+        self.sh, self.Fm, self.d_raw, self.n_flag = (hz.get("shelter") if hz is not None else None), None, 0.0, 0
+        self.site, self.site_why, self.calm, self.pain_t, self.no_site, self.in_room = None, None, 0, deque(maxlen=8), -1, False
+        self.sh_log, self.room_steps, self.sleep_in, self.sleep_out, self.stuck = [], 0, 0, 0, 0
+        # card 195: hz["fc"] = dict(kind = toklag | pix | clock, F = the network, theta = the level that reads "high", fill, leave2)
+        # the forecast g = expected share of the next 60 steps with a flagged token in view, averaged over its last 8 values
+        self.fc = hz.get("fc") if hz is not None else None
+        self.g, self.high, self.g_low, self.g_hist, self.f_hist, self.g_log, self.home, self._src = 0.0, False, 0, deque(maxlen=8), deque(maxlen=13), [], None, []
+        self.light_last, self.seeks = None, 0
         # card 186 (revise == "world"): bank = {statement index: conditions confirmed in earlier episodes}
         self.bank = bank if bank is not None else {}
         self.protos, self.tau_w = stm.get("protos"), float(stm.get("tau", 0.6))
@@ -224,14 +239,16 @@ class Agent:
         self.region, self.theta, self.danger_log = region, theta, []       # card 185: None | learned | nodrift | truth
         self.env, self.w, self.p = env, env._world, env._player
         self.percept, self.mem, self.mode, self.goal, self.rng = percept, mem, mode, goal, rng
-        self.S = [dict(S, conds=list(S["conds"]) + list(self.bank.get(i, [])), sup=(support[i] if support else None), i=i, tent=None, rolled=[])
+        self.S = [dict(S, conds=list(S["conds"]) + list(self.bank.get(i, [])), sup=(support[i] if support and i < len(support) else None), i=i, tent=None, rolled=[])
                   for i, S in enumerate(stm["statements"])]
         self.sp, self.revise, self.revisions = stm.get("spoiler"), revise, []
         from crafter import constants as C
         self.walk = [self.w._mat_ids[m] for m in C.walkable]
         self.t, self.skip, self.block, self.fails = 0, set(), {}, {}
-        self.wander, self.wleft, self.last, self.last_Zb = None, 0, None, None
+        self.wander, self.wleft, self.last, self.last_Zb, self.last_front = None, 0, None, None, None
         self.plan_ms, self.kinds, self.Dany, self.F = [], [], False, None
+        # card 192: with no goal given, the agent wants the effect of a statement it has not yet brought about this episode
+        self.frontier, self.want, self.want_n, self.done, self.gaveup, self.want_log, self.patience = False, None, 0, set(), set(), [], 100
 
     # ---- declared System 1: walking on the true map
     def free(self, c):
@@ -294,24 +311,242 @@ class Agent:
         each) and the sightings of card 185 (the kernel spread over where each is believed to be)."""
         D = self.D
         D.fill(0)
-        self.F = np.isin(self.w._mat_map, self.walk) & (self.w._obj_map == 0)
+        self.Fm = np.isin(self.w._mat_map, self.walk)
+        self.F = self.Fm & (self.w._obj_map == 0)
+        dp = self.hz.get("dpath")
+        mx, my = int(self.p.pos[0]), int(self.p.pos[1])
+        raw = 0.0                                       # the hazard at the agent's cell with walls ignored (cr5's field)
         xs, ys, z = self.mem.view
         w, b = self.sp["w"], self.sp["b"]
         hz = z @ w + b >= 0
         pts = [(int(x), int(y)) for x, y in zip(xs[hz], ys[hz])]
         if self.hz["truth"]:
             pts += [(int(o.pos[0]), int(o.pos[1])) for o in self.w.objects if type(o).__name__ == "Zombie"]
+        self.n_flag = len({q for q in pts if abs(q[0] - mx) <= 4 and abs(q[1] - my) <= 3})
         for x, y in pts:
             x0, x1, y0, y1 = max(x - 4, 0), min(x + 5, 64), max(y - 4, 0), min(y + 5, 64)
-            np.maximum(D[x0:x1, y0:y1], self.KT[x0 - x + 4:x1 - x + 4, y0 - y + 4:y1 - y + 4], out=D[x0:x1, y0:y1])
+            f = self.KT[x0 - x + 4:x1 - x + 4, y0 - y + 4:y1 - y + 4]
+            if x0 <= mx < x1 and y0 <= my < y1:
+                raw = max(raw, float(f[mx - x0, my - y0]))
+            if dp:                                      # card 193: only the cells the token could walk to, within 8 steps
+                m = self.reach(x, y, x0, x1, y0, y1, 8)
+                if m is not None:
+                    f = f * m
+            np.maximum(D[x0:x1, y0:y1], f, out=D[x0:x1, y0:y1])
         sg = self.mem.sightings(self.t, w, b, self.region == "nodrift") if self.region in ("learned", "nodrift") else None
         if sg is not None:
             for (x, y), pr in zip(*sg):
                 m = np.array([pr[0], max(pr[1] - pr[0], 0), max(pr[2] - max(pr[1], pr[0]), 0)], np.float32)
                 f = (m[:, None, None] * self.RK).sum(0)
+                x, y = int(x), int(y)
                 x0, x1, y0, y1 = max(x - 8, 0), min(x + 9, 64), max(y - 8, 0), min(y + 9, 64)
-                np.maximum(D[x0:x1, y0:y1], f[x0 - x + 8:x1 - x + 8, y0 - y + 8:y1 - y + 8], out=D[x0:x1, y0:y1])
+                f = f[x0 - x + 8:x1 - x + 8, y0 - y + 8:y1 - y + 8]
+                if x0 <= mx < x1 and y0 <= my < y1:
+                    raw = max(raw, float(f[mx - x0, my - y0]))
+                if dp:
+                    m = self.reach(x, y, x0, x1, y0, y1, 16)
+                    if m is not None:
+                        f = f * m
+                np.maximum(D[x0:x1, y0:y1], f, out=D[x0:x1, y0:y1])
         self.Dany = bool(pts) or sg is not None
+        self.d_raw = raw
+        self._src = [(x, y, 4, 8) for x, y in pts] + ([(int(x), int(y), 8, 16) for (x, y) in sg[0]] if sg is not None else [])
+
+    def forecast(self, Zw, obs):
+        """Card 195: read the forecast from the view now and 12 steps ago; "high" starts when it reaches the level and
+        ends after x steps under it. The upper bound reads Crafter's clock instead."""
+        fc = self.fc
+        if fc["kind"] == "clock":
+            l = float(self.w.daylight)
+            g = float((l < 0.85 and self.light_last is not None and l < self.light_last) or l < 0.5)
+            self.light_last = l
+        else:
+            if fc["kind"] == "pix":
+                px = K.tiles(obs[None])[0][0].reshape(-1, 3).astype(np.float32) / 255
+                f = np.concatenate([px.mean(0), px.std(0)])
+            else:
+                f = Zw.mean(0)
+            self.f_hist.append(f)
+            x = np.concatenate([f, f - self.f_hist[0]] if fc["kind"] == "pix" else [f, self.f_hist[0]])[None]
+            x = (x - fc["F"]["mu"]) / fc["F"]["sd"]
+            for i, (W, b) in enumerate(fc["F"]["L"]):
+                x = x @ W + b
+                if i < 2:
+                    x = np.maximum(x, 0)
+            g = float(1 / (1 + np.exp(-x[0, 0])))
+        self.g_hist.append(g)
+        self.g = float(np.mean(self.g_hist))
+        self.high_n = getattr(self, "high_n", 0) + int(self.high)
+        th = 0.5 if fc["kind"] == "clock" else fc["theta"]
+        if self.g >= th:
+            if not self.high:
+                self.g_log.append((self.t, "high"))
+            self.high, self.g_low = True, 0
+        elif self.high:
+            self.g_low += 1
+            if self.g_low >= self.sh["x"]:
+                self.high = False
+                self.g_log.append((self.t, "low"))
+
+    def door_reach(self):
+        """Card 195: is the hazard above the level to resume at a cell beside the cell that closes the room? The field
+        counts a flagged token, in view or remembered with the region head's belief, only where it can walk to."""
+        if self.site is None:
+            return self.calm < self.sh["x"]
+        o, d = self.site
+        b = (o[0] + d[0], o[1] + d[1])
+        tg = [(o[0] + dx, o[1] + dy) for dx, dy in D4 if (o[0] + dx, o[1] + dy) != b and 0 <= o[0] + dx < 64 and 0 <= o[1] + dy < 64 and self.Fm[o[0] + dx, o[1] + dy]]
+        return any(float(self.D[c]) > self.hz["tr"] for c in tg)    # the field there: kernel and belief, along walkable cells
+
+    def reach(self, x, y, x0, x1, y0, y1, L):
+        """Card 193: the cells of the window that can be walked to from (x, y) in at most L steps, over cells whose
+        material can be walked on. None when every cell of the window can be walked on (nothing is cut off)."""
+        W = self.Fm[x0:x1, y0:y1]
+        if W.all():
+            return None
+        r = np.zeros(W.shape, bool)
+        r[x - x0, y - y0] = True
+        for _ in range(L):
+            n = r.copy()
+            n[1:] |= r[:-1]
+            n[:-1] |= r[1:]
+            n[:, 1:] |= r[:, :-1]
+            n[:, :-1] |= r[:, 1:]
+            n &= W
+            n[x - x0, y - y0] = True
+            if (n == r).all():
+                break
+            r = n
+        return r
+
+    # ---- card 193: a place the flagged tokens cannot walk to, made with the learned statements that close and open a cell
+    def sealed(self):
+        """The cells the agent can walk to from where it stands are at most four: no way leads out."""
+        s = (int(self.p.pos[0]), int(self.p.pos[1]))
+        seen, q = {s}, [s]
+        for c in q:
+            for dx, dy in D4:
+                n = (c[0] + dx, c[1] + dy)
+                if 0 <= n[0] < 64 and 0 <= n[1] < 64 and self.Fm[n] and n not in seen:
+                    seen.add(n)
+                    q.append(n)
+                    if len(seen) > 4:
+                        return False
+        return True
+
+    def sh_tokens(self, Zb, toks):
+        """Which remembered cells the opening statement accepts in front, which the closing statement accepts, and
+        whether each statement's body conditions hold now."""
+        Sb, Sk = self.S[self.sh["sbar"]], self.S[self.sh["sbrk"]]
+        cells, Z, P = toks
+        fb = next(c for c in Sb["conds"] if c["kind"] == "world" and c["where"] == "front")
+        fk = next(c for c in Sk["conds"] if c["kind"] == "world" and c["where"] == "front")
+        ok = P >= 0.5
+        bar = {tuple(int(v) for v in c) for c in cells[ok & self.hb(fb, Z)]}
+        brk = {tuple(int(v) for v in c) for c in cells[ok & self.hb(fk, Z)]}
+        can_bar = all(self.hb(c, Zb[c["where"]]) for c in Sb["conds"] if c["kind"] == "body")
+        can_brk = all(self.hb(c, Zb[c["where"]]) for c in Sk["conds"] if c["kind"] == "body")
+        return bar, brk, can_bar, can_brk
+
+    def site_ok(self, o, d, tk):
+        """From o, the two cells on in direction d can be made a closed room: each is free or can be opened, every
+        other cell beside them cannot be walked on, and o can be closed behind the agent."""
+        bar, brk, can_bar, can_brk = tk
+        me = (int(self.p.pos[0]), int(self.p.pos[1]))
+        b, a = (o[0] + d[0], o[1] + d[1]), (o[0] + 2 * d[0], o[1] + 2 * d[1])
+        if not (0 <= a[0] < 64 and 0 <= a[1] < 64) or not self.Fm[o] or (o not in bar and o != me):
+            return False
+        dig = 0
+        for c in (b, a):
+            if self.Fm[c]:
+                if self.w._obj_map[c] != 0 and c != me:
+                    return False
+            elif c in brk and can_brk:
+                dig += 1
+            else:
+                return False
+        if not dig and not can_bar:                     # nothing to open: the cell that closes the room must be held already
+            return False
+        seen, q = {a, b}, [a, b]                        # with a and b open and o closed, at most four cells can be walked to
+        for c in q:
+            for dx, dy in D4:
+                n = (c[0] + dx, c[1] + dy)
+                if 0 <= n[0] < 64 and 0 <= n[1] < 64 and self.Fm[n] and n != o and n not in seen:
+                    if len(seen) >= 4 or self.w._obj_map[n] != 0:
+                        return False
+                    seen.add(n)
+                    q.append(n)
+        return True
+
+    def find_site(self, tk, R):
+        """The nearest cell o, by steps walked, with a direction for which site_ok holds."""
+        s = (int(self.p.pos[0]), int(self.p.pos[1]))
+        if self.fc is not None and self.home is not None and abs(self.home[0][0] - s[0]) + abs(self.home[0][1] - s[1]) <= 30 and self.site_ok(self.home[0], self.home[1], tk):
+            return self.home                            # card 195: the room made last, if it can be closed again
+        seen, q = {s}, deque([(s, 0)])
+        while q:
+            c, dist = q.popleft()
+            for d in D4:
+                if self.site_ok(c, d, tk):
+                    return c, d
+            if dist >= R:
+                continue
+            for dx, dy in D4:
+                n = (c[0] + dx, c[1] + dy)
+                if n not in seen and self.free(n):
+                    seen.add(n)
+                    q.append((n, dist + 1))
+        return None
+
+    def build(self, Zb, toks):
+        """The next action toward a closed room at self.site = (o, d): walk to o; open the two cells on where they are
+        not free; step to the far one and back, which leaves the agent facing o; close o."""
+        tk = self.sh_tokens(Zb, toks)
+        me, f = (int(self.p.pos[0]), int(self.p.pos[1])), (int(self.p.facing[0]), int(self.p.facing[1]))
+        o, d = self.site
+        b, a = (o[0] + d[0], o[1] + d[1]), (o[0] + 2 * d[0], o[1] + 2 * d[1])
+        back = (-d[0], -d[1])
+        Sb, Sk = self.S[self.sh["sbar"]], self.S[self.sh["sbrk"]]
+        hit = self.S[self.hz["sclear"]]["action"] if self.hz.get("sclear") is not None else DO
+        if me == a:
+            return MOVE[back]
+        if me == b:
+            if not self.Fm[a]:
+                return (Sk["action"] if f == d else MOVE[d]) if a in tk[1] and tk[3] else None
+            if f == back:
+                if self.w._obj_map[o] != 0:             # something stands in the way in: the clearing statement's action
+                    return hit
+                return Sb["action"] if tk[2] else None
+            return MOVE[d]
+        if not self.site_ok(o, d, tk):
+            return None
+        if me == o:
+            if not self.Fm[b]:
+                return Sk["action"] if f == d else MOVE[d]
+            return hit if (self.w._obj_map[b] != 0 and f == d) else MOVE[d]
+        r = self.path(lambda c: c == o, 40)
+        return None if r is None or r == "here" else MOVE[r]
+
+    def leave(self, Zb, toks):
+        """Inside a closed room and wanting out: turn to a cell beside the agent that the opening statement accepts
+        (the one closed last, if it is beside) and fire the statement; from the far cell, step back first."""
+        _, brk, _, can_brk = self.sh_tokens(Zb, toks)
+        me, f = (int(self.p.pos[0]), int(self.p.pos[1])), (int(self.p.facing[0]), int(self.p.facing[1]))
+        if not can_brk:
+            return None
+        opts = [d for d in D4 if (me[0] + d[0], me[1] + d[1]) in brk and not self.Fm[me[0] + d[0], me[1] + d[1]]]
+        door = self.site[0] if self.site is not None else None
+        for d in opts:
+            if (me[0] + d[0], me[1] + d[1]) == door:
+                opts = [d]
+        if door is not None and len(opts) != 1:         # not beside the cell closed last: step toward it inside the room
+            for d in D4:
+                n = (me[0] + d[0], me[1] + d[1])
+                if 0 <= n[0] < 64 and 0 <= n[1] < 64 and self.Fm[n] and abs(n[0] - door[0]) + abs(n[1] - door[1]) == 1:
+                    return MOVE[d]
+        if not opts:
+            return None
+        return self.S[self.sh["sbrk"]]["action"] if f in opts else MOVE[opts[0]]
 
     def retreat(self):
         """Card 187, System 1: the first step of the cheapest way (steps plus lam times hazard) to a cell where the
@@ -523,6 +758,55 @@ class Agent:
             ok = (q["long"][s] > 0) & (q["short"][s] < q["tb"])
         return q["short"][s][k] >= q["tb"], bool(ok[k]), dict(kind="body", where=s, support=q["protos"][s][ok], live=True)
 
+    def risk_now(self, s, Zb):
+        """Card 194: how urgent body slot s is: the 30-step risk of the token it shows (the upper bound: fewer is worse)."""
+        q = self.qb
+        if "truth" in q:
+            return -float(self.p.inventory[q["names"][s]])
+        return float(q["short"][s][int(np.linalg.norm(q["protos"][s] - Zb[s], axis=1).argmin())])
+
+    def before(self, X, s, st, Zb, Zw, toks):
+        """Card 194. X is about to fire for slot s and takes control away until its try ends. A slot its learned effect
+        also changes, and which does not show a safe token now, is restored first."""
+        for s2 in sorted({sl for sl, _, _ in X["body"]} - {s}):
+            if s2 not in st or st[s2][1] or not len(st[s2][2]["support"]):
+                continue
+            for P2 in self.producers_body(st[s2][2]):
+                r2 = self.fire(P2, Zb, Zw, toks, [], 0)
+                if r2 is not None:
+                    if self.maint != s2:
+                        self.maint_log.append((self.t, int(s2), "first"))
+                        self.pre_n += 1
+                    self.maint = s2
+                    self.mopen.add(s2)
+                    return r2
+        return None
+
+    def top_up(self, Zb, Zw, toks, inside=None):
+        """Card 193: with nothing else wanted and no hazard near, a body slot not at its safest tokens (150-step risk
+        within 0.01 of the slot's lowest) is brought there, where a known place serves (no search)."""
+        q = self.qb
+        if q is None:
+            return None
+        for s in (list(q["names"]) if "truth" in q else [k for k in range(1, len(Zb)) if (q["short"][k] >= q["tb"]).any()]):
+            if "truth" in q:
+                c = dict(kind="body", where=s, support=q["truth"][s][8:], live=True)
+            else:
+                lo = q["long"][s][q["long"][s] > 0]
+                c = dict(kind="body", where=s, support=q["protos"][s][(q["long"][s] > 0) & (q["long"][s] <= lo.min() + 0.01)], live=True)
+            if not len(c["support"]) or self.hb(c, Zb[s]):
+                continue
+            for Pn in self.producers_body(c):
+                r = self.fire(Pn, Zb, Zw, toks, [], 0)
+                if r is not None and r[0] != "explore":
+                    if inside is not None:              # card 195: outside, nothing that takes control away; inside, only what needs no walk
+                        away = r[0] == "act" and bool(r[3][-1].get("delayed"))
+                        if (away and not inside) or (inside and r[0] != "act"):
+                            continue
+                    self.in_maint, self.topping = True, True
+                    return r
+        return None
+
     def maintain(self, Zb, Zw, toks):
         q = self.qb
         slots = list(q["names"]) if "truth" in q else list(range(1, len(Zb)))
@@ -531,6 +815,11 @@ class Agent:
             self.maint_log.append((self.t, int(self.maint), "safe"))
             self.maint = None
         cands = ([self.maint] if self.maint is not None else []) + [s for s in slots if st[s][0] and s != self.maint]
+        self.q_now = {s: self.risk_now(s, Zb) for s in slots if st[s][0] or s == self.maint}
+        if self.urg is not None:                        # card 194: every slot in danger, or begun and not yet safe, most urgent first
+            self.mopen = {s for s in self.mopen if not st[s][1]} | {s for s in slots if st[s][0]}
+            u = {s: self.risk_now(s, Zb) + (self.urg if s == self.maint else 0.0) for s in self.mopen}
+            cands = sorted(self.mopen, key=lambda s: (-u[s], s))
         for s in cands:
             c = st[s][2]
             if not len(c["support"]):
@@ -538,8 +827,13 @@ class Agent:
             for Pn in self.producers_body(c):
                 r = self.fire(Pn, Zb, Zw, toks, [], 0)
                 if r is not None:
+                    if self.pre and r[0] == "act" and r[3][-1].get("delayed"):
+                        r2 = self.before(r[3][-1], s, st, Zb, Zw, toks)
+                        if r2 is not None:
+                            return r2
                     if self.maint != s:
                         self.maint_log.append((self.t, int(s), "start"))
+                        self.switches += self.maint is not None
                     self.maint = s
                     return r
         if self.maint is not None:
@@ -548,14 +842,21 @@ class Agent:
         return None
 
     def plan(self, Zb, Zw, toks):
-        self.in_maint = False
+        self.in_maint, self.topping = False, False
         if self.qb is not None:
             r = self.maintain(Zb, Zw, toks)
             if r is not None:
                 self.in_maint = True
                 return r
+            if self.fc is not None and self.high and self.fc["fill"]:     # card 195: hazard is coming: the body on its long horizon
+                r = self.top_up(Zb, Zw, toks, inside=self.in_room)
+                if r is not None:
+                    return r
+        if self.frontier:
+            return self.plan_frontier(Zb, Zw, toks)
         if self.rest and self.goal_met(Zb):             # nothing is wanted: the agent stays where it is
-            return ("idle", None, None, [])
+            r = self.top_up(Zb, Zw, toks) if (self.sh is not None and self.sh.get("top") and not self.in_room and self.calm >= self.sh["x"]) else None
+            return r if r is not None else ("idle", None, None, [])
         for G in self.producers_goal():
             r = self.fire(G, Zb, Zw, toks, [], 0)
             if r is None:
@@ -570,10 +871,55 @@ class Agent:
             return r
         return ("explore", None, None, [])
 
+    def plan_frontier(self, Zb, Zw, toks):
+        """Card 192. The goal is the effect of one learned statement not yet brought about in this episode. Among those
+        the planner has a way to now, the one with the least (steps of chain, counting a walk as one and a search as
+        two) per unit of reliability; it is kept until its effect is seen, or dropped for the episode after `patience`
+        decisions without it."""
+        if self.want is not None and self.want["i"] in self.done:
+            self.want = None
+        if self.want is not None and self.want_n > self.patience:
+            self.gaveup.add(self.want["i"])
+            self.want = None
+        if self.want is None:
+            best, left = None, 0
+            for S in self.S:
+                if S["i"] in self.done or S["i"] in self.gaveup:
+                    continue
+                left += 1
+                r = self.fire(S, Zb, Zw, toks, [], 0)
+                if r is None:
+                    continue
+                key = (("act", "nav", "explore").index(r[0]) + len(r[3])) / max(S["reliability"] or 0, 0.05)
+                if best is None or key < best[0]:
+                    best = (key, S)
+            if best is None:                            # nothing left: stay; nothing reachable now: look around
+                return ("explore" if left else "idle", None, None, [])
+            self.want, self.want_n = best[1], 0
+            self.want_log.append((self.t, int(best[1]["i"])))
+        self.want_n += 1
+        r = self.fire(self.want, Zb, Zw, toks, [], 0)
+        if r is None:
+            self.want = None
+            return ("explore", None, None, [])
+        c = self.forward(r[3], Zb)                      # as for a given goal: the chain is checked forward first
+        if c is not None:
+            for Pn in self.producers_body(c):
+                r2 = self.fire(Pn, Zb, Zw, toks, [], 0)
+                if r2 is not None:
+                    return r2
+        return r
+
     def act(self, obs):
         import time
         Zw, Zb, px = self.percept(self.env, obs)
         self.mem.update(self.p.pos, Zw, px, self.t, self.p.sleeping)
+        if self.fc is not None:
+            self.forecast(Zw, obs)
+        if self.p.sleeping:                                               # card 191: asleep (declared), the agent has no control; the try that
+            self.kinds.append("asleep")                                   # put it to sleep is judged when control is back
+            self.t += 1
+            return NOOP
         toks = self.mem.tokens(self.t, self.mode)
         if self.last is not None and self.last[0] == "act" and self.revise == "world":
             S = self.last[3][-1]                                          # card 186: did the statement's own effect happen?
@@ -586,8 +932,12 @@ class Agent:
                         self.block[id(S)] = self.t + 15
             elif S["body"]:
                 self.fails[id(S)] = 0
+                self.done.add(S["i"])
                 if S["tent"] is not None:
                     self.promote(S, self.last_Zb, self.last_Zw)
+            elif S["front_after"] is not None and self.last_front is not None:     # card 192: an effect on the front cell alone
+                if np.linalg.norm(Zw[self.last_front] - S["front_after"]) < self.tau_w:
+                    self.done.add(S["i"])
         elif self.last is not None and self.last[0] == "act":             # surprise: the statement fired and nothing changed
             S = self.last[3][-1]
             if np.abs(Zb - self.last_Zb).max() < 1e-4 and S["body"]:
@@ -607,6 +957,49 @@ class Agent:
             was = self.flee
             if self.hz["on"]:
                 self.flee = d0 > self.hz["tr"] if self.flee else d0 >= self.hz["ti"]
+            if self.sh is not None:                                       # card 193
+                pain_h = pain and self.d_raw > self.hz["tr"]              # pain with a flagged token near (not hunger or thirst)
+                if pain_h:
+                    self.pain_t.append(self.t)
+                # what starts it: more flagged tokens in view than one strike answers, or hurt again within the clearing window
+                hot = self.n_flag >= self.sh["multi"] or sum(self.t - u <= 2 * self.hz["kc"] for u in self.pain_t) >= self.sh["pains"]
+                self.calm = 0 if (hot or pain_h) else self.calm + 1
+                was_in, self.in_room = self.in_room, self.sealed()
+                self.room_steps += self.in_room
+                if self.in_room and not was_in:
+                    self.sh_log.append((self.t, "closed", self.site_why))
+                    self.home = self.site if self.site is not None else self.home
+                if was_in and not self.in_room:
+                    self.sh_log.append((self.t, "open", None))
+                    self.site = None
+                if not self.in_room:
+                    if self.site is None and self.flee and self.t > self.no_site:
+                        if hot or (self.fc is not None and self.high):    # retreat and clearing are not ending it; or hazard is forecast (card 195)
+                            self.site = self.find_site(self.sh_tokens(Zb, toks), self.sh["r"])
+                            self.site_why = "threat"
+                            if self.site is None and self.sh.get("debug"):
+                                tk = self.sh_tokens(Zb, toks)
+                                me = np.array(self.p.pos, int)
+                                st = np.argwhere(self.w._mat_map == self.w._mat_ids["stone"])
+                                print("no site t", self.t, "bar", len(tk[0]), "brk", len(tk[1]), "can", tk[2], tk[3], "tokens", len(toks[0]), "P>=.5", int((toks[2] >= 0.5).sum()),
+                                      "nearest stone", int(np.abs(st - me).sum(1).min()) if len(st) else None, "nearest brk", min((abs(c[0] - me[0]) + abs(c[1] - me[1]) for c in tk[1]), default=None), flush=True)
+                            self.no_site = self.t + (0 if self.site is not None else 10)
+                            if self.site is not None:
+                                self.sh_log.append((self.t, "start", "threat"))
+                    if self.site is not None and self.site_why == "threat" and self.calm >= self.sh["x"] and not (self.fc is not None and self.high):
+                        self.site = None                                  # the threat has gone before the room was closed
+                    if self.site is not None and self.site_why == "forecast" and not self.high:
+                        self.site = None
+                    if self.site is not None:
+                        a = self.build(Zb, toks)
+                        if a is None:
+                            self.site, self.no_site = None, self.t + 10
+                        else:
+                            self.s1_ms.append(1000 * (time.perf_counter() - t0))
+                            self.kinds.append("shelter")
+                            self.last, self.last_Zb, self.last_Zw, self.last_toks = ("flee", None, None, []), Zb, Zw, toks
+                            self.t += 1
+                            return int(a)
             a = self.retreat() if self.flee else None
             kind = "flee"
             if self.fh is not None:                                       # card 189: retreat first; clear when retreat is not ending it
@@ -635,20 +1028,79 @@ class Agent:
         r = self.plan(Zb, Zw, toks)
         self.plan_ms.append(1000 * (time.perf_counter() - t0))
         t0 = time.perf_counter()
+        away = r[0] == "act" and bool(r[3]) and bool(r[3][-1].get("delayed"))      # the statement takes control away until its try ends
+        rest = r[0] == "idle" and bool(self.sh) and bool(self.sh.get("rest"))     # nothing is wanted: the agent will not be acting either
+        if self.sh is not None and (away or rest) and not self.in_room and self.site is None and self.t > self.no_site:
+            self.site = self.find_site(self.sh_tokens(Zb, toks), self.sh["rb"])    # card 193: first a room, if one can be made near
+            self.site_why = "commit"
+            self.no_site = self.t + (0 if self.site is not None else 10)
+            if self.site is not None:
+                self.sh_log.append((self.t, "start", "commit"))
+                b = self.build(Zb, toks)
+                if b is not None:
+                    self.nav_ms.append(1000 * (time.perf_counter() - t0))
+                    self.kinds.append("shelter")
+                    self.last, self.last_Zb, self.last_Zw, self.last_toks = ("flee", None, None, []), Zb, Zw, toks
+                    self.t += 1
+                    return int(b)
+                self.site = None
+        if self.fc is not None and self.high and not self.in_room and self.site is None and self.t > self.no_site and not self.in_maint:
+            tk = self.sh_tokens(Zb, toks)                                 # card 195: hazard is forecast and the body is as full as it gets
+            self.site, self.site_why = self.find_site(tk, self.sh["r"]), "forecast"
+            b = None
+            if self.site is not None:
+                self.sh_log.append((self.t, "start", "forecast"))
+                b = self.build(Zb, toks)
+                if b is None:
+                    self.site = None
+            if self.site is None:                                         # no place known: toward the nearest remembered cell the opening statement accepts
+                self.no_site = self.t + 3
+                me = (int(self.p.pos[0]), int(self.p.pos[1]))
+                near = sorted(tk[1], key=lambda c: abs(c[0] - me[0]) + abs(c[1] - me[1]))[:1]
+                b = self.nav(near[0], "near2") if near and tk[3] else None
+                if b == NOOP or (b is None and tk[3]):                    # there already, or none remembered: look further
+                    b = self.explore()
+                self.seeks += b is not None
+            if b is not None:
+                self.nav_ms.append(1000 * (time.perf_counter() - t0))
+                self.kinds.append("shelter" if self.site is not None else "seek")
+                self.last, self.last_Zb, self.last_Zw, self.last_toks = ("flee", None, None, []), Zb, Zw, toks
+                self.t += 1
+                return int(b)
+        if away:
+            self.sleep_in, self.sleep_out = self.sleep_in + self.in_room, self.sleep_out + (not self.in_room)
+        out = False                                     # inside a closed room: does the plan need the way out?
         if r[0] == "act":
             a = r[1]
+            S = r[3][-1] if r[3] else None
+            fc = (int(self.p.pos[0] + self.p.facing[0]), int(self.p.pos[1] + self.p.facing[1]))
+            out = self.in_room and S is not None and S["front_after"] is not None and S["i"] == self.sh["sbrk"] and not self.Fm[fc]
         elif r[0] == "idle":
             a = NOOP
         elif r[0] == "nav":
             a = self.nav(r[1], r[2])
             if a is None:
-                self.skip.add(r[1])
-                a = self.explore()
+                out = self.in_room
+                if not out:
+                    self.skip.add(r[1])
+                    a = self.explore()
         else:
-            a = self.explore()
+            out = self.in_room
+            if not out:
+                a = self.explore()
+        if out:                                         # it leaves once no hazard has been near for x steps
+            if self.sh.get("leave2"):                   # card 195: no hazard forecast (or a slot in danger), and nothing that can walk to the door
+                may = (self.fc is None or not self.high or (self.in_maint and not self.topping)) and not self.door_reach()
+            else:
+                may = self.calm >= self.sh["x"]
+            a = self.leave(Zb, toks) if may else NOOP
+            if a is None:
+                a, self.stuck = NOOP, self.stuck + 1    # it may leave and has no way to
+            r = ("wait" if a == NOOP else "leave", None, None, [])
         self.nav_ms.append(1000 * (time.perf_counter() - t0))
         self.kinds.append(("m:" if self.in_maint else "") + r[0])
         self.last, self.last_Zb, self.last_Zw, self.last_toks = r, Zb, Zw, toks
+        self.last_front = IDX62[3 + self.p.facing[1], 4 + self.p.facing[0]]
         self.t += 1
         return int(a)
 

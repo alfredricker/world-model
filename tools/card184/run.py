@@ -28,6 +28,9 @@ and families 10 (5a: an ordinary world, a zombie 5-7 cells away in view, goal a 
 behind a zombie's yard that the short path crosses; the way round is 6 steps longer; one wood unhurt).
 
 --cr3 sets cr3's flags: --revise world --region learned --s1 on --ti 0.5 --tr 0.15 --lam 10.
+--cr4 adds to them card 188's and card 189's: --qb on --tb 0.05 --ts 0.17 --clear approach --pain --kc 30
+  (--qb off, --clear off, --no-pain switch one off).
+--cr5 adds to them card 191's: --stm 191 (with --arm oracle: --sleep-truth).
 
 Card 189 adds --clear approach|wait (System 1 fires the learned statement that removes a flagged token in front),
   --kc 30            retreat steps, of the last 2 kc, after which it clears; --pain: also once hurt
@@ -39,6 +42,16 @@ Card 188 adds --qb on|truth (body slots whose token comes before unexplained pai
 bound on true counts), --tb 0.05 --ts 0.17 (risk within 30 steps that starts it, within 150 steps that ends it),
 and families 18 (400 steps by day, energy held), 15 (120 steps, food or drink starts at 2), 16 (energy starts at 2),
 17 (400 steps, nothing held).
+
+Card 190 adds family 19 (400 steps, night falls, energy held) and, with --cr4, --arm oracle as the upper bound (true classes,
+true zombie positions, true vital counts). Card 191 adds --stm 191 (append the learned statements with a delayed effect),
+--sleep-truth (the upper bound's sleep statement) and families 20 (600 steps by day, nothing else held), 21 (energy starts at 2,
+300 steps by day). Card 192 adds family 22 (unmodified Crafter until death or 1,000 steps, no goal given: the agent wants the
+effect of a statement it has not yet brought about; Crafter's score in the summary); its mode A is family 17.
+Card 194 adds --urg 0.02 (body maintenance turns to the slot with the highest 30-step risk; the margin keeps the current one)
+Card 195 adds --fc toklag|pix|clock (a forecast of hazard; sets --c193 with the idle trigger off and the new leave rule), --fc-level, --no-fill, --leave2.
+Card 193 adds --dpath, --shelter (or --c193 for both), --sx 10 --sr 20 --srb 12 --smulti 2 --spains 2.
+and family 23 (6d: food 2 and drink 1, or energy 2 and drink 2, at the start; 300 steps by day; a stone pickaxe).
 """
 import json
 import resource
@@ -68,7 +81,31 @@ if "--cr3" in sys.argv:             # cr3 = cr2 + card 186's revision + card 187
     TR, LAM = float(arg("--tr", 0.15)), float(arg("--lam", 10))
 CLEAR, KC, CTRUTH = arg("--clear", None), int(arg("--kc", 20)), "--clear-truth" in sys.argv       # card 189
 QB, TB, TS = arg("--qb", None), float(arg("--tb", 0.1)), float(arg("--ts", 0.2))        # card 188: on | truth
+PAIN = "--pain" in sys.argv
+if "--cr4" in sys.argv or "--cr5" in sys.argv:             # cr4 = cr3 + card 188's body maintenance + card 189's clearing, at the adopted settings
+    REVISE, REGION, S1 = arg("--revise", "world"), arg("--region", "learned"), arg("--s1", "on")
+    TR, LAM = float(arg("--tr", 0.15)), float(arg("--lam", 10))
+    QB, TB, TS = arg("--qb", "on"), float(arg("--tb", 0.05)), float(arg("--ts", 0.17))
+    CLEAR, KC, PAIN = arg("--clear", "approach"), int(arg("--kc", 30)), "--no-pain" not in sys.argv
+    QB, CLEAR = (None if QB == "off" else QB), (None if CLEAR == "off" else CLEAR)
+    if ARM == "oracle":             # the upper bound: true classes and counts as tokens, true zombie positions, true vital counts
+        REGION, HTRUTH, CTRUTH, QB = "truth", True, True, ("truth" if QB else None)
 VIT = {1: "food", 2: "drink", 3: "energy"}
+CR5 = "--cr5" in sys.argv           # cr5 = cr4 + card 191's statement with a delayed effect (the upper bound: a sleep statement over true counts)
+STM, SLEEPT = arg("--stm", "191" if CR5 and ARM != "oracle" else None), "--sleep-truth" in sys.argv or (CR5 and ARM == "oracle")     # card 191: statements with a delayed effect from runs/<STM>/; the upper bound's sleep statement
+URG = arg("--urg", None)            # card 194: the margin for turning to a more urgent body slot (the upper bound counts in units of one count)
+# card 193: --dpath (a hazard reaches a cell only along walkable cells), --shelter (close a room with the learned statements), or --c193 for both
+DPATH, SHELTER = "--dpath" in sys.argv or "--c193" in sys.argv, "--shelter" in sys.argv or "--c193" in sys.argv
+SX, SR, SRB, SMULTI, SPAINS = int(arg("--sx", 10)), int(arg("--sr", 20)), int(arg("--srb", 12)), int(arg("--smulti", 2)), int(arg("--spains", 2))
+# card 195: --fc toklag|pix|clock (the forecast; with --arm oracle the clock), --fc-level modes|p95, --no-fill, --leave2 (the leave rule alone)
+FC, FCL, FILL = arg("--fc", None), arg("--fc-level", "modes"), "--no-fill" not in sys.argv
+if FC:
+    DPATH = SHELTER = True
+    FC = "clock" if ARM == "oracle" else FC
+LEAVE2 = "--leave2" in sys.argv or bool(FC)
+SREST = "--no-srest" not in sys.argv and not FC
+PRE = "--pre" in sys.argv           # card 194: before a statement that takes control away, the other slots it changes are made safe
+BODYF = (14, 15, 16, 17, 18, 19, 20, 21, 22, 23)      # families where the body runs and the agent rests after the goal
 TRACE = "--trace" in sys.argv
 MVY = lambda s: A.DOWN if s > 0 else A.UP
 DAMAGE = "--damage" in sys.argv     # card 184.1's gate: the oracle's stone-pickaxe statement loses its body conditions
@@ -175,16 +212,21 @@ def episode(job, bank=None):
             if fam == 12:
                 env._keep = {id(zomb)}
         extra = dict(zombie=bool(cand))
-    elif fam in (14, 15, 16, 17, 18):                   # card 188: ordinary worlds with food and drink running; after the goal the agent wants nothing
-        long = fam in (14, 17, 18)                      # 6a: 400 steps, a stone pickaxe. 14: the light held as it starts, energy held. 18: full day held. 17: nothing held
-        item = "stone_pickaxe" if (long or ep % 2) else "wood_pickaxe"
-        budget = 400 if long else 120
+    elif fam in BODYF:                   # card 188: ordinary worlds with food and drink running; after the goal the agent wants nothing
+        long = fam in (14, 17, 18, 19, 20, 22)            # 6a: 400 steps, a stone pickaxe. 14: the light held as it starts, energy held. 18: full day held. 17: nothing held
+        #                                                 19 (card 190, 8a): night falls, energy held. 20 (card 191): full day held, energy runs. 21 (card 191, 6c as run): energy starts at 2, 300 steps
+        item = "stone_pickaxe" if (long or ep % 2 or fam == 23) else "wood_pickaxe"
+        budget = 1000 if fam == 22 else 600 if fam == 20 else 400 if long else 300 if fam in (21, 23) else 120     # 22 (card 192, mode B): unmodified, no goal given
         if fam == 14:
             env._update_time = lambda: None
-        if fam in (15, 16, 18):
+        if fam in (15, 16, 18, 20, 21, 23):
             w.daylight, env._update_time = 1.0, (lambda: None)
-        if not long:                                    # 6b: 120 steps; one vital starts at 2 (food and drink in turn; 16: energy)
-            v = "energy" if fam == 16 else ("food", "drink")[(ep // 2) % 2]
+        if fam == 23:                                   # card 194, 6d: two vitals start low together (food 2 and drink 1; energy 2 and drink 2), 300 steps by day
+            two = (dict(food=2, drink=1), dict(energy=2, drink=2))[ep % 2]
+            p.inventory.update(two)
+            extra = dict(vital="+".join(two))
+        elif not long:                                  # 6b: 120 steps; one vital starts at 2 (food and drink in turn; 16: energy)
+            v = "energy" if fam in (16, 21) else ("food", "drink")[(ep // 2) % 2]
             p.inventory[v] = 2
             extra = dict(vital=v)
         obs = env.render()
@@ -248,7 +290,9 @@ def episode(job, bank=None):
     if prelude:
         obs = env.render()
     mem = A.Mem(R["d"], R["tau"], R["boil"], R["head"], R["rhead"] if REGION in ("learned", "nodrift") else None)
-    hz = dict(k=R["haz_k"], on=S1 == "on", ti=TI, tr=TR, lam=LAM, truth=HTRUTH, local="--local" in sys.argv, clear=CLEAR, kc=KC, ctruth=CTRUTH, pain="--pain" in sys.argv, sclear=R["sclear"]) if S1 else None
+    hz = dict(k=R["haz_k"], on=S1 == "on", ti=TI, tr=TR, lam=LAM, truth=HTRUTH, local="--local" in sys.argv, clear=CLEAR, kc=KC, ctruth=CTRUTH, pain=PAIN, sclear=R["sclear"], dpath=DPATH,
+              shelter=dict(R["shelter"], x=SX, r=SR, rb=SRB, multi=SMULTI, pains=SPAINS, debug="--sdebug" in sys.argv, rest=SREST, top="--no-stop" not in sys.argv, leave2=LEAVE2) if SHELTER else None,
+              fc=dict(kind=FC, F=R["fc"], theta=R["fc_theta"], fill=FILL) if FC else None) if S1 else None
     qb = None
     if QB == "on":
         qb = dict(R["qb"], tb=TB, ts=TS)
@@ -262,8 +306,16 @@ def episode(job, bank=None):
             p.inventory[v] = keep
             lv[sl] = np.stack(tk)
         qb = dict(truth=lv, names=VIT)
-    ag = A.Agent(env, R["percept"], mem, R["stm"], "full" if ARM == "oracle" else ARM, None, rng, REVISE, R["support"], REGION, THETA, bank, hz, qb)
-    ag.rest = fam in (14, 15, 16, 17, 18)
+    stm_ep = R["stm"]
+    if SLEEPT:                                          # card 191's upper bound: "sleep moves energy to full", written by hand over the true counts' tokens
+        e = qb["truth"][3]
+        stm_ep = dict(stm_ep, statements=stm_ep["statements"] + [dict(name="sleep_truth", action=6, reliability=1.0, n=0, body=[(3, e[:9], np.repeat(e[9:], 9, 0))], front_after=None, conds=[], delayed=True)])
+    ag = A.Agent(env, R["percept"], mem, stm_ep, "full" if ARM == "oracle" else ARM, None, rng, REVISE, R["support"], REGION, THETA, bank, hz, qb)
+    ag.rest = fam in BODYF
+    ag.frontier = fam == 22
+    if URG is not None and qb is not None:
+        ag.urg = 0.5 if QB == "truth" else float(URG)
+    ag.pre = PRE
     seen_z = 0
     for k, a in enumerate(prelude):
         if hold:                                        # the body is held as it is while the script waits
@@ -293,7 +345,7 @@ def episode(job, bank=None):
     have0, h0, pos0 = p.inventory[item], p.health, np.array(p.pos)
     ok, hurt, first_dir, steps = False, False, None, 0
     hits, hmin, zlife, zdist, inyard, h_prev, trace = [], 9, 0, [], False, p.health, []
-    dep, made_at, vmin, cause = [], None, {v: 9 for v in VIT.values()}, None
+    dep, made_at, vmin, cause, hlog, asleep, dlog = [], None, {v: 9 for v in VIT.values()}, None, [], 0, []
     zlive = lambda: [o for o in w.objects if type(o).__name__ in ("Zombie", "Arrow")]
     for steps in range(1, budget + 1):
         if S1:
@@ -303,7 +355,7 @@ def episode(job, bank=None):
             if fam == 11:
                 cx_, cy_, sd_, sy_ = extra["yard"]
                 inyard |= 6 <= (p.pos[0] - cx_) * sd_ <= 10 and 2 <= (p.pos[1] - cy_) * sy_ <= 6
-        if fam in (14, 15, 18):                         # nothing learned restores energy (no statement changes its slot): held
+        if fam in (14, 15, 18, 19):                     # nothing learned restores energy (no statement changes its slot): held
             p.inventory["energy"], p._fatigue = 9, 0
         if fam == 13:
             p.inventory.update(food=9, drink=9, energy=9)
@@ -318,21 +370,24 @@ def episode(job, bank=None):
         if RULE == "sword" and a == 12 and p.inventory["stone_sword"] < 1:
             a = 0                                       # the changed world: no stone pickaxe without a stone sword
         low = min(p.inventory[v] for v in VIT.values()) == 0
+        asleep += bool(p.sleeping)
         obs, _, done, _ = env.step(a)
         if p.health < h_prev:
             cause = "deprivation" if (h_prev - p.health == 1 and low) else "lava" if w[p.pos][0] == "lava" else "creature"
             if cause == "deprivation":
-                dep.append(steps)
+                dep.append(steps)                       # card 194: which slot was being restored, which vitals were empty, each slot's risk
+                dlog.append((steps, None if ag.maint is None else int(ag.maint), [v for v in VIT.values() if p.inventory[v] == 0], {int(k): round(u, 3) for k, u in ag.q_now.items()}, bool(p.sleeping)))
         for v in VIT.values():
             vmin[v] = min(vmin[v], p.inventory[v])
         hurt |= p.health < h0
         if p.health < h_prev:
             hits.append(steps)
+            hlog.append((steps, round(float(w.daylight), 2), round(float(ag.d_log[-1]), 2) if ag.d_log else None, cause, bool(p.sleeping) or ag.kinds[-1], bool(ag.in_room)))
         h_prev, hmin = p.health, min(hmin, p.health)
         if p.inventory[item] >= have0 + need:
             ok = True
             made_at = made_at or steps
-            if fam not in (14, 15, 16, 17, 18):
+            if fam not in BODYF:
                 break
         if done:
             break
@@ -347,13 +402,21 @@ def episode(job, bank=None):
                      clear_steps=int(ag.kinds.count("clear")), clears=int(ag.clear_onsets), strikes=int(ag.strikes),
                      cleared=bool(fam != 11 and extra["zombie"] and zomb.removed and zomb.health <= 0), defeated=int(p.achievements["defeat_zombie"]))
         ok = (ok and p.health > 0) if fam in (12, 13) else (ok and not hurt)
-    if fam in (14, 15, 16, 17, 18):
+    if fam in BODYF:
         km = [k for k in ag.kinds if k.startswith("m:")]
         extra.update(goal=bool(ok), made_at=made_at, deprivation_losses=len(dep), other_losses=len(hits) - len(dep), health_end=int(p.health), death_cause=cause if p.health <= 0 else None,
                      vital_end={v: int(p.inventory[v]) for v in VIT.values()}, vital_min=vmin, maint_steps=len(km), maint_log=[list(x) for x in ag.maint_log],
                      drinks=int(p.achievements["collect_drink"]), cows=int(p.achievements["eat_cow"]), unlocked=int(sum(v > 0 for v in p.achievements.values())),
-                     light_end=float(w.daylight), flee_steps=int(ag.kinds.count("flee")))
-        ok = ok and p.health > 0 and (fam in (14, 17, 18) or not dep)
+                     light_end=float(w.daylight), flee_steps=int(ag.kinds.count("flee")), hlog=hlog, asleep=int(asleep),
+                     died_at=steps if p.health <= 0 else None, light_at_death=round(float(w.daylight), 2) if p.health <= 0 else None,
+                     clears=int(ag.clear_onsets), strikes=int(ag.strikes), zombies_defeated=int(p.achievements["defeat_zombie"]), sleeps=int(p.achievements["wake_up"]),
+                     achievements=sorted(k for k, v in p.achievements.items() if v > 0), wants=[list(x) for x in ag.want_log], effects_made=sorted(int(i) for i in ag.done),
+                     gave_up=sorted(int(i) for i in ag.gaveup), dlog=dlog, switches=int(ag.switches), firsts=int(ag.pre_n),
+                     sh_log=[list(x) for x in ag.sh_log], room_steps=int(ag.room_steps), sleep_in=int(ag.sleep_in), sleep_out=int(ag.sleep_out), stuck=int(ag.stuck),
+                     g_log=[list(x) for x in ag.g_log], seeks=int(ag.seeks), high_steps=int(getattr(ag, "high_n", 0)), first_hit=next((h[0] for h in hlog if h[3] == "creature"), None),
+                     dep_in_room=int(sum(h[3] == "deprivation" and h[5] for h in hlog)),
+                     in_room_end=bool(ag.in_room), stone_end=int(p.inventory["stone"]), pick=bool(p.inventory["wood_pickaxe"] or p.inventory["stone_pickaxe"]))
+        ok = ok and p.health > 0 and (long or not dep)
     if fam in (5, 6):
         extra.update(got_wood=bool(ok), went_near_side=bool(first_dir == side) if first_dir is not None else None, wood=int(p.inventory["wood"]),
                      danger_first=ag.danger_log[0][0] if ag.danger_log else None, danger_max_first=ag.danger_log[0][1] if ag.danger_log else None, buffer_max=mem.b_max)
@@ -377,6 +440,8 @@ def resources():
         for S in stm["statements"]:
             if S["name"] in ("make_wood_pickaxe", "make_stone_pickaxe"):
                 S["conds"] = [c for c in S["conds"] if c["kind"] != "world"]
+    if STM:                                             # appended, so that every statement of cr4 keeps its place (support, kept conditions, clearing)
+        stm["statements"] = stm["statements"] + [S for S in torch.load(K.ROOT / "runs" / STM / f"statements_z_s{SEED}.pt", weights_only=False)["statements"] if S.get("delayed")]
     bank = torch.load(BANK, weights_only=False) if BANK else {}
     support = torch.load(sp, weights_only=False) if REVISE != "block" else None
     if DAMAGE:
@@ -386,14 +451,20 @@ def resources():
     head, tau, boil = A.load_head(K.ROOT / "runs" / "182" / f"head_b_s{SEED}.pt")
     rhead = A.load_rhead(K.ROOT / "runs" / "185" / f"rhead_s{SEED}.pt") if REGION in ("learned", "nodrift") else None
     hk, sclear, qbody = None, None, None
+    shel = json.load(open(K.ROOT / "runs" / "193" / "datacheck.json"))["truth" if oracle else f"s{SEED}"]["pair"] if SHELTER else None
     if QB == "on":
         q = torch.load(K.ROOT / "runs" / "188" / f"qbody_s{SEED}.pt", weights_only=False)
         qbody = dict(protos=q["protos"], short=q["risk"][30], long=q["risk"][150])
     if CLEAR:
-        sclear = json.load(open(K.ROOT / "runs" / "189" / "datacheck.json"))[f"s{SEED}"]["clear"]
+        sclear = next(i for i, S in enumerate(stm["statements"]) if S["action"] == 5) if oracle else \
+            json.load(open(K.ROOT / "runs" / "189" / "datacheck.json"))[f"s{SEED}"]["clear"]
     if S1:
         hk = [1.0] + json.load(open(K.ROOT / "runs" / "187" / (f"field_truth_s0.json" if oracle else f"field_z_s{SEED}.json")))["hazard_by_distance"]
-    return dict(haz_k=hk, sclear=sclear, qb=qbody, bank=bank, rhead=rhead, support=support, percept=A.Percept(SEED, oracle, list(C.items)), stm=stm, head=None if oracle else head, tau=0.6 if oracle else tau, boil=boil,
+    fcn, fct = None, None
+    if FC and FC != "clock":
+        fcn = torch.load(K.ROOT / "runs" / "195" / f"forecast_s{SEED}.pt", weights_only=False)[FC]
+        fct = fcn["theta"] if FCL == "modes" else json.load(open(K.ROOT / "runs" / "195" / f"levels_s{SEED}.json"))[f"{FC}_k8_quiet_{FCL}"]["level"]
+    return dict(fc=fcn, fc_theta=fct, shelter=shel, haz_k=hk, sclear=sclear, qb=qbody, bank=bank, rhead=rhead, support=support, percept=A.Percept(SEED, oracle, list(C.items)), stm=stm, head=None if oracle else head, tau=0.6 if oracle else tau, boil=boil,
                 d=20 if oracle else 64)
 
 
@@ -406,7 +477,7 @@ if __name__ == "__main__":
     cjobs = [(f, q) for f in FAMS if f in (8, 9) for q in range(NEP // CHAIN)]
     with get_context("fork").Pool(WORKERS) as pool:
         rows = pool.map(episode, jobs, chunksize=1) + [x for c in pool.map(chain, cjobs, chunksize=1) for x in c]
-    nm = f"{ARM}{'' if REVISE == 'block' else '_' + REVISE}{'_damaged' if DAMAGE else ''}{'_dw' if DW else ''}{'_' + RULE if RULE else ''}{'_' + REGION if REGION else ''}{'_th' + str(THETA) if THETA is not None else ''}{'_bank' if BANK else ''}{'_s1' + S1 + (f'_{TI:g}_{TR:g}_{LAM:g}' if S1 == 'on' or LAM else '') if S1 else ''}{'_ht' if HTRUTH else ''}{'_local' if '--local' in sys.argv else ''}{f'_{CLEAR}{KC}' if CLEAR else ''}{'_pain' if '--pain' in sys.argv else ''}{('_qb' + QB + (f'_{TB:g}_{TS:g}' if QB == 'on' else '')) if QB else ''}{'_ct' if CTRUTH else ''}{'_f' + '-'.join(map(str, FAMS)) if S1 else ''}{'_val' if VAL else ''}"
+    nm = f"{ARM}{'' if REVISE == 'block' else '_' + REVISE}{'_damaged' if DAMAGE else ''}{'_dw' if DW else ''}{'_' + RULE if RULE else ''}{'_' + REGION if REGION else ''}{'_th' + str(THETA) if THETA is not None else ''}{'_bank' if BANK else ''}{'_s1' + S1 + (f'_{TI:g}_{TR:g}_{LAM:g}' if S1 == 'on' or LAM else '') if S1 else ''}{'_ht' if HTRUTH else ''}{'_local' if '--local' in sys.argv else ''}{f'_{CLEAR}{KC}' if CLEAR else ''}{'_pain' if PAIN else ''}{('_qb' + QB + (f'_{TB:g}_{TS:g}' if QB == 'on' else '')) if QB else ''}{'_ct' if CTRUTH else ''}{'_stm' + STM if STM else ''}{'_st' if SLEEPT else ''}{'_urg' + URG if URG is not None else ''}{'_pre' if PRE else ''}{'_dp' if DPATH else ''}{f'_sh{SX}-{SR}-{SRB}-{SMULTI}-{SPAINS}' + ('_norest' if not SREST else '') + ('_notop' if '--no-stop' in sys.argv else '') + ('_lv2' if LEAVE2 else '') if SHELTER else ''}{f'_fc{FC}-{FCL}' + ('' if FILL else '_nofill') if FC else ''}{'_f' + '-'.join(map(str, FAMS)) if S1 else ''}{'_val' if VAL else ''}"
     for x in rows:
         if "bank" in x:
             torch.save(x.pop("bank"), OUT / f"bank_{x['fam']}_{nm}{TAG}_s{SEED}.pt")
@@ -448,7 +519,7 @@ if __name__ == "__main__":
                        interrupted=len(ii), resumed=float(np.mean([x["goal"] for x in ii])) if ii else None, flee_steps=float(np.mean([x["flee_steps"] for x in r])),
                        zombie_steps=float(np.mean([x["zombie_steps"] for x in r])), through_yard=float(np.mean([x["through_yard"] for x in r])),
                        no_zombie=int(sum(not x.get("zombie", True) for x in r)))
-        if f in (14, 15, 16, 17, 18):
+        if f in BODYF:
             ms = [x for x in r if any(e[2] == "start" for e in x["maint_log"])]
             fam.update(goal=float(np.mean([x["goal"] for x in r])), dead=float(np.mean([x["dead"] for x in r])), deprivation_losses=float(np.mean([x["deprivation_losses"] for x in r])),
                        other_losses=float(np.mean([x["other_losses"] for x in r])), health_end=float(np.mean([x["health_end"] for x in r])),
@@ -456,8 +527,35 @@ if __name__ == "__main__":
                        maintained=len(ms), resumed=float(np.mean([x["goal"] for x in ms])) if ms else None, maint_steps=float(np.mean([x["maint_steps"] for x in r])),
                        starts_by_slot={str(sl): int(sum(e[1] == sl and e[2] == "start" for x in r for e in x["maint_log"])) for sl in sorted({e[1] for x in r for e in x["maint_log"]})},
                        drinks=float(np.mean([x["drinks"] for x in r])), cows=float(np.mean([x["cows"] for x in r])), unlocked=float(np.mean([x["unlocked"] for x in r])),
+                       switches=float(np.mean([x["switches"] for x in r])), no_deprivation=float(np.mean([not x["deprivation_losses"] for x in r])),
                        vital_end={v: float(np.mean([x["vital_end"][v] for x in r])) for v in VIT.values()}, made_at=float(np.mean([x["made_at"] for x in r if x["made_at"]] or [0])))
-            if f in (15, 16):
+            dd = [x for x in r if x["dead"]]
+            fam.update(alive=float(np.mean([not x["dead"] for x in r])), died_at=float(np.mean([x["died_at"] for x in dd])) if dd else None,
+                       deaths_in_dark=int(sum(x["light_at_death"] < 0.5 for x in dd)), asleep=float(np.mean([x["asleep"] for x in r])), sleeps=float(np.mean([x["sleeps"] for x in r])),
+                       creature_hits=int(sum(h[3] == "creature" for x in r for h in x["hlog"])),
+                       creature_hits_dark=int(sum(h[3] == "creature" and h[1] < 0.5 for x in r for h in x["hlog"])),
+                       creature_hits_unwarned=int(sum(h[3] == "creature" and (h[2] or 0) < 0.5 for x in r for h in x["hlog"])),
+                       creature_hits_asleep=int(sum(h[3] == "creature" and h[4] is True for x in r for h in x["hlog"])),
+                       zombies_defeated=float(np.mean([x["zombies_defeated"] for x in r])))
+            cl = [x for x in r if any(e[1] == "closed" for e in x["sh_log"])]
+            fam.update(sheltered=len(cl), rooms_closed=int(sum(e[1] == "closed" for x in r for e in x["sh_log"])), rooms_left=int(sum(e[1] == "open" for x in r for e in x["sh_log"])),
+                       starts_threat=int(sum(e[1] == "start" and e[2] == "threat" for x in r for e in x["sh_log"])), starts_commit=int(sum(e[1] == "start" and e[2] == "commit" for x in r for e in x["sh_log"])),
+                       room_steps=float(np.mean([x["room_steps"] for x in r])), stuck_episodes=int(sum(x["stuck"] > 0 for x in r)), alive_sheltered=float(np.mean([not x["dead"] for x in cl])) if cl else None,
+                       sleeps_in_room=int(sum(x["sleep_in"] for x in r)), sleeps_outside=int(sum(x["sleep_out"] for x in r)),
+                       creature_hits_in_room=int(sum(h[3] == "creature" and len(h) > 5 and h[5] for x in r for h in x["hlog"])))
+            fh = [next((e[0] for e in x["g_log"] if e[1] == "high" and e[0] >= 60), None) for x in r]      # the first "high" from step 60, the first room closed after it
+            fc_ = [next((e[0] for e in x["sh_log"] if e[1] == "closed" and h is not None and e[0] >= h), None) for x, h in zip(r, fh)]
+            fam.update(first_high=float(np.mean([h for h in fh if h is not None])) if any(h is not None for h in fh) else None, never_high=int(sum(h is None for h in fh)),
+                       closed_after_high=int(sum(c is not None for c in fc_)), steps_high_to_closed=float(np.mean([c - h for c, h in zip(fc_, fh) if c is not None])) if any(c is not None for c in fc_) else None,
+                       closed_before_first_hit_after_high=int(sum(c is not None and not any(h_[3] == "creature" and hh <= h_[0] < c for h_ in x["hlog"]) for x, c, hh in zip(r, fc_, fh))),
+                       highs_before_60=int(sum(any(e[1] == "high" and e[0] < 60 for e in x["g_log"]) for x in r)), seeks=float(np.mean([x["seeks"] for x in r])),
+                       deprivation_losses_in_room=float(np.mean([x["dep_in_room"] for x in r])), wait_steps=float(np.mean([x["kinds"].get("wait", 0) + x["kinds"].get("m:wait", 0) for x in r])))
+            if f == 22:                                 # Crafter's score: the geometric mean over its 22 achievements of (1 + % of episodes that unlock it), less 1
+                pct = {a: 100 * float(np.mean([a in x["achievements"] for x in r])) for a in C.achievements}
+                fam.update(crafter_score=float(np.exp(np.mean([np.log(1 + v) for v in pct.values()])) - 1), unlocked_pct=pct, survived=float(np.mean([x["steps"] for x in r])),
+                           alive_at_end=float(np.mean([not x["dead"] for x in r])), success=float(np.mean([not x["dead"] for x in r])),
+                           effects_made=float(np.mean([len(x["effects_made"]) for x in r])), gave_up=float(np.mean([len(x["gave_up"]) for x in r])))
+            if f in (15, 16, 21, 23):
                 fam["by_vital"] = {v: float(np.mean([x["success"] for x in r if x["vital"] == v])) for v in sorted({x["vital"] for x in r})}
         if f in (8, 9):
             fam["by_position"] = [dict(success=float(np.mean([x["success"] for x in r if x["k"] == k])), steps_when_made=float(np.mean([x["steps"] for x in r if x["k"] == k and x["success"]] or [0])),

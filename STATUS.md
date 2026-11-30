@@ -1,38 +1,37 @@
 # Status
 
 Overwritten each session. At most 40 lines.
-- **Date:** 2026-11-29, `master`. Committed up to card 187 and the drafts of 188 and 189. **Uncommitted:** the cr3 adoption (ARCHITECTURE, `graph/model/cr3.md`),
-  the results of cards 188 and 189 with `tools/card188/`, `tools/card189/`, the changes to `tools/card184/agent.py`, `run.py` and `tools/card181/record.py`,
-  graph nodes, LESSONS and this file.
-- **World:** **Crafter** (the user, 2026-11-29); Craftium is the portability target. **Architecture:** **cr3** = cr2 + cards 186 and 187, adopted by the user
-  2026-11-29 ("adopt 186 and 187 as cr3"). **Rung 7**, Roadmap steps 4–8. Cards 181–189 were drafted by Gemini and run by Claude; each has an "as built" table.
-- **cr3 in one line:** a label-free tile encoder (181) → two tokens per cell with a learned belief that each is still there (182.1) → statements by contrast (183)
-  → backward chaining with a forward check (184) → statements revised over body and world conditions, kept across episodes (186) → sightings of moving tokens
-  (185) → a hazard field from the pain signal, a retreat that interrupts the plan, paths that pay for hazard (187). Run with `--cr3`.
-- **cr3, the two cards run together for the first time** (`runs/cr3/`, three seeds): table 100%; wood pickaxe 96, 96, 100%; stone pickaxe `92, 96, 96%`
-  (cr2 96%: one world lower in seed 0); wood pickaxe unhurt with a zombie chasing 84, 80, 82% (cr2 32%); wood past a zombie's yard 98, 98, 96% (cr2 12%).
-- **[Card 188](experiments/188-homeostatic-survival-and-goal-reweighing/card.md): pass (3 of 3) on families pinned at the gate, keep.** A scorer fitted on the
-  pain signal names the body tokens that come before pain nothing nearby explains; "this slot shows a safe token" goes to the planner before the goal.
-  - Held-out AUROC `0.88, 0.88, 0.87` (bar 0.85); it puts empty food, energy and drink highest with no item named.
-  - 400 daytime steps, stone pickaxe made and alive: `94, 94, 94%` (cr3 0%; upper bound 94%). Food or drink starting at 2, 120 steps: `86, 90, 94%` (cr3 0%).
-  - **The draft's long family, unmodified Crafter, is failed by every arm** (agent 2, 2, 0%; upper bound 2, 0, 0%): night, and no learned statement
-    restores energy. The judged family holds full daylight and energy. Recorded play held too few empty vitals; a supplementary set was recorded.
-- **[Card 189](experiments/189-ending-a-chase-by-clearing-spoilers/card.md): fail (2 of 3), keep.** System 1 retreats first and fires the learned statement
-  that removes a flagged token in front (found with no class or combat rule) after 30 steps of retreat, when cornered, or once hurt.
-  - Where no zombie is ever removed, stone pickaxe made alive: `60, 70, 70%` (cr3 38, 48, 58%; upper bound 64, 70, 74%). **The miss:** the bar is 80%, above
-    the upper bound. Each zombie cleared costs a hit of 2 of 9 health.
-  - Daytime evasion unchanged (unhurt 84, 78, 80% against 84, 80, 82%); cr3's other families identical. The drafted family was too easy for retreat alone
-    (81%), so the judged family was changed at the gate.
-- **Neither card changed `arch_version`.** Their code is behind flags: `--qb on --tb 0.05 --ts 0.17` (188) and `--clear approach --pain --kc 30` (189).
-- **Open problems, in the order they now limit the agent:** (1) **night**: tokens written in the dark are noise, and no arm survives 400 unmodified steps;
-  (2) **sleep**: a statement whose effect comes many steps after its action is not learned, so energy cannot be restored; (3) what a fight costs: no sword is
-  wanted, health is not a condition; (4) a kept condition is never removed; (5) thresholds set by hand (hazard, retreat limit, body risk), and validation
-  worlds overstated two of them; (6) "stone in front" and "free ground in front" cannot be suspected from learned tokens.
-- **Next decision (the user's):** adopt cards 188 and 189 together as cr4? Then the next card: surviving a night (reading tokens in the dark), or a statement
-  for sleep (an effect that arrives late).
-- **Declared in this series:** the pose with facing; "asleep"; which token is which body slot; a pain signal (spoiler query, hazard kernel, body scorer);
-  walking on the true map.
-- **This Crafter install differs from the published rules:** table 2 wood, furnace 4 stone, a felled tree becomes grass, distances are Manhattan.
-- **Setup.** Crafter, `graph.py`, `index.py`: `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python`. Capped runs:
-  `bash tools/card181/run.sh <seconds> python tools/card18N/<script>.py` (8 GB of RAM, half the GPU; every run in the series under 3 minutes; `qbody.py`
-  needs `MEMMAX=12G`). `graph.py` and `index.py` need `bin/prun` in front. Result files carry every flag and family in their names.
+- **Date:** 2026-11-30, `master`. Committed up to `cc587a6` (cr3, the results of cards 188 and 189). **Uncommitted:** the cr4 and cr5 adoptions
+  (ARCHITECTURE, `graph/model/cr4.md`, `cr5.md`, `--cr4`, `--cr5`), cards 190–195 with `tools/card190–195/`, changes to `tools/card183/learn.py`,
+  `tools/card184/agent.py` and `run.py`, graph nodes, LESSONS and this file.
+- **World:** **Crafter**; Craftium is the portability target. **Architecture:** **cr5** = cr4 + card 191, adopted by the user 2026-11-30 ("adopt 191
+  as cr5"). **Rung 7**, Roadmap steps 4–8. Cards 181–195 were drafted by Gemini (195 rewritten by Claude) and run by Claude; each has an "as built" table.
+- **cr5 in one line:** cr4 + statements whose effect arrives late: a try ends when the agent has control again, which finds "sleep moves energy to
+  full" with no label; cr4's planner and body maintenance use it unchanged. Run with `--cr5` (= cr4's flags and `--stm 191`).
+- **cr5's numbers** (three seeds, 50 episodes, `runs/191/`): alive with the stone pickaxe after 600 daytime steps, every vital running: 86, 86, 88%
+  (cr4 0%); cr4's ten families unchanged (stone pickaxe 92, 96, 96%; 400 daytime steps 92, 92, 94%; pursuers never removed 60, 70, 70%).
+- **[Card 195](experiments/195-hazard-forecast-and-proactive-shelter/card.md) (a forecast of hazard; fill up and close in ahead): no-go at its gate; decision revise.**
+  - The forecast is learned with no label from pooled encoder tokens: AUROC `0.851, 0.864, 0.879` (true daylight 0.840, 0.847, 0.866).
+  - Gate (16 worlds): upper bound 9 and 5 of 16 (asked 8 and 6); agent 4 of 16 on the night family against cr5's 2 (asked 4 over). Then measured on 50 episodes,
+    three seeds: night with energy held `26, 26, 32%` (cr5 12, 4, 4%; upper bound with the clock 42%); unmodified 400 steps `12, 20, 26%` (cr5 2, 0, 0%;
+    upper bound 30%); 600 daytime steps 68, 74, 78% (cr5 86, 86, 88%).
+  - What limits it: no room is closed in 4 of 10 nights (no place known); no lead (even true daylight reads high only after dusk begins); by day the
+    forecast reads high in 6–14% of frames and a room closed for nothing costs food and drink. Behind `--fc toklag --fc-level p95`.
+- **[Card 194](experiments/194-multi-vital-urgency-switching/card.md) (which body slot first): fail (1 of 3); keep, not adopted.** Slots ordered by 30-step risk, and the
+  slots a sleep lowers made safe before it (added at the gate; the order alone loses 11 points). Energy starting at 2: `78, 84, 66%` (cr5 64, 84, 50%; upper
+  bound 78%); two vitals low: `68, 64, 62%` (cr5 60, 64, 26%; upper bound 64%); 600 daytime steps no better. Behind `--urg 0.02 --pre`.
+- **[Card 193](experiments/193-path-hazard-and-barrier-shelter/card.md) (a room the agent closes itself into): stopped at its gate.** Place stone and collect stone are
+  found with no label as the statements that close and open a cell. Inside a closed room creatures hit the agent 6 times in 7,510 steps. Reacting to a
+  threat with it does not carry a night (2 of 16 with and without). Its room code is what card 195 runs on. Behind `--c193`.
+- **Earlier this series:** card 190 (an encoder for the night) stopped at its gate: night is lost by what the agent does, not what it sees. Card 192
+  (unmodified Crafter) is the standing measure: Crafter score 9.9, 12.0, 11.8% with no goal given (ceiling 14.3% from recorded play), dead at about step 225.
+- **Open problems, in the order they now limit the agent:** (1) **a place for a room wherever the agent is** (it needs stone two cells deep that it
+  has seen); (2) **the body through a night**: nothing restores food or drink inside, and slots are filled only once in danger; (3) **a false alarm
+  has no cost** in the agent's choice to close in; (4) body thresholds set by hand (drink started at 1 or 0); (5) nine achievements have no statement;
+  (6) night perception gaps (card 190); (7) no sword is wanted before a fight; a kept condition is never removed.
+- **Next decision (the user's):** go-ahead to draft card 195's revision: a room on open ground from carried stone (or places learned from recorded
+  play), with closing in weighed against its cost. And: card 194 into a version, or kept?
+- **Declared:** the pose with facing; "asleep" (also the end of a try); which body slot is which; a pain signal; the true map for walking.
+  **This Crafter install differs from the published rules:** table 2 wood, furnace 4 stone, a felled tree becomes grass, distances are Manhattan.
+- **Setup.** Crafter, `graph.py`, `index.py`: `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python` (`bin/prun` in front for the last two).
+  Capped runs: `bash tools/card181/run.sh <seconds> python tools/card18N/<script>.py`; `CPUQ`, `MEMMAX`, `GPU_FRAC` set the caps (agent runs: 6 cores, 7 GB, no GPU, under 70 s).

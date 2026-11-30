@@ -14,8 +14,10 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   0.018% of transitions; card 143 had 2 frames of the cube in the drawer;
   card 183's script never faced stone without a pickaxe (0 failed tries
   in 1,081); a script that keeps itself fed recorded 13 losses to an
-  empty vital, none to thirst (188: record the neglect on purpose).
-  *Evidence:* old:gamma; cards 001, 143, 183, 188.
+  empty vital, none to thirst (188: record the neglect on purpose); it
+  did 9 of Crafter's 22 achievements under 30 times, so no statement
+  exists for them and the score cannot pass 14.3% (192, bar 15%).
+  *Evidence:* old:gamma; cards 001, 143, 183, 188, 192.
 - **Measure the upper bound and the trivial baseline in the test world,
   under the scoring rule itself.** 100% was taken as the bound where
   knowing the key gives 94% (072); random answers scored F1 0.33 on dense
@@ -24,8 +26,10 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   problems only if the generator has its own random stream (170, 171).
   Pairs chosen by truth hide the one-variable changes that sort variables
   onto coordinates (172, 173). Run the upper bound on the drafted family
-  first (188: 0 of 16 through a night); 16 worlds do not fix a level
-  (189: 19% and 88% read 48% and 69% on 50, under a bar of 80%).
+  first (188: 0 of 16 through a night; 190: with perception solved it
+  scores as the baseline, so the encoder was not retrained); 16 worlds do
+  not fix a level (189: 19% and 88% read 48% and 69% on 50; 195: 7 of 16
+  on validation worlds, 1 of 16 on test, 19% on 150).
 - **Check that a test's hazard or contrast bites before building on it.**
   A penned skeleton hurt 0 of 16 oracle runs; a zombie chases from beyond
   view; a memoryless agent found a table 56% of the time by wandering.
@@ -38,9 +42,8 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   the cue counterfactually.** Actions alone were right on 95–98.5% of
   locked pulls. *Evidence:* cards 114, 114.1.
 - **Score against the simulator, never against the model's own codes**
-  (052: 40 of 40 against 0 of 40), and check offline gains in live
-  behaviour. Split a calibration test by what the input shows, never by
-  the outcome (110).
+  (052: 40 of 40 against 0 of 40); check offline gains live; split a
+  calibration test by what the input shows, never by the outcome (110).
 - **Verify that held-out cases are held out, and report each case apart**
   (PHWM's first held run left 98% of queries in support; card 027).
 - **Check a truth label's timing against the sensor.** 24% of lock flips
@@ -55,16 +58,9 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 
 ## Reading objects from frozen features (OGBench)
 
-- **A position read by soft arg-max over patches needs a per-patch
-  correction; bound it and let a low-order map do the placing.** Free
-  offset 3.32 cm where never labelled, map plus a bounded shift 1.21. Fit
-  in stages. *Evidence:* cards 128, 141, 142, 144.
-- **Where the hand let go is as good a label as where it closed,** if the
-  object was in the hand (1.7 cm against 27.7). *Evidence:* cards 129, 143.
-- **Places joined by remembered moves both ways are one variable, but
-  merge only what the group shares** (task 2: 96% → 54% when merged).
-  Decide by recall, not a threshold on raw distance (77% → 93%).
-  *Evidence:* cards 127, 129.1, 130.
+- **A position read by soft arg-max over patches needs a bounded
+  per-patch correction over a low-order map** (3.32 cm → 1.21; 128–144).
+  Places joined by remembered moves both ways are one variable (127–130).
 - **A frozen ViT loses where a change is with depth** (F1 0.63 on block 2,
   0.30 on block 12), and slots trained to reconstruct keep the background:
   the loss weights by area, not consequence. *Evidence:* cards 116.1, 119, 145.
@@ -80,16 +76,13 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **In one fixed world a lookup table and a general rule fit equally
   well; only the task distribution or the model's form can prefer the
   rule.** PHWM's tier rule stayed at 0.16–0.23 until new fillers per task
-  made it the only solution (0.98). *Evidence:* phwm §5.4–5.5; cards
-  069, 070, 102.1, 105.6.
+  made it the only solution (0.98). *Evidence:* phwm §5.4; 069, 070, 102.1.
 - **"No loss in this world" narrows the model into the world's shape.**
   Version 27's planner ended with five hand-written condition forms that
   do not cover Crafter. *Evidence:* cards 087, 095.3, 095.4.
 - **Nothing in a reconstruction or effect objective lines an attribute up
   across kinds** (hue: R² 0.96–0.99 within a kind, 33–53 of 66 pairs
   across). *Evidence:* cards 031, 032, 070, 088–090.
-- **Trust a learned distance only within the reach its input shows**
-  (097.1); novelty depends on the action (034–037).
 
 ## Conditions and acting
 
@@ -138,14 +131,25 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   costs matters more than where the hazard is: each zombie cleared costs
   a hit, and striking back only once hurt gave 14 of the 19 points.
   Settings picked on validation did not hold (94–96% read 82%).
-  *Evidence:* cards 187, 189.
+  Neither lasts a night in the open, even with true perception (2 of
+  16). A room closed with learned statements keeps creatures out, and
+  the agent is hit while it builds, starves inside, or knows no place
+  (4 nights in 10). A forecast of hazard from the tokens is as good as
+  daylight allows and gives no lead; acting on it: 7 → 28% of nights,
+  13 points lost by day. *Evidence:* cards 187, 189, 190, 193, 195.
 - **A need is a body token that comes before pain nothing nearby
   explains; hand "this slot shows a safe token" to the planner already
   in place.** Fit every slot together at two horizons: danger soon
   starts it, safe for long stops it. 400 daytime steps survived with
-  the goal made, 0 → 94%. A slot no statement changes cannot be wanted:
-  energy rises 11 steps after sleeping, and one-step contrast learns no
-  statement for it. *Evidence:* card 188.
+  the goal made, 0 → 94%. One slot at a time loses health when two come
+  due (66%); the most urgent first, with the slots a sleep lowers made
+  safe before it, reaches the upper bound (76%). The risk says how often
+  pain followed, not how soon. *Evidence:* cards 188, 191, 194.
+- **An effect that arrives late is found by ending the try when control
+  is back**; a slow drift is told from an effect by stretches of play of
+  the same length without the action. Sleep: energy at waking predicted
+  for every held-out sleep, 600 daytime steps survived 0 → 87%. It needs
+  a declared "no control" signal. *Evidence:* card 191.
 - **Edges that prediction needs are not the edges an imagined action
   needs.** A head that sums every slot's message lets a part that cannot
   matter move a prediction; leaving a slot out fails when one slot shows
@@ -200,8 +204,7 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 
 - **Recall needs a space where shared properties are near and new things
   far, and crisp identity at a second level, mixed with it.** A failed
-  try rules out its situation, not the object. *Evidence:* cards 033,
-  042–047, 091.
+  try rules out its situation, not the object. *Evidence:* 033, 042–047, 091.
 - **One flat key over everything reads memory badly; compare the touched
   object's own record first** (57.9% → 90.3% and 95.3%). Store "nothing
   happened" as an event; do not empty a record when the episode ends.
@@ -219,7 +222,9 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   profile before a long run, wait on a file a run writes (074.2, 092, 105.1).
 - **A script that resets its arguments loses flags read later** (three
   times in cards 182–188: read every flag at the top). Put every flag and
-  family in a result's file name (three overwrites in cards 185–187), and
-  check an ablation does something (188's first ran no maintenance). GPU
+  family in a result's file name (four overwrites in cards 185–193), and
+  check an ablation does something (188's first ran no maintenance), and
+  write a family's success test in the card's own words before the gate
+  (191 reused another family's, stricter, and failed on it). GPU
   fits are not repeatable to the last digit, and Crafter is not repeatable
   from its seed until creatures are ordered by position (card 186).

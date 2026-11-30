@@ -21,6 +21,7 @@ import torch.nn.functional as F
 arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sys.argv[i] == k), d)
 SEED, TOK, DATA, SHOTS = int(arg("--seed", 0)), arg("--tokens", "z"), arg("--data", "full"), int(arg("--shots", 0))
 QUIET = "--quiet" in sys.argv
+BRACKET, OUTD = "--bracket" in sys.argv, arg("--out", "183")      # card 191: a try ends when the agent has control again
 
 import mem as M                                         # noqa: E402
 from mem import K                                       # noqa: E402
@@ -28,7 +29,8 @@ from crafter import constants as C                      # noqa: E402
 
 t0 = time.time()
 dev = "cuda"
-torch.cuda.set_per_process_memory_fraction(0.5)
+import os                                               # noqa: E402
+torch.cuda.set_per_process_memory_fraction(float(os.environ.get("GPU_FRAC", 0.5)))
 torch.manual_seed(SEED)
 rng = np.random.default_rng(SEED)
 ITEMS, ACH = list(C.items), list(C.achievements)
@@ -70,8 +72,22 @@ def table(D, Zw, Zb, tau):
     stay = np.r_[(D["pos"][1:] == D["pos"][:-1]).all(1), False] & nxt
     f0 = Zw[np.arange(n), front]
     f1 = np.concatenate([Zw[1:][np.arange(n - 1), front[:-1]], f0[-1:]])
-    return dict(n=n, ok=nxt & ~D["sleep"], act=D["act"].astype(int), front=front, ep=D["ep"],
-                fch=stay & (np.linalg.norm(f1 - f0, axis=-1) > tau), f0=f0, f1=f1, Zw=Zw, Zb=Zb)
+    T = dict(n=n, ok=nxt & ~D["sleep"], act=D["act"].astype(int), front=front, ep=D["ep"],
+             fch=stay & (np.linalg.norm(f1 - f0, axis=-1) > tau), f0=f0, f1=f1, Zw=Zw, Zb=Zb)
+    T["end"], T["awake"] = ends(D), ~D["sleep"]
+    if BRACKET:                                         # a try whose action leaves the agent without control ends when control is back
+        T["ok"] = ~D["sleep"] & (T["end"] < n) & (D["ep"][np.minimum(T["end"], n - 1)] == D["ep"])
+    return T
+
+
+def ends(D):
+    """Card 191. Where a try ends: the next step, or, when the agent is asleep at the next step (declared "asleep":
+    it has no control), the first step it is awake again. n where there is none."""
+    n = len(D["ep"])
+    if not BRACKET:
+        return np.arange(n) + 1
+    first_awake = np.minimum.accumulate(np.where(~D["sleep"], np.arange(n), n)[::-1])[::-1]
+    return np.r_[first_awake[1:], n]
 
 
 def body_states(Zb):
@@ -106,11 +122,13 @@ def find_effects(T, tau):
     S, protos = body_states(T["Zb"])
     T["protos"] = protos
     ok, n = T["ok"], T["n"]
+    end = np.minimum(T["end"], n - 1)
+    held = ok & (T["end"] - np.arange(n) > 1)           # tries that ran over more than one step (none without --bracket)
     step, key = [], []
     for k in range(S.shape[1]):
-        ch = np.flatnonzero(ok & np.r_[S[1:, k] != S[:-1, k], False])
-        step.append(ch); key += [("b", k, int(a), int(b)) for a, b in zip(S[ch, k], S[ch + 1, k])]
-    ch = np.flatnonzero(ok & T["fch"])
+        ch = np.flatnonzero(ok & (S[end, k] != S[:, k]))
+        step.append(ch); key += [("b", k, int(a), int(b)) for a, b in zip(S[ch, k], S[end[ch], k])]
+    ch = np.flatnonzero(ok & T["fch"] & ~held)          # the front cell is compared one step on only
     kinds = leader(np.concatenate([T["f0"][ch], T["f1"][ch]]), tau)
     step.append(ch); key += [("f", 0, int(a), int(b)) for a, b in zip(kinds[:len(ch)], kinds[len(ch):])]
     step = np.concatenate(step)
@@ -126,6 +144,9 @@ def find_effects(T, tau):
         ina = ma[step]
         na, no = np.bincount(tid[ina], minlength=len(types)), np.bincount(tid[~ina], minlength=len(types))
         lifted = np.flatnonzero((na >= 3) & (na / Na >= 5 * (no + 1) / No))
+        delayed = bool((ma & held).any())
+        if delayed:                                     # card 191: the same test against stretches of the same length without the action
+            lifted = lifted_over_time(T, S, a, ma, na, names)
         lifted = [u for u in lifted if names[u][0] == "b" or (names[u][2] >= 0 and names[u][3] >= 0)]
         sets = {u: set(step[ina & (tid == u)].tolist()) for u in lifted}
         par = {u: u for u in lifted}
@@ -162,8 +183,30 @@ def find_effects(T, tau):
                 if any(names[u][0] == "f" for u in g) and (succ & T["fch"]).any():
                     fa = T["f1"][succ & T["fch"]].mean(0)
                     fa = fa / max(np.linalg.norm(fa), 1e-9) if fa.shape[-1] == 64 else fa
-                out.append(dict(action=a, succ=succ, slots=slots, front=any(names[u][0] == "f" for u in g), transitions=len(g), body=body, front_after=fa))
+                out.append(dict(action=a, succ=succ, slots=slots, front=any(names[u][0] == "f" for u in g), transitions=len(g), body=body, front_after=fa,
+                                delayed=delayed))
     return out
+
+
+def lifted_over_time(T, S, a, ma, na, names):
+    """Card 191. An action whose tries run over several steps: a body token's change counts as its effect when the
+    tries make it at least five times as often as stretches of recorded play of the same length do, in which the agent
+    had control throughout and did not take the action. (For tries of one step this is card 183's test.)"""
+    n, ep, Na = T["n"], T["ep"], int(ma.sum())
+    L = (T["end"] - np.arange(n))[ma]
+    lens, cnt = np.unique(L, return_counts=True)
+    cand = [u for u in np.flatnonzero(na >= 3) if names[u][0] == "b"]
+    bad = np.r_[0, np.cumsum(~T["awake"] | (T["act"] == a))]         # steps without control, or with the action
+    base = np.zeros(len(cand))
+    for l, c in zip(lens, cnt):
+        t = np.arange(n - l)
+        valid = (ep[t] == ep[t + l]) & (bad[t + l + 1] - bad[t] == 0)
+        No = max(int(valid.sum()), 1)
+        for j, u in enumerate(cand):
+            _, k, x, y = names[u]
+            base[j] += c / Na * (int((valid & (S[t, k] == x) & (S[t + l, k] == y)).sum()) + 1) / No
+    T.setdefault("lift", {})[a] = [(names[u], int(na[u]), float(na[u] / Na), float(b)) for u, b in zip(cand, base)]
+    return np.array([u for u, b in zip(cand, base) if na[u] / Na >= 5 * b], int)
 
 
 def feats(T, cand, idx):
@@ -274,6 +317,10 @@ def truth(D):
     gain = np.zeros((n, len(ACH)), bool)
     gain[:-1] = D["ach"][1:] > D["ach"][:-1]
     gain &= nxt[:, None]
+    if BRACKET:                                         # over the try: an achievement gained by the step control is back
+        e = ends(D)
+        okb = (e < n) & (D["ep"][np.minimum(e, n - 1)] == D["ep"])
+        gain = (D["ach"][np.minimum(e, n - 1)] > D["ach"]) & okb[:, None]
     fr, fc = 3 + D["face"][:, 1], 4 + D["face"][:, 0]
     fmat, fobj = D["mat"][np.arange(n), fr, fc], D["obj"][np.arange(n), fr, fc]
     near = D["mat"][:, 2:5, 3:6].reshape(n, 9)
@@ -299,6 +346,8 @@ def truth(D):
     R["eat_cow"] = dict(action=5, conds={"front is cow": ("world", fobj == 2, [K.ID["cow"]])})
     R["defeat_zombie"] = dict(action=5, conds={"front is zombie": ("world", fobj == 3, [K.ID["zombie"]])})
     R["defeat_skeleton"] = dict(action=5, conds={"front is skeleton": ("world", fobj == 4, [K.ID["skeleton"]])})
+    if BRACKET:
+        R["wake_up"] = dict(action=6, conds={"energy is not full": ("body", inv["energy"] < 9, ITEMS.index("energy"))})
     return R, gain
 
 
@@ -348,7 +397,7 @@ export = []
 
 
 def pack(e, name, conds, reliab):
-    return dict(name=name, action=int(e["action"]), reliability=reliab, n=int(e["succ"].sum()), body=e["body"], front_after=e["front_after"],
+    return dict(name=name, action=int(e["action"]), reliability=reliab, n=int(e["succ"].sum()), body=e["body"], front_after=e["front_after"], delayed=e.get("delayed", False),
                 conds=[dict(kind=c["cand"][0], where=c["cand"][1], w=c["w"].cpu().numpy(), b=c["b"], thr=c["thr"]) for c in conds])
 
 
@@ -408,7 +457,20 @@ for e in effects:
             row["memory_auroc"] = auroc(s, np.isin(mem_tok[1], tc[k_best][2]))
         rows.append(row)
     ba = agree(pred, out_true)
-    st = dict(action=ACTS[a], overlap_with_interaction=float(best), learning=dict(tries=int(tries.sum()), successes=int((tries & succ).sum())),
+    eff = None
+    if e.get("delayed"):                                # the token each changed slot shows when control is back, predicted from the token at the action
+        e_te = np.minimum(Tte["end"][idx], Tte["n"] - 1)
+        eff = {}
+        for k, bef, aft in e["body"]:
+            d0 = np.linalg.norm(Tte["Zb"][idx, k][:, None] - bef[None], axis=-1)
+            hit = d0.min(1) < 0.02
+            pr = aft[d0.argmin(1)]
+            right = np.linalg.norm(pr - Tte["Zb"][e_te, k], axis=-1) < 0.02
+            lens = e_te - idx
+            eff[ITEMS[k] if k < 16 else str(k)] = dict(tries=int(len(idx)), token_seen_before=float(hit.mean()), token_after_predicted=float((hit & right).mean()),
+                                                      slot_changed=float((np.linalg.norm(Tte["Zb"][e_te, k] - Tte["Zb"][idx, k], axis=-1) >= 0.02).mean()),
+                                                      steps=dict(mean=float(lens.mean()), max=int(lens.max())))
+    st = dict(delayed=bool(e.get("delayed")), effect_on_test=eff, lift=[(str(u), n_, round(r, 4), round(b, 5)) for u, n_, r, b in Ttr.get("lift", {}).get(a, [])] if e.get("delayed") else None, action=ACTS[a], overlap_with_interaction=float(best), learning=dict(tries=int(tries.sum()), successes=int((tries & succ).sum())),
               test=dict(tries=int(len(idx)), successes=int(out_true.sum())), conditions=rows, reliability=reliab,
               truth_conditions=list(tc), testable_truth=list(testable), contrast_in_learning=contrast, recovered=sorted(got), predicts_outcome_balanced=ba,
               unexplained_failures=left_open,
@@ -466,5 +528,5 @@ res["peak_gpu_gb"] = torch.cuda.max_memory_allocated() / 1e9
 print(f"{res['seconds']:.0f} s, peak RAM {res['peak_ram_gb']:.2f} GB, peak GPU {res['peak_gpu_gb']:.2f} GB")
 if not SHOTS and DATA == "full":                         # card 184 reads these
     torch.save(dict(statements=export, spoiler=spoil, tau=tau, protos=[np.stack(list(p.values())) for p in Ttr["protos"]]),
-               K.ROOT / "runs" / "183" / f"statements_{TOK}_s{SEED}.pt")
-json.dump(res, open(K.ROOT / "runs" / "183" / f"learn_{TOK}_{DATA}{f'_shots{SHOTS}' if SHOTS else ''}_s{SEED}.json", "w"), indent=1)
+               K.ROOT / "runs" / OUTD / f"statements_{TOK}_s{SEED}.pt")
+json.dump(res, open(K.ROOT / "runs" / OUTD / f"learn_{TOK}_{DATA}{f'_shots{SHOTS}' if SHOTS else ''}_s{SEED}.json", "w"), indent=1)

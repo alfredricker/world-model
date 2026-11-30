@@ -1,0 +1,358 @@
+{
+ "card": "190",
+ "verdict": "fail",
+ "decision": "stop",
+ "note": "stopped at the feasibility gate; the encoder was not retrained and no criterion was run",
+ "criteria": {
+  "night_perception_and_memory": "not run",
+  "surviving_nightfall_8a": "cannot be passed: upper bound 2 of 16 (12.5%), cr4 2 of 16 (12.5%), bar 70%",
+  "no_regression": "not run"
+ },
+ "datacheck": {
+  "seed": 0,
+  "file": "runs/190/datacheck_b.json",
+  "dark_cut_mean_pixel": 64.79613432674657,
+  "mean_daylight_of_dark_frames": 0.5703845024108887,
+  "flagged_by_spoiler_query": {
+   "zombie": {
+    "bright": {
+     "n": 4638,
+     "flagged": 0.9557999137559293
+    },
+    "dark": {
+     "n": 1609,
+     "flagged": 0.8440024860161591
+    },
+    "night": {
+     "n": 2086,
+     "flagged": 0.7871524448705657,
+     "noise 0-0.3": [
+      0.8742714404662781,
+      1201
+     ],
+     "noise 0.3-0.55": [
+      0.8452950558213717,
+      627
+     ],
+     "noise 0.55-0.7": [
+      0.3389830508474576,
+      177
+     ],
+     "noise 0.7-1.01": [
+      0.024691358024691357,
+      81
+     ]
+    },
+    "deep_night": {
+     "n": 801,
+     "flagged": 0.7340823970037453,
+     "noise 0-0.3": [
+      0.9204152249134948,
+      289
+     ],
+     "noise 0.3-0.55": [
+      0.9572953736654805,
+      281
+     ],
+     "noise 0.55-0.7": [
+      0.34,
+      150
+     ],
+     "noise 0.7-1.01": [
+      0.024691358024691357,
+      81
+     ]
+    }
+   },
+   "skeleton": {
+    "bright": {
+     "n": 4564,
+     "flagged": 0.43120070113935144
+    },
+    "dark": {
+     "n": 822,
+     "flagged": 0.0170316301703163
+    },
+    "night": {
+     "n": 1122,
+     "flagged": 0.0053475935828877,
+     "noise 0-0.3": [
+      0.028985507246376812,
+      207
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      591
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      216
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      108
+     ]
+    },
+    "deep_night": {
+     "n": 388,
+     "flagged": 0.0,
+     "noise 0-0.3": [
+      0.0,
+      9
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      101
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      170
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      108
+     ]
+    }
+   },
+   "arrow": {
+    "bright": {
+     "n": 2382,
+     "flagged": 0.6905961376994123
+    },
+    "dark": {
+     "n": 511,
+     "flagged": 0.4207436399217221
+    },
+    "night": {
+     "n": 443,
+     "flagged": 0.0,
+     "noise 0-0.3": [
+      0.0,
+      225
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      166
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      32
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      20
+     ]
+    },
+    "deep_night": {
+     "n": 168,
+     "flagged": 0.0,
+     "noise 0-0.3": [
+      0.0,
+      36
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      84
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      28
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      20
+     ]
+    }
+   },
+   "cow": {
+    "bright": {
+     "n": 3003,
+     "flagged": 0.0
+    },
+    "dark": {
+     "n": 1322,
+     "flagged": 0.0
+    },
+    "night": {
+     "n": 394,
+     "flagged": 0.0,
+     "noise 0-0.3": [
+      0.0,
+      131
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      147
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      51
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      65
+     ]
+    },
+    "deep_night": {
+     "n": 138,
+     "flagged": 0.0,
+     "noise 0-0.3": [
+      0.0,
+      9
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      29
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      35
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      65
+     ]
+    }
+   },
+   "safe": {
+    "bright": {
+     "n": 620670,
+     "flagged": 0.0
+    },
+    "dark": {
+     "n": 208727,
+     "flagged": 2.874568215899237e-05
+    },
+    "night": {
+     "n": 109198,
+     "flagged": 5.4946061283173684e-05,
+     "noise 0-0.3": [
+      0.0001557187718979523,
+      38531
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      42862
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      16007
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      11798
+     ]
+    },
+    "deep_night": {
+     "n": 38180,
+     "flagged": 0.0001571503404924044,
+     "noise 0-0.3": [
+      0.0010449320794148381,
+      5742
+     ],
+     "noise 0.3-0.55": [
+      0.0,
+      9538
+     ],
+     "noise 0.55-0.7": [
+      0.0,
+      11102
+     ],
+     "noise 0.7-1.01": [
+      0.0,
+      11798
+     ]
+    }
+   }
+  }
+ },
+ "gate": {
+  "seed": 0,
+  "episodes": 16,
+  "family_8a": "family 19: 400 steps, night falls, energy held, food and drink running, goal a stone pickaxe",
+  "upper_bound": "--arm oracle --cr4: true classes and counts as tokens, true zombie positions in the hazard field and as strike target, true vital counts",
+  "arms": {
+   "cr4": {
+    "8a": {
+     "n": 16,
+     "success": 0.125,
+     "goal": 0.8125,
+     "dead": 0.875,
+     "death_by": {
+      "deprivation": 8,
+      "creature": 5,
+      "lava": 1
+     },
+     "deaths_in_dark": 14,
+     "died_at": 205.5,
+     "creature_hits": 62,
+     "creature_hits_dark": 52,
+     "creature_hits_unwarned": 11,
+     "zombies_defeated": 1.375,
+     "drinks": 1.5,
+     "cows": 0.3125
+    },
+    "6a_by_day": {
+     "n": 16,
+     "success": 0.8125,
+     "goal": 0.875,
+     "dead": 0.125,
+     "death_by": {
+      "deprivation": 1,
+      "creature": 1,
+      "lava": 0
+     },
+     "deaths_in_dark": 0,
+     "died_at": 201.0,
+     "creature_hits": 8,
+     "creature_hits_dark": 0,
+     "creature_hits_unwarned": 3,
+     "zombies_defeated": 0.0625,
+     "drinks": 10.625,
+     "cows": 1.6875
+    }
+   },
+   "upper_bound": {
+    "8a": {
+     "n": 16,
+     "success": 0.125,
+     "goal": 1.0,
+     "dead": 0.875,
+     "death_by": {
+      "deprivation": 0,
+      "creature": 14,
+      "lava": 0
+     },
+     "deaths_in_dark": 12,
+     "died_at": 216.42857142857142,
+     "creature_hits": 79,
+     "creature_hits_dark": 63,
+     "creature_hits_unwarned": 1,
+     "zombies_defeated": 2.375,
+     "drinks": 4.8125,
+     "cows": 0.3125
+    },
+    "6a_by_day": {
+     "n": 16,
+     "success": 1.0,
+     "goal": 1.0,
+     "dead": 0.0,
+     "death_by": {
+      "deprivation": 0,
+      "creature": 0,
+      "lava": 0
+     },
+     "deaths_in_dark": 0,
+     "died_at": null,
+     "creature_hits": 2,
+     "creature_hits_dark": 0,
+     "creature_hits_unwarned": 0,
+     "zombies_defeated": 0.0625,
+     "drinks": 11.9375,
+     "cows": 1.5625
+    }
+   }
+  },
+  "result": "no-go: condition 1 asks +25 points over a baseline of 84.4%; condition 2 asks 70% where the upper bound scores 12.5%"
+ }
+}

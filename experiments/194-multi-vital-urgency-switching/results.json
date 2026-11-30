@@ -1,0 +1,351 @@
+{
+ "card": "194",
+ "verdict": "fail",
+ "decision": "keep",
+ "note": "ordering body slots by 30-step risk, plus (added at the gate) making safe the slots a sleep changes before sleeping; at the upper bound on both families, 10 points over cr5 on strict 6c where 15 were asked, 600 daytime steps 3 points lower",
+ "criteria": {
+  "strict_6c": "fail: 78, 84, 66% (mean 76.0) against cr5 64, 84, 50% (66.0) and an upper bound of 78%; within 5 points of the upper bound in the mean, seed 2 twelve under (bar 10), 10.0 over cr5 (bar 15)",
+  "dual_vital_and_600_steps": "fail: 6d 68, 64, 62% (64.7) against cr5 60, 64, 26% (50.0) and an upper bound of 64%: restated bar met; 600 daytime steps 78, 90, 82% (83.3) against cr5 86, 86, 88% (86.7): not matched",
+  "no_regression": "pass: cr5's ten families as cr5 except 400 daytime steps 90, 94, 92% against 92, 92, 94%; planning 0.26 ms, worst 2.9 ms"
+ },
+ "criterion_change": "at the gate: the gains asked over cr5 (15 points on 6c, 20 on 6d) exceed the upper bound's on the gate worlds (6 and 19); the gate is judged on 'over cr5 and within 10 points of the upper bound', and the 6d part of criterion 2 on 'within 5 points of the upper bound and 10 over cr5'",
+ "revision": "at the gate: before a statement that takes control away fires, every other body slot its learned effect changes must show a safe token (--pre); ordering alone scored 8 of 16 on 6d against 10 of 16 for cr5",
+ "families": {
+  "21": "strict 6c: energy starts at 2, full daylight held, 300 steps, success = goal, alive, no health lost to any empty vital",
+  "23": "6d: food 2 and drink 1, or energy 2 and drink 2, in turn; full daylight held, 300 steps, stone pickaxe, success as 6c",
+  "20": "600 steps, full daylight held, every vital running, goal a stone pickaxe, success = goal and alive"
+ },
+ "main": {
+  "agent": {
+   "21": [
+    78,
+    84,
+    66
+   ],
+   "23": [
+    68,
+    64,
+    62
+   ],
+   "20": [
+    78,
+    90,
+    82
+   ]
+  },
+  "cr5": {
+   "21": [
+    64,
+    84,
+    50
+   ],
+   "23": [
+    60,
+    64,
+    26
+   ],
+   "20": [
+    86,
+    86,
+    88
+   ]
+  },
+  "order_alone_as_drafted": {
+   "21": [
+    78,
+    84,
+    66
+   ],
+   "23": [
+    50,
+    44,
+    22
+   ]
+  },
+  "upper_bound_one_arm": {
+   "21": 78,
+   "23": 64,
+   "20": 84
+  },
+  "cr5_families_agent": {
+   "1": [
+    100,
+    100,
+    100
+   ],
+   "2": [
+    94,
+    96,
+    98
+   ],
+   "3": [
+    100,
+    100,
+    100
+   ],
+   "5": [
+    100,
+    100,
+    100
+   ],
+   "6": [
+    100,
+    100,
+    100
+   ],
+   "10": [
+    84,
+    78,
+    80
+   ],
+   "11": [
+    98,
+    98,
+    96
+   ],
+   "13": [
+    60,
+    70,
+    70
+   ],
+   "18": [
+    90,
+    94,
+    92
+   ],
+   "15": [
+    86,
+    90,
+    94
+   ]
+  },
+  "switches_per_episode": {
+   "21": [
+    1.08,
+    0.52,
+    2.46
+   ],
+   "23": [
+    0.86,
+    0.42,
+    0.66
+   ],
+   "20": [
+    1.12,
+    0.5,
+    4.06
+   ]
+  },
+  "planning_ms": {
+   "mean": 0.26,
+   "worst": 2.9
+  }
+ },
+ "gate_seed0_16": {
+  "cr5": {
+   "21": 12,
+   "23": 10
+  },
+  "order_alone": {
+   "21": 14,
+   "23": 8
+  },
+  "order_and_safe_before_sleep": {
+   "21": 14,
+   "23": 12
+  },
+  "upper_bound_lock": {
+   "21": 13,
+   "23": 9
+  },
+  "upper_bound_order": {
+   "21": 13,
+   "23": 13
+  }
+ },
+ "validation_mean_of_3_seeds_16_worlds": {
+  "cr5": {
+   "21": 46,
+   "23": 46
+  },
+  "order_0": {
+   "21": 54,
+   "23": 48
+  },
+  "order_0_02": {
+   "21": 54,
+   "23": 48
+  },
+  "order_0_05": {
+   "21": 48,
+   "23": 50
+  },
+  "safe_before_sleep_alone": {
+   "21": 46,
+   "23": 60
+  },
+  "both": {
+   "21": 54,
+   "23": 65
+  }
+ },
+ "datacheck": {
+  "s0": {
+   "episodes": 50,
+   "lose_health_to_an_empty_vital": 16,
+   "first_loss": {
+    "asleep": 0,
+    "other_slot_restored_and_less_urgent": 9,
+    "other_slot_restored_and_more_urgent": 0,
+    "own_slot_restored": 7,
+    "nothing_restored": 0
+   },
+   "empty_vital_at_first_loss": {
+    "drink": 16
+   },
+   "risk30_by_count": {
+    "food": [
+     0.24,
+     0.094,
+     0.083,
+     0.053,
+     0.03,
+     0.038,
+     0.033,
+     0.028,
+     0.022,
+     0.026
+    ],
+    "drink": [
+     0.133,
+     0.056,
+     0.029,
+     0.025,
+     0.026,
+     0.023,
+     0.029,
+     0.036,
+     0.043,
+     0.041
+    ],
+    "energy": [
+     0.196,
+     0.196,
+     0.046,
+     0.052,
+     0.054,
+     0.047,
+     0.026,
+     0.016,
+     0.025,
+     0.03
+    ]
+   }
+  },
+  "s1": {
+   "episodes": 50,
+   "lose_health_to_an_empty_vital": 5,
+   "first_loss": {
+    "asleep": 0,
+    "other_slot_restored_and_less_urgent": 0,
+    "other_slot_restored_and_more_urgent": 0,
+    "own_slot_restored": 5,
+    "nothing_restored": 0
+   },
+   "empty_vital_at_first_loss": {
+    "drink": 4,
+    "food": 1
+   },
+   "risk30_by_count": {
+    "food": [
+     0.237,
+     0.091,
+     0.077,
+     0.047,
+     0.03,
+     0.037,
+     0.029,
+     0.028,
+     0.022,
+     0.025
+    ],
+    "drink": [
+     0.134,
+     0.057,
+     0.027,
+     0.024,
+     0.026,
+     0.022,
+     0.032,
+     0.032,
+     0.038,
+     0.038
+    ],
+    "energy": [
+     0.198,
+     0.198,
+     0.044,
+     0.069,
+     0.055,
+     0.041,
+     0.024,
+     0.015,
+     0.025,
+     0.028
+    ]
+   }
+  },
+  "s2": {
+   "episodes": 50,
+   "lose_health_to_an_empty_vital": 23,
+   "first_loss": {
+    "asleep": 0,
+    "other_slot_restored_and_less_urgent": 13,
+    "other_slot_restored_and_more_urgent": 0,
+    "own_slot_restored": 10,
+    "nothing_restored": 0
+   },
+   "empty_vital_at_first_loss": {
+    "drink": 23
+   },
+   "risk30_by_count": {
+    "food": [
+     0.244,
+     0.092,
+     0.076,
+     0.05,
+     0.032,
+     0.034,
+     0.027,
+     0.021,
+     0.022,
+     0.025
+    ],
+    "drink": [
+     0.117,
+     0.048,
+     0.026,
+     0.022,
+     0.022,
+     0.021,
+     0.028,
+     0.034,
+     0.036,
+     0.037
+    ],
+    "energy": [
+     0.191,
+     0.191,
+     0.042,
+     0.043,
+     0.045,
+     0.037,
+     0.025,
+     0.016,
+     0.023,
+     0.027
+    ]
+   }
+  }
+ }
+}
