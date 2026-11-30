@@ -1,0 +1,1033 @@
+{
+ "card": "187",
+ "verdict": "fail",
+ "settings": {
+  "theta_int": 0.5,
+  "theta_res": 0.15,
+  "lambda_h": 10,
+  "chosen_on": "validation worlds, three seeds: highest unhurt completion summed over 5a and 5b, ties to fewer steps"
+ },
+ "criteria": {
+  "interruption_and_resume": "fail: unhurt completion on 5a 84, 80, 82% (mean 82.0) against a bar of 85%; every seed at or over 80, 50 points over cr2, resumed after 97-100% of interruptions",
+  "path_aware_danger": "pass",
+  "no_regression_and_fast": "pass (stone pickaxe 96% in seed 2, where cr2 is also 96%, against a floor of 97% written before Crafter was made repeatable)"
+ },
+ "hazard_by_distance": {
+  "truth_s0": {
+   "seed": 0,
+   "tokens": "truth",
+   "region": "view",
+   "steps": 82821,
+   "hurt_steps": 1272,
+   "rate_by_distance": {
+    "1": [
+     13369,
+     0.0620839254992894
+    ],
+    "2": [
+     10377,
+     0.03873952009251229
+    ],
+    "3": [
+     4817,
+     0.005397550342536849
+    ],
+    "4": [
+     1620,
+     0.0024691358024691358
+    ],
+    "9": [
+     52638,
+     0.00018997682282761503
+    ]
+   },
+   "hazard_by_distance": [
+    1.0,
+    0.6228321846323731,
+    0.08413703812840866,
+    0.03682361569069324
+   ],
+   "hurt_with_flag_within_1": 0.6525157232704403,
+   "hurt_with_flag_within_2": 0.9685534591194969,
+   "flagged_class_adjacent_when_hurt": {
+    "zombie": 670,
+    "skeleton": 0,
+    "arrow": 292
+   }
+  },
+  "z_s0": {
+   "seed": 0,
+   "tokens": "z",
+   "region": "near2",
+   "steps": 82821,
+   "hurt_steps": 1272,
+   "rate_by_distance": {
+    "1": [
+     12298,
+     0.06334363311107497
+    ],
+    "2": [
+     9909,
+     0.04006458774851145
+    ],
+    "3": [
+     5652,
+     0.007254069355980184
+    ],
+    "4": [
+     2491,
+     0.004014452027298274
+    ],
+    "9": [
+     52471,
+     0.0008576165882106307
+    ]
+   },
+   "hazard_by_distance": [
+    1.0,
+    0.6274519219184752,
+    0.10236614723918301,
+    0.0505206702996105
+   ],
+   "hurt_with_flag_within_1": 0.6124213836477987,
+   "hurt_with_flag_within_2": 0.9245283018867925,
+   "flagged_class_adjacent_when_hurt": {
+    "zombie": 669,
+    "skeleton": 2,
+    "arrow": 221
+   }
+  },
+  "z_s1": {
+   "seed": 1,
+   "tokens": "z",
+   "region": "near2",
+   "steps": 82821,
+   "hurt_steps": 1272,
+   "rate_by_distance": {
+    "1": [
+     12820,
+     0.06170046801872075
+    ],
+    "2": [
+     9117,
+     0.0428869145552265
+    ],
+    "3": [
+     3918,
+     0.007401735579377233
+    ],
+    "4": [
+     1351,
+     0.0044411547002220575
+    ],
+    "9": [
+     55615,
+     0.0009889418322395038
+    ]
+   },
+   "hazard_by_distance": [
+    1.0,
+    0.6901156230909659,
+    0.10562728611763476,
+    0.05686256111201607
+   ],
+   "hurt_with_flag_within_1": 0.6218553459119497,
+   "hurt_with_flag_within_2": 0.9292452830188679,
+   "flagged_class_adjacent_when_hurt": {
+    "zombie": 668,
+    "skeleton": 0,
+    "arrow": 241
+   }
+  },
+  "z_s2": {
+   "seed": 2,
+   "tokens": "z",
+   "region": "near2",
+   "steps": 82821,
+   "hurt_steps": 1272,
+   "rate_by_distance": {
+    "1": [
+     13809,
+     0.05872981388949236
+    ],
+    "2": [
+     9051,
+     0.04121091592089272
+    ],
+    "3": [
+     3772,
+     0.007423117709437964
+    ],
+    "4": [
+     1252,
+     0.0023961661341853034
+    ],
+    "9": [
+     54937,
+     0.0010375521051386133
+    ]
+   },
+   "hazard_by_distance": [
+    1.0,
+    0.6963388602429381,
+    0.11068322521602245,
+    0.023549328575901817
+   ],
+   "hurt_with_flag_within_1": 0.6375786163522013,
+   "hurt_with_flag_within_2": 0.9308176100628931,
+   "flagged_class_adjacent_when_hurt": {
+    "zombie": 656,
+    "skeleton": 0,
+    "arrow": 235
+   }
+  }
+ },
+ "seeds": {
+  "0": {
+   "cr2": {
+    "10": {
+     "success": 0.32,
+     "steps": 21.76,
+     "goal": 0.92,
+     "hurt": 0.68,
+     "dead": 0.1,
+     "goal_alive": 0.9,
+     "hits": 1.58,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 17.22,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.12,
+     "steps": 19.24,
+     "goal": 1.0,
+     "hurt": 0.88,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 1.22,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 1.0
+    }
+   },
+   "agent": {
+    "10": {
+     "success": 0.84,
+     "steps": 36.24,
+     "goal": 1.0,
+     "hurt": 0.16,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.3,
+     "interrupted": 35,
+     "resumed": 1.0,
+     "flee_steps": 12.6,
+     "zombie_steps": 22.68,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.78,
+     "goal": 0.98,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.98,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.6666666666666666,
+     "flee_steps": 0.66,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "local_retreat": {
+    "10": {
+     "success": 0.78,
+     "steps": 34.52,
+     "goal": 0.96,
+     "hurt": 0.22,
+     "dead": 0.04,
+     "goal_alive": 0.96,
+     "hits": 0.44,
+     "interrupted": 35,
+     "resumed": 0.9428571428571428,
+     "flee_steps": 12.1,
+     "zombie_steps": 20.66,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.78,
+     "goal": 0.98,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.98,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.6666666666666666,
+     "flee_steps": 0.66,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "reflex_only": {
+    "10": {
+     "success": 0.74,
+     "steps": 34.3,
+     "goal": 1.0,
+     "hurt": 0.26,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.32,
+     "interrupted": 44,
+     "resumed": 1.0,
+     "flee_steps": 15.04,
+     "zombie_steps": 19.4,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.08,
+     "steps": 44.18,
+     "goal": 0.08,
+     "hurt": 0.08,
+     "dead": 0.0,
+     "goal_alive": 0.08,
+     "hits": 0.08,
+     "interrupted": 50,
+     "resumed": 0.08,
+     "flee_steps": 20.68,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "paths_only": {
+    "10": {
+     "success": 0.62,
+     "steps": 20.98,
+     "goal": 0.98,
+     "hurt": 0.38,
+     "dead": 0.02,
+     "goal_alive": 0.98,
+     "hits": 0.58,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 15.18,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.18,
+     "goal": 1.0,
+     "hurt": 0.02,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.02,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "cr2_families": {
+    "agent": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.98,
+      "steps": 39.02,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 57.92
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 1.0,
+      "steps": 24.0
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 21.16
+     }
+    },
+    "cr2": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.96,
+      "steps": 36.4,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 53.416666666666664
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 1.0,
+      "steps": 24.0
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 21.0
+     }
+    }
+   },
+   "false_interrupts_families_1_2_3": {
+    "steps": 3033,
+    "flee": 110,
+    "flee_no_hazard_within_4": 4,
+    "hazard_at_or_over_half_no_hazard_within_4": 1
+   },
+   "s1_ms": {
+    "mean": 0.08116342525592067,
+    "worst": 0.27707999834092334
+   },
+   "s1_ms_5ab": {
+    "mean": 0.1328141223106296,
+    "worst": 0.2971480007545324
+   },
+   "plan_ms": {
+    "mean": 0.1404303349411578,
+    "worst": 2.6827290002984228
+   },
+   "plan_ms_5ab": {
+    "mean": 0.21290405887090913,
+    "worst": 0.9780100008356385
+   },
+   "nav_ms": {
+    "agent": 0.3187171539198819,
+    "cr2": 0.07831857867648682
+   }
+  },
+  "1": {
+   "cr2": {
+    "10": {
+     "success": 0.32,
+     "steps": 21.76,
+     "goal": 0.92,
+     "hurt": 0.68,
+     "dead": 0.1,
+     "goal_alive": 0.9,
+     "hits": 1.58,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 17.14,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.12,
+     "steps": 19.24,
+     "goal": 1.0,
+     "hurt": 0.88,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 1.22,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 1.0
+    }
+   },
+   "agent": {
+    "10": {
+     "success": 0.8,
+     "steps": 37.6,
+     "goal": 0.98,
+     "hurt": 0.2,
+     "dead": 0.02,
+     "goal_alive": 0.98,
+     "hits": 0.44,
+     "interrupted": 38,
+     "resumed": 0.9736842105263158,
+     "flee_steps": 13.92,
+     "zombie_steps": 24.58,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.78,
+     "goal": 0.98,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.98,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.6666666666666666,
+     "flee_steps": 0.78,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "local_retreat": {
+    "10": {
+     "success": 0.8,
+     "steps": 34.88,
+     "goal": 0.98,
+     "hurt": 0.2,
+     "dead": 0.02,
+     "goal_alive": 0.98,
+     "hits": 0.34,
+     "interrupted": 38,
+     "resumed": 0.9736842105263158,
+     "flee_steps": 12.76,
+     "zombie_steps": 21.12,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.78,
+     "goal": 0.98,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.98,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.6666666666666666,
+     "flee_steps": 0.78,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "reflex_only": {
+    "10": {
+     "success": 0.8,
+     "steps": 35.8,
+     "goal": 1.0,
+     "hurt": 0.2,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.26,
+     "interrupted": 44,
+     "resumed": 1.0,
+     "flee_steps": 15.36,
+     "zombie_steps": 19.74,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.08,
+     "steps": 44.18,
+     "goal": 0.08,
+     "hurt": 0.08,
+     "dead": 0.0,
+     "goal_alive": 0.08,
+     "hits": 0.08,
+     "interrupted": 50,
+     "resumed": 0.08,
+     "flee_steps": 20.68,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "paths_only": {
+    "10": {
+     "success": 0.56,
+     "steps": 21.52,
+     "goal": 0.98,
+     "hurt": 0.44,
+     "dead": 0.02,
+     "goal_alive": 0.98,
+     "hits": 0.66,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 16.02,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.18,
+     "goal": 1.0,
+     "hurt": 0.02,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.02,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "cr2_families": {
+    "agent": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.98,
+      "steps": 40.14,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 1.0,
+      "stone_steps_when_made": 59.12
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 1.0,
+      "steps": 25.24
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 21.84
+     }
+    },
+    "cr2": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.96,
+      "steps": 36.06,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 52.708333333333336
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 0.98,
+      "steps": 27.18
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 22.48
+     }
+    }
+   },
+   "false_interrupts_families_1_2_3": {
+    "steps": 3089,
+    "flee": 160,
+    "flee_no_hazard_within_4": 4,
+    "hazard_at_or_over_half_no_hazard_within_4": 0
+   },
+   "s1_ms": {
+    "mean": 0.08196862565463588,
+    "worst": 0.30410100043809507
+   },
+   "s1_ms_5ab": {
+    "mean": 0.13362622468126234,
+    "worst": 0.29009399986534845
+   },
+   "plan_ms": {
+    "mean": 0.14240087669585086,
+    "worst": 2.7662190004775766
+   },
+   "plan_ms_5ab": {
+    "mean": 0.21319411964869328,
+    "worst": 2.9060870001558214
+   },
+   "nav_ms": {
+    "agent": 0.31786608788429216,
+    "cr2": 0.07633607346746706
+   }
+  },
+  "2": {
+   "cr2": {
+    "10": {
+     "success": 0.32,
+     "steps": 21.76,
+     "goal": 0.92,
+     "hurt": 0.68,
+     "dead": 0.1,
+     "goal_alive": 0.9,
+     "hits": 1.58,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 17.14,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.12,
+     "steps": 19.24,
+     "goal": 1.0,
+     "hurt": 0.88,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 1.22,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 1.0
+    }
+   },
+   "agent": {
+    "10": {
+     "success": 0.82,
+     "steps": 36.72,
+     "goal": 1.0,
+     "hurt": 0.18,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.26,
+     "interrupted": 35,
+     "resumed": 1.0,
+     "flee_steps": 13.38,
+     "zombie_steps": 22.08,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.96,
+     "steps": 25.78,
+     "goal": 0.96,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.96,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.3333333333333333,
+     "flee_steps": 1.02,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "local_retreat": {
+    "10": {
+     "success": 0.76,
+     "steps": 35.66,
+     "goal": 0.94,
+     "hurt": 0.22,
+     "dead": 0.04,
+     "goal_alive": 0.94,
+     "hits": 0.42,
+     "interrupted": 35,
+     "resumed": 0.9142857142857143,
+     "flee_steps": 12.18,
+     "zombie_steps": 19.76,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.96,
+     "steps": 25.78,
+     "goal": 0.96,
+     "hurt": 0.0,
+     "dead": 0.0,
+     "goal_alive": 0.96,
+     "hits": 0.0,
+     "interrupted": 3,
+     "resumed": 0.3333333333333333,
+     "flee_steps": 1.02,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "reflex_only": {
+    "10": {
+     "success": 0.8,
+     "steps": 33.76,
+     "goal": 1.0,
+     "hurt": 0.2,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.26,
+     "interrupted": 44,
+     "resumed": 1.0,
+     "flee_steps": 14.58,
+     "zombie_steps": 19.74,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.08,
+     "steps": 44.18,
+     "goal": 0.08,
+     "hurt": 0.08,
+     "dead": 0.0,
+     "goal_alive": 0.08,
+     "hits": 0.08,
+     "interrupted": 50,
+     "resumed": 0.08,
+     "flee_steps": 20.68,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "paths_only": {
+    "10": {
+     "success": 0.64,
+     "steps": 21.62,
+     "goal": 0.98,
+     "hurt": 0.36,
+     "dead": 0.02,
+     "goal_alive": 0.98,
+     "hits": 0.54,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 15.22,
+     "through_yard": 0.0
+    },
+    "11": {
+     "success": 0.98,
+     "steps": 25.18,
+     "goal": 1.0,
+     "hurt": 0.02,
+     "dead": 0.0,
+     "goal_alive": 1.0,
+     "hits": 0.02,
+     "interrupted": 0,
+     "resumed": null,
+     "flee_steps": 0.0,
+     "zombie_steps": 0.0,
+     "through_yard": 0.0
+    }
+   },
+   "cr2_families": {
+    "agent": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.98,
+      "steps": 39.14,
+      "wood_pickaxe": 1.0,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 51.791666666666664
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 1.0,
+      "steps": 24.04
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 21.16
+     }
+    },
+    "cr2": {
+     "1": {
+      "success": 1.0,
+      "steps": 8.0
+     },
+     "2": {
+      "success": 0.96,
+      "steps": 34.54,
+      "wood_pickaxe": 0.96,
+      "stone_pickaxe": 0.96,
+      "stone_steps_when_made": 43.541666666666664
+     },
+     "3": {
+      "success": 1.0,
+      "steps": 13.64
+     },
+     "5": {
+      "success": 1.0,
+      "steps": 24.16
+     },
+     "6": {
+      "success": 1.0,
+      "steps": 21.0
+     }
+    }
+   },
+   "false_interrupts_families_1_2_3": {
+    "steps": 3039,
+    "flee": 210,
+    "flee_no_hazard_within_4": 13,
+    "hazard_at_or_over_half_no_hazard_within_4": 1
+   },
+   "s1_ms": {
+    "mean": 0.08303010344917355,
+    "worst": 2.0600879997800803
+   },
+   "s1_ms_5ab": {
+    "mean": 0.13641488410794733,
+    "worst": 0.3270150009484496
+   },
+   "plan_ms": {
+    "mean": 0.1450510738864514,
+    "worst": 1.0602670008665882
+   },
+   "plan_ms_5ab": {
+    "mean": 0.21756598806380067,
+    "worst": 2.6395469994895393
+   },
+   "nav_ms": {
+    "agent": 0.3187983374938799,
+    "cr2": 0.07819235426658334
+   }
+  }
+ },
+ "gate": {
+  "cr2": {
+   "10": {
+    "success": 0.3125,
+    "steps": 20.4375,
+    "goal": 0.9375,
+    "hurt": 0.6875,
+    "dead": 0.125,
+    "goal_alive": 0.875,
+    "hits": 1.625,
+    "interrupted": 0,
+    "resumed": null,
+    "flee_steps": 0.0,
+    "zombie_steps": 16.6875,
+    "through_yard": 0.0
+   },
+   "11": {
+    "success": 0.1875,
+    "steps": 19.125,
+    "goal": 1.0,
+    "hurt": 0.8125,
+    "dead": 0.0,
+    "goal_alive": 1.0,
+    "hits": 1.1875,
+    "interrupted": 0,
+    "resumed": null,
+    "flee_steps": 0.0,
+    "zombie_steps": 0.0,
+    "through_yard": 1.0
+   }
+  },
+  "upper_bound": {
+   "10": {
+    "success": 0.875,
+    "steps": 31.875,
+    "goal": 0.9375,
+    "hurt": 0.125,
+    "dead": 0.0625,
+    "goal_alive": 0.9375,
+    "hits": 0.5,
+    "interrupted": 10,
+    "resumed": 0.9,
+    "flee_steps": 13.0,
+    "zombie_steps": 18.75,
+    "through_yard": 0.0
+   },
+   "11": {
+    "success": 0.9375,
+    "steps": 26.25,
+    "goal": 0.9375,
+    "hurt": 0.0,
+    "dead": 0.0,
+    "goal_alive": 0.9375,
+    "hits": 0.0,
+    "interrupted": 1,
+    "resumed": 0.0,
+    "flee_steps": 0.5625,
+    "zombie_steps": 0.0,
+    "through_yard": 0.0
+   }
+  },
+  "learned": {
+   "10": {
+    "success": 0.875,
+    "steps": 31.0,
+    "goal": 1.0,
+    "hurt": 0.125,
+    "dead": 0.0,
+    "goal_alive": 1.0,
+    "hits": 0.1875,
+    "interrupted": 10,
+    "resumed": 1.0,
+    "flee_steps": 11.3125,
+    "zombie_steps": 18.75,
+    "through_yard": 0.0
+   },
+   "11": {
+    "success": 0.9375,
+    "steps": 26.25,
+    "goal": 0.9375,
+    "hurt": 0.0,
+    "dead": 0.0,
+    "goal_alive": 0.9375,
+    "hits": 0.0,
+    "interrupted": 1,
+    "resumed": 0.0,
+    "flee_steps": 0.9375,
+    "zombie_steps": 0.0,
+    "through_yard": 0.0
+   }
+  },
+  "decision": "go"
+ },
+ "validation": {
+  "0": {
+   "cr2": {
+    "10": 0.36,
+    "11": 0.22
+   },
+   "agent": {
+    "10": 0.94,
+    "11": 0.96
+   }
+  },
+  "1": {
+   "cr2": {
+    "10": 0.34,
+    "11": 0.22
+   },
+   "agent": {
+    "10": 0.96,
+    "11": 0.96
+   }
+  },
+  "2": {
+   "cr2": {
+    "10": 0.34,
+    "11": 0.22
+   },
+   "agent": {
+    "10": 0.96,
+    "11": 0.96
+   }
+  },
+  "scan_seed0": "section 4 of the card: 18 settings, unhurt completion on 5a 72-94%, on 5b 96-100%; a retreat to the least-hazard neighbour gave 64-84% on 5a"
+ },
+ "upper_bound_seed0": {
+  "10": {
+   "success": 0.86,
+   "steps": 38.16,
+   "goal": 0.96,
+   "hurt": 0.14,
+   "dead": 0.02,
+   "goal_alive": 0.96,
+   "hits": 0.4,
+   "interrupted": 34,
+   "resumed": 0.9411764705882353,
+   "flee_steps": 15.1,
+   "zombie_steps": 24.68,
+   "through_yard": 0.0
+  },
+  "11": {
+   "success": 0.98,
+   "steps": 25.4,
+   "goal": 0.98,
+   "hurt": 0.0,
+   "dead": 0.0,
+   "goal_alive": 0.98,
+   "hits": 0.0,
+   "interrupted": 1,
+   "resumed": 0.0,
+   "flee_steps": 0.18,
+   "zombie_steps": 0.0,
+   "through_yard": 0.0
+  }
+ }
+}

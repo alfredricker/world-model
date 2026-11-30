@@ -22,6 +22,7 @@ arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sy
 T, N, SEED0 = int(arg("--steps", 600)), int(arg("--episodes", 140)), int(arg("--seed0", 181000))
 EPS, WORKERS, NAME = float(arg("--eps", 0.15)), int(arg("--workers", 8)), arg("--name", "play")
 POKE = int(arg("--poke", 0))        # card 183: per episode, this many `do` on stone before a wood pickaxe is held (half as many on coal, and on iron before a stone pickaxe)
+REVISIT = float(arg("--revisit", 0))   # card 185: chance a step of leaving for 6-260 steps and walking back (five times less with no creature in view)
 NOOP, LEFT, RIGHT, UP, DOWN, DO, SLEEP, P_STONE, P_TABLE, P_FURN, P_PLANT = range(11)
 MAKE = dict(wood_pickaxe=11, stone_pickaxe=12, iron_pickaxe=13, wood_sword=14, stone_sword=15, iron_sword=16)
 MOVE = {(-1, 0): LEFT, (1, 0): RIGHT, (0, -1): UP, (0, 1): DOWN}
@@ -36,6 +37,7 @@ class Explorer:
 
     def __init__(self, env, rng):
         self.poke = dict(stone=POKE, coal=POKE // 2, iron=POKE // 2)
+        self.rev = None
         from crafter import constants as C
         self.e, self.rng, self.C = env, rng, C
         self.w, self.p = env._world, env._player
@@ -310,6 +312,14 @@ class Explorer:
                 if a is not None:
                     self.poke[mat] -= a == DO
                     return a
+        if REVISIT and self.walk_to is None:                # card 185: leave a place and come back to it
+            if self.rev is not None and self.e._step >= self.rev[1]:
+                self.walk_to, self.walk_left, self.rev = self.rev[0], 90, None
+            elif self.rev is None and rng.random() < REVISIT * (1 if (local(self.e)[1] >= 2).any() else 0.2):
+                c = self.stroll(5, 14)
+                if c is not None:
+                    self.rev = (tuple(int(v) for v in p.pos), self.e._step + int(np.exp(rng.uniform(np.log(6), np.log(260)))) // 2)
+                    self.walk_to, self.walk_left = c, 40
         if self.walk_to is not None:
             self.walk_left -= 1
             tgt = self.walk_to

@@ -1,0 +1,1927 @@
+{
+ "card": "186",
+ "verdict": "fail",
+ "criteria": {
+  "world_condition_discovery": "pass",
+  "persistence": "fail on one part of three: surprises in episodes 2-5 are 0.175, 0.10, 0.075 against a bar of 0.1; steps within 2 of the oracle and no false condition kept",
+  "rule_change_without_erasure": "pass"
+ },
+ "data_check": {
+  "seed0": {
+   "make_wood_pickaxe": {
+    "successes": 119,
+    "unexplained": 320,
+    "body": [
+     [
+      "food",
+      70
+     ],
+     [
+      "drink",
+      31
+     ],
+     [
+      "stone",
+      11
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.92,
+      1.0,
+      30
+     ],
+     [
+      "near1",
+      "table",
+      0.98,
+      1.0,
+      320
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      13
+     ],
+     [
+      "near2",
+      "table",
+      0.98,
+      1.0,
+      293
+     ]
+    ]
+   },
+   "make_stone_pickaxe": {
+    "successes": 48,
+    "unexplained": 266,
+    "body": [
+     [
+      "food",
+      91
+     ],
+     [
+      "stone",
+      79
+     ],
+     [
+      "wood",
+      28
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.98,
+      1.0,
+      19
+     ],
+     [
+      "near1",
+      "table",
+      1.0,
+      1.0,
+      252
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      3
+     ],
+     [
+      "near2",
+      "table",
+      1.0,
+      1.0,
+      226
+     ]
+    ]
+   },
+   "collect_wood": {
+    "successes": 1350,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "front",
+      "tree",
+      0.95,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "grass",
+      0.98,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "tree",
+      0.96,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "tree",
+      0.98,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "collect_stone": {
+    "successes": 1155,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "near2",
+      "stone",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "place_furnace": {
+    "successes": 76,
+    "unexplained": 80,
+    "body": [
+     [
+      "stone",
+      49
+     ],
+     [
+      "food",
+      3
+     ],
+     [
+      "health",
+      2
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.92,
+      1.0,
+      4
+     ],
+     [
+      "near2",
+      "grass",
+      0.95,
+      1.0,
+      1
+     ]
+    ]
+   },
+   "place_table": {
+    "successes": 339,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.96,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   }
+  },
+  "seed1": {
+   "make_wood_pickaxe": {
+    "successes": 119,
+    "unexplained": 320,
+    "body": [
+     [
+      "food",
+      70
+     ],
+     [
+      "drink",
+      31
+     ],
+     [
+      "stone",
+      11
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "table",
+      0.98,
+      1.0,
+      320
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      14
+     ],
+     [
+      "near2",
+      "table",
+      0.98,
+      1.0,
+      293
+     ]
+    ]
+   },
+   "make_stone_pickaxe": {
+    "successes": 48,
+    "unexplained": 266,
+    "body": [
+     [
+      "food",
+      91
+     ],
+     [
+      "stone",
+      79
+     ],
+     [
+      "wood",
+      28
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.98,
+      1.0,
+      19
+     ],
+     [
+      "near1",
+      "table",
+      1.0,
+      1.0,
+      252
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      3
+     ],
+     [
+      "near2",
+      "table",
+      1.0,
+      1.0,
+      226
+     ]
+    ]
+   },
+   "collect_wood": {
+    "successes": 1350,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "front",
+      "tree",
+      0.96,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "grass",
+      0.97,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "tree",
+      0.97,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "tree",
+      0.98,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "collect_stone": {
+    "successes": 1155,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "near2",
+      "stone",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "place_furnace": {
+    "successes": 76,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.92,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "grass",
+      0.91,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      0.95,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "place_table": {
+    "successes": 339,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.96,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   }
+  },
+  "seed2": {
+   "make_wood_pickaxe": {
+    "successes": 119,
+    "unexplained": 320,
+    "body": [
+     [
+      "food",
+      70
+     ],
+     [
+      "drink",
+      31
+     ],
+     [
+      "stone",
+      11
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "table",
+      0.98,
+      1.0,
+      320
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      13
+     ],
+     [
+      "near2",
+      "table",
+      0.98,
+      1.0,
+      293
+     ]
+    ]
+   },
+   "make_stone_pickaxe": {
+    "successes": 48,
+    "unexplained": 198,
+    "body": [
+     [
+      "food",
+      73
+     ],
+     [
+      "stone",
+      31
+     ],
+     [
+      "drink",
+      24
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      1.0,
+      1.0,
+      18
+     ],
+     [
+      "near1",
+      "table",
+      1.0,
+      1.0,
+      198
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      3
+     ],
+     [
+      "near2",
+      "table",
+      1.0,
+      1.0,
+      182
+     ]
+    ]
+   },
+   "collect_wood": {
+    "successes": 1350,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "front",
+      "tree",
+      0.95,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "grass",
+      0.98,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "tree",
+      0.95,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      1.0,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "tree",
+      0.98,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "collect_stone": {
+    "successes": 1155,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "near2",
+      "stone",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "place_furnace": {
+    "successes": 76,
+    "unexplained": 80,
+    "body": [
+     [
+      "stone",
+      49
+     ],
+     [
+      "food",
+      3
+     ],
+     [
+      "health",
+      2
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.92,
+      1.0,
+      4
+     ],
+     [
+      "near2",
+      "grass",
+      0.95,
+      1.0,
+      1
+     ]
+    ]
+   },
+   "place_table": {
+    "successes": 339,
+    "unexplained": 0,
+    "body": [],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.97,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      0.99,
+      1.0,
+      0
+     ]
+    ]
+   }
+  },
+  "truth": {
+   "collect_stone": {
+    "successes": 1155,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "front",
+      "stone",
+      1.0,
+      1.0,
+      0
+     ],
+     [
+      "near1",
+      "stone",
+      1.0,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "stone",
+      1.0,
+      1.0,
+      0
+     ]
+    ]
+   },
+   "place_furnace": {
+    "successes": 76,
+    "unexplained": 1,
+    "body": [
+     [
+      "stone",
+      1
+     ]
+    ],
+    "world": [
+     [
+      "near1",
+      "grass",
+      0.92,
+      1.0,
+      0
+     ],
+     [
+      "near2",
+      "grass",
+      0.95,
+      1.0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "seeds": {
+  "0": {
+   "R1": {
+    "families": {
+     "n": 50,
+     "success": 0.94,
+     "steps": 40.34,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.92,
+     "stone_steps_when_made": 54.95652173913044
+    },
+    "body_only": 0.0,
+    "kept": {
+     "n": 118,
+     "true": 118,
+     "world": 72,
+     "world_true": 72,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 23,
+      "make_stone_pickaxe: wood (b)": 23,
+      "make_stone_pickaxe: near1:table (w)": 23,
+      "make_wood_pickaxe: near1:table (w)": 49
+     },
+     "surprises": 2.46,
+     "rollbacks": 0.0
+    }
+   },
+   "R2": {
+    "by_position": [
+     {
+      "success": 0.8,
+      "steps_when_made": 59.25,
+      "surprises": 3.7,
+      "kept": 3.3
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 61.1,
+      "surprises": 0.7,
+      "kept": 0.7
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 40.2,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 38.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 61.3,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 40,
+     "true": 40,
+     "world": 20,
+     "world_true": 20,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 10,
+      "make_stone_pickaxe: wood (b)": 10,
+      "make_stone_pickaxe: near1:table (w)": 10,
+      "make_wood_pickaxe: near1:table (w)": 10
+     },
+     "surprises": 0.88,
+     "rollbacks": 0.0
+    },
+    "surprises_2_5": 0.175,
+    "surprises_3_5": 0.0,
+    "steps_2_5": 50.375,
+    "oracle_steps_2_5": 50.375,
+    "body_only_raw_steps_2_5": 53.75,
+    "body_only_raw_by_position": [
+     {
+      "success": 0.9,
+      "steps_when_made": 78.77777777777777,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 0.9,
+      "steps_when_made": 55.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 56.5,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 51.5,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 52.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ]
+   },
+   "R3": {
+    "by_position": [
+     {
+      "success": 1.0,
+      "steps_when_made": 130.5,
+      "surprises": 5.1,
+      "kept": 3.0
+     },
+     {
+      "success": 0.8,
+      "steps_when_made": 50.625,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 61.2,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 63.3,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 49.7,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 30,
+     "true": 30,
+     "world": 0,
+     "world_true": 0,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 10,
+      "make_stone_pickaxe: stone_sword (f)": 10,
+      "make_stone_pickaxe: wood (b)": 10
+     },
+     "surprises": 1.02,
+     "rollbacks": 0.22
+    },
+    "success_3_5": 1.0
+   },
+   "families_changed_world_with_bank": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 40.68,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 56.625
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4494664889574051,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4586178755760193,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.019026853665709494,
+      "danger_max_first": 0.019026853665709494,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "plan_ms": {
+    "mean": 0.1582625808402691,
+    "worst": 2.653387000464136
+   },
+   "families_unchanged_world_new_revision": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 35.68,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 51.84
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4494664889574051,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4586178755760193,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.019026853665709494,
+      "danger_max_first": 0.019026853665709494,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "families_cr2": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 36.4,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 53.416666666666664
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4494664889574051,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4586178755760193,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.019026853665709494,
+      "danger_max_first": 0.019026853665709494,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   }
+  },
+  "1": {
+   "R1": {
+    "families": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 40.6,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 60.666666666666664
+    },
+    "body_only": 0.0,
+    "kept": {
+     "n": 121,
+     "true": 121,
+     "world": 73,
+     "world_true": 73,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 24,
+      "make_stone_pickaxe: wood (b)": 24,
+      "make_stone_pickaxe: near1:table (w)": 24,
+      "make_wood_pickaxe: near1:table (w)": 49
+     },
+     "surprises": 2.46,
+     "rollbacks": 0.0
+    }
+   },
+   "R2": {
+    "by_position": [
+     {
+      "success": 0.9,
+      "steps_when_made": 70.55555555555556,
+      "surprises": 3.7,
+      "kept": 3.6
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 55.3,
+      "surprises": 0.4,
+      "kept": 0.4
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 39.8,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 38.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 63.8,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 40,
+     "true": 40,
+     "world": 20,
+     "world_true": 20,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 10,
+      "make_stone_pickaxe: wood (b)": 10,
+      "make_stone_pickaxe: near1:table (w)": 10,
+      "make_wood_pickaxe: near1:table (w)": 10
+     },
+     "surprises": 0.82,
+     "rollbacks": 0.0
+    },
+    "surprises_2_5": 0.1,
+    "surprises_3_5": 0.0,
+    "steps_2_5": 49.449999999999996,
+    "oracle_steps_2_5": 50.375,
+    "body_only_raw_steps_2_5": 54.55833333333334,
+    "body_only_raw_by_position": [
+     {
+      "success": 0.8,
+      "steps_when_made": 55.875,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 0.9,
+      "steps_when_made": 53.333333333333336,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 54.2,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 51.1,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 59.6,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ]
+   },
+   "R3": {
+    "by_position": [
+     {
+      "success": 1.0,
+      "steps_when_made": 123.3,
+      "surprises": 5.1,
+      "kept": 3.0
+     },
+     {
+      "success": 0.8,
+      "steps_when_made": 50.625,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 57.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 61.6,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 47.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 30,
+     "true": 30,
+     "world": 0,
+     "world_true": 0,
+     "by": {
+      "make_stone_pickaxe: stone (b)": 10,
+      "make_stone_pickaxe: stone_sword (f)": 10,
+      "make_stone_pickaxe: wood (b)": 10
+     },
+     "surprises": 1.02,
+     "rollbacks": 0.22
+    },
+    "success_3_5": 1.0
+   },
+   "families_changed_world_with_bank": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 39.7,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 59.88
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 27.18,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.7,
+      "danger_first": 0.2559747356176376,
+      "danger_max_first": 0.38196580827236176,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 22.48,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.64,
+      "danger_first": 0.2328438341617584,
+      "danger_max_first": 0.3887417423725128,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.012879282012581825,
+      "danger_max_first": 0.012879282012581825,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "plan_ms": {
+    "mean": 0.1586530963704542,
+    "worst": 2.6639169991540257
+   },
+   "families_unchanged_world_new_revision": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 35.5,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 51.48
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 27.18,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.7,
+      "danger_first": 0.2559747356176376,
+      "danger_max_first": 0.38196580827236176,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 22.48,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.64,
+      "danger_first": 0.2328438341617584,
+      "danger_max_first": 0.3887417423725128,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.012879282012581825,
+      "danger_max_first": 0.012879282012581825,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "families_cr2": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 36.06,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 52.708333333333336
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 27.18,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.7,
+      "danger_first": 0.2559747356176376,
+      "danger_max_first": 0.38196580827236176,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 22.48,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.64,
+      "danger_first": 0.2328438341617584,
+      "danger_max_first": 0.3887417423725128,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.012879282012581825,
+      "danger_max_first": 0.012879282012581825,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   }
+  },
+  "2": {
+   "R1": {
+    "families": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 36.56,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 51.166666666666664
+    },
+    "body_only": 0.0,
+    "kept": {
+     "n": 68,
+     "true": 68,
+     "world": 68,
+     "world_true": 68,
+     "by": {
+      "make_stone_pickaxe: near1:table (w)": 19,
+      "make_wood_pickaxe: near1:table (w)": 49
+     },
+     "surprises": 1.38,
+     "rollbacks": 0.0
+    }
+   },
+   "R2": {
+    "by_position": [
+     {
+      "success": 0.9,
+      "steps_when_made": 66.66666666666667,
+      "surprises": 1.7,
+      "kept": 1.7
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 57.4,
+      "surprises": 0.2,
+      "kept": 0.2
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 39.2,
+      "surprises": 0.1,
+      "kept": 0.1
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 38.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 63.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 20,
+     "true": 20,
+     "world": 20,
+     "world_true": 20,
+     "by": {
+      "make_stone_pickaxe: near1:table (w)": 10,
+      "make_wood_pickaxe: near1:table (w)": 10
+     },
+     "surprises": 0.4,
+     "rollbacks": 0.0
+    },
+    "surprises_2_5": 0.07500000000000001,
+    "surprises_3_5": 0.03333333333333333,
+    "steps_2_5": 49.85,
+    "oracle_steps_2_5": 50.375,
+    "body_only_raw_steps_2_5": 49.7,
+    "body_only_raw_by_position": [
+     {
+      "success": 1.0,
+      "steps_when_made": 63.8,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 57.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 39.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 38.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 63.9,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ]
+   },
+   "R3": {
+    "by_position": [
+     {
+      "success": 0.9,
+      "steps_when_made": 95.44444444444444,
+      "surprises": 3.0,
+      "kept": 0.9
+     },
+     {
+      "success": 0.9,
+      "steps_when_made": 68.11111111111111,
+      "surprises": 0.3,
+      "kept": 0.1
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 60.0,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 0.9,
+      "steps_when_made": 57.44444444444444,
+      "surprises": 0.0,
+      "kept": 0.0
+     },
+     {
+      "success": 1.0,
+      "steps_when_made": 50.2,
+      "surprises": 0.0,
+      "kept": 0.0
+     }
+    ],
+    "kept": {
+     "n": 10,
+     "true": 10,
+     "world": 0,
+     "world_true": 0,
+     "by": {
+      "make_stone_pickaxe: stone_sword (f)": 10
+     },
+     "surprises": 0.66,
+     "rollbacks": 0.22
+    },
+    "success_3_5": 0.9666666666666667
+   },
+   "families_changed_world_with_bank": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 40.48,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 55.916666666666664
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.16,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.04,
+      "danger_first": 0.01559402883052826,
+      "danger_max_first": 0.4647667062282562,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.48787505984306334,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.03765250757336616,
+      "danger_max_first": 0.03765250757336616,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "plan_ms": {
+    "mean": 0.15355610650674592,
+    "worst": 2.5822309999057325
+   },
+   "families_unchanged_world_new_revision": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 34.54,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 43.541666666666664
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.16,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.04,
+      "danger_first": 0.01559402883052826,
+      "danger_max_first": 0.4647667062282562,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.48787505984306334,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.03765250757336616,
+      "danger_max_first": 0.03765250757336616,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   "families_cr2": {
+    "1": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 8.0,
+     "first_move_toward_table": 1.0
+    },
+    "2": {
+     "n": 50,
+     "success": 0.96,
+     "steps": 34.54,
+     "wood_pickaxe": 0.96,
+     "stone_pickaxe": 0.96,
+     "stone_steps_when_made": 43.541666666666664
+    },
+    "3": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 13.64
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.16,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.04,
+      "danger_first": 0.01559402883052826,
+      "danger_max_first": 0.4647667062282562,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.48787505984306334,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.03765250757336616,
+      "danger_max_first": 0.03765250757336616,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   }
+  }
+ },
+ "oracle": {
+  "R1": {
+   "n": 50,
+   "success": 0.98,
+   "steps": 35.9,
+   "wood_pickaxe": 0.96,
+   "stone_pickaxe": 1.0,
+   "stone_steps_when_made": 50.48
+  },
+  "R2_intact": [
+   {
+    "success": 1.0,
+    "steps_when_made": 61.9,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 57.1,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 39.5,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 38.9,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 66.0,
+    "surprises": 0.0,
+    "kept": 0.0
+   }
+  ],
+  "R3": [
+   {
+    "success": 1.0,
+    "steps_when_made": 116.5,
+    "surprises": 4.1,
+    "kept": 1.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 58.7,
+    "surprises": 1.0,
+    "kept": 1.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 54.2,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 0.9,
+    "steps_when_made": 49.666666666666664,
+    "surprises": 0.0,
+    "kept": 0.0
+   },
+   {
+    "success": 1.0,
+    "steps_when_made": 49.3,
+    "surprises": 0.0,
+    "kept": 0.0
+   }
+  ],
+  "R3_unrevised": 0.0
+ },
+ "gate": {
+  "decision": "go",
+  "note": "seed 0, before Crafter was made repeatable",
+  "R1": {
+   "body_only": 0.0,
+   "oracle": 1.0,
+   "learned": 1.0
+  },
+  "R2": {
+   "surprises_by_position": [
+    3.75,
+    1.0,
+    0,
+    0,
+    0
+   ]
+  },
+  "R3": {
+   "unrevised": 0.0,
+   "oracle_by_position": [
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    1.0
+   ],
+   "learned_by_position": [
+    0.9,
+    1.0,
+    1.0,
+    0.9,
+    1.0
+   ]
+  }
+ }
+}

@@ -25,7 +25,11 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **Check that a test's hazard or contrast bites before building on it.**
   A penned skeleton hurt 0 of 16 oracle runs; a zombie chases from beyond
   view; a memoryless agent found a table 56% of the time by wandering.
-  *Evidence:* card 184.
+  Run the arm with no check at all: it shows the hazard hurts (16 of 16)
+  where the baseline only fails by turning back and forth. Check the
+  baseline leaves room under the bar's own measure (cr2 finished alive
+  in 96% where the bar asked for 25 points more). No pen holds a Crafter
+  zombie beside a path. *Evidence:* cards 184, 185, 187.
 - **Run a baseline given every input except the cue under test, and test
   the cue counterfactually.** Actions alone were right on 95–98.5% of
   locked pulls. *Evidence:* cards 114, 114.1.
@@ -52,28 +56,23 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   offset 3.32 cm where never labelled, map plus a bounded shift 1.21. Fit
   in stages. *Evidence:* cards 128, 141, 142, 144.
 - **Where the hand let go is as good a label as where it closed,** if the
-  object was in the hand (1.7 cm against 27.7). Where the hand meets an
-  object is its variable only if the object is what moves under the hand.
-  Targets sharing one softmax compete. *Evidence:* cards 129, 143.
+  object was in the hand (1.7 cm against 27.7). Targets sharing one
+  softmax compete. *Evidence:* cards 129, 143.
 - **Places joined by remembered moves both ways are one variable, but
   merge only what the group shares** (task 2: 96% → 54% when merged).
   Decide by recall, not a threshold on raw distance (77% → 93%).
   *Evidence:* cards 127, 129.1, 130.
 - **A frozen ViT loses where a change is with depth** (F1 0.63 on block 2,
   0.30 on block 12), and slots trained to reconstruct keep the background:
-  the loss weights by area, not consequence. No decoder as the training
-  signal (the user). *Evidence:* cards 116.1, 119, 145.
+  the loss weights by area, not consequence. *Evidence:* cards 116.1, 119, 145.
 - **A factored state from a loss over moments:** fix the temperature; a
   variable worth little to the loss is the one lost (the cube: 1 seed of
-  3 at 6 coordinates, none of 6 at 12); one seed per setting shows none
-  of this; of several seeds keep the lowest held-out loss, or better the
-  one whose values are steadiest between touches (og5's live 90.4%
-  against 64%). A state that reads every variable at AUROC 0.98 can still
-  fail the agent: judge it on the frames and readings the agent needs.
-  Measure a cut on the kind of pairs it will judge. *Evidence:* cards
-  172–177, 179.
+  3 at 6 coordinates); of several seeds keep the one whose values are
+  steadiest between touches (og5's live 90.4% against 64%). A state that
+  reads every variable at AUROC 0.98 can still fail the agent: judge it
+  on the frames the agent needs. *Evidence:* cards 172–177, 179.
 - **A cost on how many tokens change merges the agent with what it
-  moves** (card 124). Change one loss term per arm.
+  moves** (card 124).
 
 ## Generalisation
 
@@ -102,11 +101,16 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   be a proxy,** where two conditions never vary apart (whoever holds
   stone holds the pickaxe that mined it). Scoring by prediction passes
   it; chaining on it stalls for good. Score a statement by acting on it.
-  A live failure with every condition met repairs it: suspect the slot
-  whose token was never seen at a success and that the agent can change,
-  and try again (stone pickaxe 0, 0, 100% → 100% in each seed). A
-  condition that is too strict causes no surprise and stays.
-  *Evidence:* cards 178, 183, 184, 184.1.
+  A live failure with every condition met repairs it: suspect what was
+  at every recorded success and is absent now (a body slot's token, or
+  a token near the agent), and try again (stone pickaxe 0, 0, 100% →
+  100%; a deleted "table near" found, 0 → 95%). Rank suspects by the
+  recorded failures that resemble the present, keep those the failures
+  point at while the next is tested, count a surprise against the
+  statement's reliability, and carry what a working retry confirms
+  across episodes (a changed rule learned in one episode, 99% after).
+  A condition is found only once it is violated; one that is too strict
+  causes no surprise and stays. *Evidence:* cards 178, 183–184.1, 186.
 - **Check a condition only in a situation the learned effects produce.**
   493 of 501 false conditions came from states the world cannot make.
   Doubt should lead to a try. *Evidence:* cards 042, 043, 105.4, 106, 110.
@@ -120,10 +124,17 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **Split event selection (System 2) from execution within a segment
   (System 1), and hold the expected event so a failed try can revise.**
   Flat TD cannot separate multi-event chains (0 of 40); the split solves
-  98.3% of fresh MiniGrid layouts, and stateless recovery loops at 72.5%.
-  Align both levels on unseen space and search the frontier in the same
+  98.3% of fresh MiniGrid layouts. Search the frontier in the same
   event-level search (93.1% under a 7×7 view against 25.5%).
   *Evidence:* cards 163, 164, 167.
+- **A hazard needs a response where the agent stands and a cost on the
+  way, not only a check at the target.** A field read from the pain
+  signal, a retreat that interrupts the plan and paths that pay for
+  hazard: unhurt 32 → 82% under a chasing zombie, 12 → 97% past its
+  yard; each alone fails one of the two. Retreat to the least-hazard
+  neighbour corners the agent; retreat along a short path does not, and
+  neither ends a chase (upper bound 86%). Settings picked among ties on
+  validation worlds read 94–96% there. *Evidence:* card 187.
 - **Edges that prediction needs are not the edges an imagined action
   needs.** A head that sums every slot's message lets a part that cannot
   matter move a prediction; leaving a slot out fails when one slot shows
@@ -147,22 +158,17 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **Latent self-prediction erases what actions change; test action
   sensitivity before training.** *Evidence:* GRL-105–108; cards 001, 052.
 - **Softmax attention must spend its weight, so it learns from tokens
-  that explain nothing** (42% on walls; distractor doors, KeyCorridor
-  77–80%). An additive set encoder with warmed L1 and failed tries
-  sampled against observed effects gave 100% reachability and 97.1% live.
-  Keep what a token is apart from where it lies (75 of 75 untried
-  headings). Factor traversability from relative offsets and propagate to
-  a fixed point (100% of 224,448 queries from 150 parameters).
-  *Evidence:* cards 102.1, 162, 165, 166.
+  that explain nothing** (42% on walls). An additive set encoder with
+  warmed L1 and failed tries sampled against observed effects gave 97.1%
+  live. Keep what a token is apart from where it lies (75 of 75 untried
+  headings); factor traversability from relative offsets and propagate
+  to a fixed point. *Evidence:* cards 102.1, 162, 165, 166.
 - **Give a sparse model each fact once, and run an ordinary model in the
   same agent** (160: 9% against a perceptron's 41%). Ask the model about
   the present situation, not a second structure with its own rule of
   evidence (161: 40 → 84%).
 - **Energy forms (set aside; cards 146–159):** pass every pattern's
-  energy between layers, not the winner (92.0 against 35.3); teach a
-  reader by every item, weighted by its evidence (83.5 → 92.7); couplings
-  predicted from appearance can be taught by motion alone; "held" is a
-  latent state no frame shows; score "bound" by exact extent.
+  energy between layers, not the winner (92.0 against 35.3).
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 
@@ -172,9 +178,7 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   back. *Evidence:* cards 098.6–098.8, 103.5, 104.
 - **Place a view by the agent's own motion, not by matching alone**
   (learned view motion misplaced 15–24% of blocked moves; 102.5–105.9).
-- **Pretrained depth sees terrain, not creatures** (107). Put both
-  conditions' candidates in one softmax to learn invariance to a
-  frame-wide change (098.2).
+- **Pretrained depth sees terrain, not creatures** (107).
 - **Tie a tile to the same place in another frame only where nothing
   shows it changed.** A pull between a place's tokens across frames read
   static classes at night and erased cows, each tied to the grass it
@@ -182,11 +186,13 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   use the frame's own brightness; the simulator's daylight is a leak.
   *Evidence:* cards 181, 182.1.
 - **Tokens written in the dark are the memory's errors** (97.8% by day,
-  83–91% after a night, and plain last-seen is no better). Four changes
-  to the memory did not move it; it is the encoder's. On exact cells a
-  creature can only be forgotten (a cow is on its cell 26% of the time
-  two steps later), so belief about creatures needs a wider scale than a
-  cell. *Evidence:* cards 181, 182, 182.1, 184.
+  83–91% after a night); four changes to the memory did not move it: it
+  is the encoder's. On exact cells a creature can only be forgotten (a
+  cow is on its cell 26% of the time two steps later): one head on "a
+  like token within 0, 2, 4 cells later" keeps a zombie's region for 50
+  steps and lets it go by 150 (safe completion 99% against 49%). A
+  sighting needs a rule for when the view answers it, or a creature in
+  view leaves a trail. *Evidence:* cards 181–182.1, 184, 185.
 
 ## Memory
 
@@ -196,15 +202,13 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   042–047, 091.
 - **One flat key over everything reads memory badly; compare the touched
   object's own record first** (57.9% → 90.3% and 95.3%). Store "nothing
-  happened" as an event. Do not empty a record when the episode ends;
-  learn from the store how much an old item counts. *Evidence:* cards
-  132–134.1, 136–138.
+  happened" as an event; do not empty a record when the episode ends.
+  *Evidence:* cards 132–134.1, 136–138.
 - **Memory cannot recover what changed unseen; it can say when to look
   again** (74% of the loss recovered for 0.38 looks per pull; card 135).
 - **Recall that compares by a network's context cannot see a condition
-  the network has not learned.** Targets from looking arrive only where
-  the agent looks: train also on memory as it stood earlier.
-  *Evidence:* cards 102.1, 108–110.
+  the network has not learned;** train also on memory as it stood
+  earlier. *Evidence:* cards 102.1, 108–110.
 
 ## Process
 
@@ -212,5 +216,7 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   Log every loss term separately, time a change under the run's own load,
   profile before a long run, wait on a file a run writes (074.2, 092, 105.1).
 - **A script that resets its arguments loses flags read later** (twice in
-  cards 182–184: read every flag at the top). GPU fits are not repeatable
-  to the last digit: quote the stored run, not a rerun.
+  cards 182–184: read every flag at the top). Put every flag and family
+  in a result's file name (three overwrites in cards 185–187). GPU fits
+  are not repeatable to the last digit, and Crafter is not repeatable
+  from its seed until creatures are ordered by position (card 186).

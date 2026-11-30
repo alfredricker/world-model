@@ -1,5 +1,5 @@
 ---
-arch_version: cr1
+arch_version: cr2
 ---
 
 # Architecture
@@ -8,6 +8,40 @@ Three lines of versions exist: numbers 1–27 are the MiniGrid agent;
 **og1–og6** are the OGBench agent (the user, 2026-11-11); **cr1, …**
 are the Crafter agent over open `(p, z, t)` tokens (the user,
 2026-11-29). The three share no code.
+
+Version cr2 ([card 185](experiments/185-region-belief-for-moving-tokens-and-spoilers/card.md),
+2026-11-29, adopted by the user; portability tests paused) is cr1 with
+a memory of sightings for tokens that move. The encoder, the cell
+memory, the statements, the planner and the revision are cr1's.
+- **Region head:** one small network sees a token and the steps since
+  it was seen and gives the belief that a like token is within 0, 2
+  and 4 cells of that place. It is trained with no labels on 4.7
+  million pairs of a look and a later look from recorded play, a
+  target counting where 1.0, 0.8, 0.6 of the disk is in view.
+  `tools/card185/region.py`, `runs/185/rhead_s*.pt`.
+- **Sightings:** the last look at a cell whose token the head does
+  not expect to stay (under 0.5 on its cell 50 steps on) is kept, at
+  most 256. An earlier sighting is dropped once the view answers it:
+  0.6 of the 9 × 9 cells around it are in view, or a like token is in
+  view within 4 cells.
+- **Danger of a place:** for each sighting the spoiler query flags,
+  the belief is spread over three rings (the cell, 1–2 away, 3–4
+  away) and counted by the share of each ring within 3 cells of the
+  place. The value of a place is multiplied by 1 − danger, as in cr1.
+- **Results** (three seeds, 50 episodes): three wood unhurt with a
+  zombie's yard seen 6–14 steps ago 100, 98, 100% (cr1 56, 0, 90%;
+  oracle 100%); half the episodes with the zombie seen 150+ steps ago
+  and gone 100% (a sighting believed for ever 50%). Head on creatures
+  within 4 cells: AUROC 0.77, calibration error 0.05. cr1's families
+  unchanged; planning 0.15 ms a decision.
+- **Known limits:** nothing makes the agent flee or fight a hazard
+  that reaches it; danger is checked at the target, not on the way;
+  the trade of danger against distance is a product, and what being
+  hurt costs is not learned; the head is 20 points low on creatures
+  that stay (skeletons) beyond 150 steps, through tokens written in
+  the dark; the test's yard is built, a free zombie follows the
+  player; by day only. The first run lost one fresh-start world a
+  seed until sightings were dropped on a like token in view.
 
 Version cr1 (cards [181](experiments/181-crafter-perception-and-belief-test-bed/card.md),
 [182.1](experiments/182.1-a-head-trained-on-both-tokens/card.md),
@@ -1145,3 +1179,4 @@ At every step:
 | og5 | 2026-11-27 | 168, 169 | og4's four scene readings replaced by one consequence-trained network (`SceneWNet`), and `know.npz` with the one-step rule replaced by a search over chains of touches through it; five-task mean 90.5% against 53.6%. Two components at once, adopted by the user; portability tests paused |
 | og6 | 2026-11-29 | 179 | og5 with the scene model's fixture targets read from a label-free 12-coordinate state (cards 173–176) in place of five patch rules and the hand-set bands for "shut"; planner unchanged. Five-task mean 90.4% against og5's 90.4% on the same episodes; reading test 93.0% against 94.9%, one cell 5.7 points under. Card verdict fail (2 of 3); adopted by the user at the stated loss; portability tests paused |
 | cr1 | 2026-11-29 | 181–184.1 | First Crafter agent over label-free `(p, z, t)` tokens: a tile encoder tied by the pose, a two-token memory per world cell with a learned persistence head, statements by contrast over token properties, backward chaining with a forward pass on body tokens, and statements revised by the agent's own tries. Remembered table 100% (56% without memory); wood pickaxe 96%, stone pickaxe 100% in three seeds (oracle 96%, 100%). Cards 182, 183 and 184 failed criteria; adopted by the user after 184.1 passed; portability tests paused |
+| cr2 | 2026-11-29 | 185 | cr1 plus sightings of tokens that move, each with a learned belief that a like token is within 0, 2, 4 cells, read by the spoiler check. A zombie's yard seen 6–14 steps ago: 100, 98, 100% safe against 56, 0, 90%; seen 150+ steps ago and gone: 100% against 50% without drift. cr1's families unchanged. Adopted by the user; portability tests paused |

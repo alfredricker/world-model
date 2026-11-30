@@ -5,6 +5,7 @@ The planner sees only tokens: the 62 world tokens of the view and the 18 body to
 tokens with the head's belief that each is still there (card 182.1), and the statements (card 183). Declared, not
 learned: the pose with its facing, and walking to a chosen cell (path-finding on the true map, as card 181's recorder).
 """
+import heapq
 from collections import deque
 
 import numpy as np
@@ -56,12 +57,64 @@ class Percept:
         return x[:62], x[62:], px
 
 
+def ring_tables(H=3):
+    """Card 185. A sighting at p says a like token is within 0, 2 or 4 cells of p. For a place at offset (dx, dy) from p:
+    the share of each ring's cells (the cell itself, 1-2 away, 3-4 away) that lie within H of the place."""
+    g = np.arange(-4, 5)
+    a, b = np.meshgrid(g, g, indexing="ij")
+    ch = np.maximum(np.abs(a), np.abs(b))
+    T = np.zeros((3, 17, 17), np.float32)
+    for dx in range(-8, 9):
+        for dy in range(-8, 9):
+            within = np.maximum(np.abs(a - dx), np.abs(b - dy)) <= H
+            T[:, dx + 8, dy + 8] = [within[ch == 0].mean(), within[(ch >= 1) & (ch <= 2)].mean(), within[ch >= 3].mean()]
+    return T
+
+
+RING = ring_tables()
+
+
+def hazard_tables(k):
+    """Card 187. k[d]: how much a flagged token hurts at Chebyshev distance d = 0..4 (measured from recorded play).
+    KT: that kernel around a token seen now. RK: the same for a sighting, whose token is believed within 0, 1-2 or 3-4
+    cells of where it was seen: for a place at offset (dx, dy), the kernel averaged over each ring's cells."""
+    k = np.asarray(k, np.float32)
+    g = np.arange(-4, 5)
+    a, b = np.meshgrid(g, g, indexing="ij")
+    ch = np.maximum(np.abs(a), np.abs(b))
+    KT = k[ch]
+    RK = np.zeros((3, 17, 17), np.float32)
+    for dx in range(-8, 9):
+        for dy in range(-8, 9):
+            d = np.maximum(np.abs(a - dx), np.abs(b - dy))
+            v = np.where(d <= 4, k[np.minimum(d, 4)], 0.0)
+            RK[:, dx + 8, dy + 8] = [v[ch == 0].mean(), v[(ch >= 1) & (ch <= 2)].mean(), v[ch >= 3].mean()]
+    return KT, RK
+
+
+def load_rhead(path):
+    """Card 185's region head: (tokens, steps since the sighting) -> belief that a like token is within 0, 2, 4 cells."""
+    sd = torch.load(path, map_location="cpu")["head"]
+    L = [(sd[k + ".weight"].numpy().T.copy(), sd[k + ".bias"].numpy()) for k in ("body.0", "body.2", "out")]
+
+    def rhead(z, dt):
+        l = np.log1p(np.maximum(dt, 1).astype(np.float32))[:, None]
+        x = np.concatenate([z, l / 6, np.sin(l), np.cos(l)], -1)
+        x = np.maximum(x @ L[0][0] + L[0][1], 0)
+        x = np.maximum(x @ L[1][0] + L[1][1], 0)
+        return (1 / (1 + np.exp(-(x @ L[2][0] + L[2][1])))).astype(np.float32)
+    return rhead
+
+
 class Mem:
     """Card 182's memory, one step at a time: per world cell the last calm token and the last token of any clarity,
-    each written when two looks in a row agree."""
+    each written when two looks in a row agree.
+    Card 185 adds sightings: the last look at a cell whose token the region head does not expect to stay on its cell
+    (belief under 0.5 that it is there 50 steps on). At most `cap` are kept, the oldest dropped first."""
 
-    def __init__(self, d, tau, boil, head):
+    def __init__(self, d, tau, boil, head, rhead=None, cap=256):
         self.tau, self.boil, self.head = tau, boil, head
+        self.rhead, self.cap, self.B, self.b_max, self.supersede = rhead, cap, {}, 0, True
         self.tl = np.full((2, 64, 64), NEG, np.int64)
         self.zl = np.zeros((2, 64, 64, d), np.float32)
         self.tp = np.full((64, 64), NEG, np.int64)
@@ -82,6 +135,39 @@ class Mem:
         self.zl[0, xs[okc], ys[okc]] = z[okc]; self.tl[0, xs[okc], ys[okc]] = t
         self.zl[1, xs[ok], ys[ok]] = z[ok]; self.tl[1, xs[ok], ys[ok]] = t
         self.zp[xs, ys] = z; self.tp[xs, ys] = t; self.px[xs, ys] = p
+        if self.rhead is not None:
+            mv = np.flatnonzero(self.rhead(z, np.full(len(z), 50))[:, 0] < 0.5)
+            for k in mv:
+                self.B.pop((int(xs[k]), int(ys[k])), None)
+                self.B[(int(xs[k]), int(ys[k]))] = (z[k], t)
+            while len(self.B) > self.cap:
+                self.B.pop(next(iter(self.B)))
+            self.b_max = max(self.b_max, len(self.B))
+
+    def sightings(self, t, w, b, nodrift):
+        """Sightings the spoiler query flags, each with the belief that a like token is within 0, 2, 4 cells of it now.
+        An earlier sighting is dropped once the view answers it: 0.6 of the 9 x 9 cells around it are in view, or a like
+        token is in view within 4 cells of it (the same thing seen again, which has its own sighting)."""
+        if not self.B:
+            return None
+        xs, ys, zv = self.view
+        cells = np.array(list(self.B), int)
+        Zs = np.stack([v[0] for v in self.B.values()])
+        old = np.array([v[1] for v in self.B.values()]) < t              # this step's looks are the view itself
+        inr = (np.abs(cells[:, None, 0] - xs[None]) <= 4) & (np.abs(cells[:, None, 1] - ys[None]) <= 4)
+        disk = (np.minimum(cells + 4, 63) - np.maximum(cells - 4, 0) + 1).prod(1)
+        like = (inr & (np.linalg.norm(Zs[:, None] - zv[None], axis=-1) < self.tau)).any(1) if self.supersede else False
+        for c in cells[old & ((inr.sum(1) >= 0.6 * disk) | like)]:
+            del self.B[tuple(c)]
+        if not self.B:
+            return None
+        cells = np.array(list(self.B), int)
+        Z = np.stack([v[0] for v in self.B.values()])
+        hz = Z @ w + b >= 0
+        if not hz.any():
+            return None
+        dt = t - np.array([v[1] for v in self.B.values()])[hz]
+        return cells[hz], (np.ones((int(hz.sum()), 3), np.float32) if nodrift else self.rhead(Z[hz], dt))
 
     def tokens(self, t, mode):
         """Every token the planner may use: cells (m, 2), tokens (m, d), belief that each is still there (m,)."""
@@ -116,23 +202,40 @@ def load_head(path):
 
 
 class Agent:
-    def __init__(self, env, percept, mem, stm, mode, goal, rng, revise="block", support=None):
+    def __init__(self, env, percept, mem, stm, mode, goal, rng, revise="block", support=None, region=None, theta=None, bank=None, hz=None):
+        # card 187: hz = dict(k=hazard by distance, on=interrupt, ti, tr = thresholds to interrupt and to resume, lam=steps a unit
+        # of hazard is worth on a path, truth=add every zombie's true position (the upper bound)); None = cr2
+        self.hz, self.D, self.flee, self.d_log, self.s1_ms, self.nav_ms, self.onsets = hz, None, False, [], [], [], 0
+        if hz is not None:
+            self.KT, self.RK = hazard_tables(hz["k"])
+            self.D = np.zeros((64, 64), np.float32)
+        # card 186 (revise == "world"): bank = {statement index: conditions confirmed in earlier episodes}
+        self.bank = bank if bank is not None else {}
+        self.protos, self.tau_w = stm.get("protos"), float(stm.get("tau", 0.6))
+        self.again, self.tests = {}, []
+        self.tried, self.surprises, self.rollbacks, self.promotions, self.last_Zw, self.last_toks = {}, [], 0, [], None, None
+        self.region, self.theta, self.danger_log = region, theta, []       # card 185: None | learned | nodrift | truth
         self.env, self.w, self.p = env, env._world, env._player
         self.percept, self.mem, self.mode, self.goal, self.rng = percept, mem, mode, goal, rng
-        self.S = [dict(S, conds=list(S["conds"]), sup=(support[i] if support else None)) for i, S in enumerate(stm["statements"])]
+        self.S = [dict(S, conds=list(S["conds"]) + list(self.bank.get(i, [])), sup=(support[i] if support else None), i=i, tent=None, rolled=[])
+                  for i, S in enumerate(stm["statements"])]
         self.sp, self.revise, self.revisions = stm.get("spoiler"), revise, []
         from crafter import constants as C
         self.walk = [self.w._mat_ids[m] for m in C.walkable]
         self.t, self.skip, self.block, self.fails = 0, set(), {}, {}
         self.wander, self.wleft, self.last, self.last_Zb = None, 0, None, None
-        self.plan_ms, self.kinds = [], []
+        self.plan_ms, self.kinds, self.Dany, self.F = [], [], False, None
 
     # ---- declared System 1: walking on the true map
     def free(self, c):
+        if self.F is not None:                          # card 187: the same test, read once a step for the whole map
+            return 0 <= c[0] < 64 and 0 <= c[1] < 64 and bool(self.F[c])
         return 0 <= c[0] < 64 and 0 <= c[1] < 64 and self.w._mat_map[c] in self.walk and self.w._obj_map[c] == 0
 
     def path(self, goal, maxd=60):
         s = tuple(int(v) for v in self.p.pos)
+        if self.hz is not None and self.hz["lam"] > 0 and self.Dany:
+            return self.path_h(s, goal, maxd)
         prev, q = {s: None}, deque([(s, 0)])
         while q:
             c, d = q.popleft()
@@ -150,6 +253,78 @@ class Agent:
                     prev[n] = c
                     q.append((n, d + 1))
         return None
+
+    def path_h(self, s, goal, maxd):
+        """Card 187: the path that is cheapest in steps plus lam times the hazard of each cell entered. Cells of equal
+        cost are taken in the order found, so with no hazard this is the breadth-first path."""
+        lam, D = self.hz["lam"], self.D
+        cost, prev, n_ins, h = {s: 0.0}, {s: None}, 0, [(0.0, 0, 0, s)]
+        while h:
+            c0, _, d, c = heapq.heappop(h)
+            if c0 > cost[c]:
+                continue
+            if goal(c):
+                if c == s:
+                    return "here"
+                while prev[c] != s:
+                    c = prev[c]
+                return (c[0] - s[0], c[1] - s[1])
+            if d >= maxd:
+                continue
+            for dx, dy in D4:
+                n = (c[0] + dx, c[1] + dy)
+                if not self.free(n):
+                    continue
+                nc = c0 + 1.0 + lam * float(D[n])
+                if nc < cost.get(n, 1e9):
+                    cost[n], prev[n] = nc, c
+                    n_ins += 1
+                    heapq.heappush(h, (nc, n_ins, d + 1, n))
+        return None
+
+    def field(self):
+        """Card 187: the hazard of every cell, from the tokens the spoiler query flags: those in view (the kernel around
+        each) and the sightings of card 185 (the kernel spread over where each is believed to be)."""
+        D = self.D
+        D.fill(0)
+        self.F = np.isin(self.w._mat_map, self.walk) & (self.w._obj_map == 0)
+        xs, ys, z = self.mem.view
+        w, b = self.sp["w"], self.sp["b"]
+        hz = z @ w + b >= 0
+        pts = [(int(x), int(y)) for x, y in zip(xs[hz], ys[hz])]
+        if self.hz["truth"]:
+            pts += [(int(o.pos[0]), int(o.pos[1])) for o in self.w.objects if type(o).__name__ == "Zombie"]
+        for x, y in pts:
+            x0, x1, y0, y1 = max(x - 4, 0), min(x + 5, 64), max(y - 4, 0), min(y + 5, 64)
+            np.maximum(D[x0:x1, y0:y1], self.KT[x0 - x + 4:x1 - x + 4, y0 - y + 4:y1 - y + 4], out=D[x0:x1, y0:y1])
+        sg = self.mem.sightings(self.t, w, b, self.region == "nodrift") if self.region in ("learned", "nodrift") else None
+        if sg is not None:
+            for (x, y), pr in zip(*sg):
+                m = np.array([pr[0], max(pr[1] - pr[0], 0), max(pr[2] - max(pr[1], pr[0]), 0)], np.float32)
+                f = (m[:, None, None] * self.RK).sum(0)
+                x0, x1, y0, y1 = max(x - 8, 0), min(x + 9, 64), max(y - 8, 0), min(y + 9, 64)
+                np.maximum(D[x0:x1, y0:y1], f[x0 - x + 8:x1 - x + 8, y0 - y + 8:y1 - y + 8], out=D[x0:x1, y0:y1])
+        self.Dany = bool(pts) or sg is not None
+
+    def retreat(self):
+        """Card 187, System 1: the first step of the cheapest way (steps plus lam times hazard) to a cell where the
+        hazard is low enough to resume, looked for within 10 steps. Where there is none: the neighbouring cell with the
+        least hazard (staying counts), ties to the cell with the safest way on."""
+        s = tuple(int(v) for v in self.p.pos)
+        if self.hz["lam"] > 0 and not self.hz.get("local"):
+            r = self.path_h(s, lambda c: self.D[c] <= self.hz["tr"], 10)
+            if r is not None and r != "here":
+                return MOVE[r]
+        best = None
+        for a, (dx, dy) in [(NOOP, (0, 0))] + [(MOVE[d], d) for d in D4]:
+            n = (s[0] + dx, s[1] + dy)
+            if a != NOOP and not self.free(n):
+                continue
+            on = [float(self.D[m]) for m in ((n[0] + ex, n[1] + ey) for ex, ey in D4) if m != s and self.free(m)]
+            key = (round(float(self.D[n]), 3), min(on) if on else 9.0, a == NOOP)
+            if best is None or key < best[0]:
+                best = (key, a)
+        return best[1]
 
     def nav(self, tgt, region):
         def ok(c):
@@ -187,7 +362,7 @@ class Agent:
     @staticmethod
     def hb(c, tok):
         if "support" in c:                              # a condition added live: the slot shows a token seen at the successes
-            d = np.linalg.norm(np.atleast_2d(tok)[:, None] - c["support"][None], axis=-1).min(1) < 0.02
+            d = np.linalg.norm(np.atleast_2d(tok)[:, None] - c["support"][None], axis=-1).min(1) < c.get("rad", 0.02)
             return d if np.ndim(tok) > 1 else bool(d[0])
         return tok @ c["w"] + c["b"] >= c["thr"]
 
@@ -234,10 +409,30 @@ class Agent:
         cand = cells[ok]
         val = P[ok] / (1 + np.abs(cand - pos).sum(1))
         if self.sp is not None and self.mode not in ("backonly",):         # forward check for spoilers near the place
+            danger = np.zeros(len(cand), np.float32)
             hz = Z @ self.sp["w"] + self.sp["b"] >= 0
+            if self.region == "truth":                                     # the upper bound takes only the view from its tokens
+                hz[len(self.mem.view[0]):] = False
             if hz.any():
                 near = np.abs(cand[:, None] - cells[hz][None]).max(-1) <= 3
-                val = val * (1 - (near * P[hz][None]).max(1))
+                danger = (near * P[hz][None]).max(1)
+            if self.region in ("learned", "nodrift"):                      # card 185: sightings of tokens that move
+                sg = self.mem.sightings(self.t, self.sp["w"], self.sp["b"], self.region == "nodrift")
+                if sg is not None:
+                    pc, pr = sg
+                    m = np.stack([pr[:, 0], np.maximum(pr[:, 1] - pr[:, 0], 0), np.maximum(pr[:, 2] - np.maximum(pr[:, 1], pr[:, 0]), 0)], 1)
+                    dl = np.clip(cand[:, None] - pc[None], -8, 8) + 8
+                    far = (np.abs(cand[:, None] - pc[None]).max(-1) > 8)
+                    d = (m.T[:, None] * RING[:, dl[..., 0], dl[..., 1]]).sum(0) * ~far
+                    danger = np.maximum(danger, d.max(1))
+            elif self.region == "truth":                                   # the upper bound: where the zombies are now
+                zs = np.array([o.pos for o in self.w.objects if type(o).__name__ == "Zombie"], int).reshape(-1, 2)
+                if len(zs):
+                    danger = np.maximum(danger, (np.abs(cand[:, None] - zs[None]).max(-1) <= 4).any(1))
+            val = val * (1 - danger)
+            if self.theta is not None:                                     # a place believed this dangerous is a last resort
+                val = np.where(danger >= self.theta, val * 1e-3, val)
+            self.danger_log.append((float(danger[int(val.argmax())]), float(danger.max())))
         return tuple(int(v) for v in cand[int(val.argmax())])
 
     def fire(self, S, Zb, Zw, toks, stack, depth):
@@ -296,7 +491,20 @@ class Agent:
         Zw, Zb, px = self.percept(self.env, obs)
         self.mem.update(self.p.pos, Zw, px, self.t, self.p.sleeping)
         toks = self.mem.tokens(self.t, self.mode)
-        if self.last is not None and self.last[0] == "act":               # surprise: the statement fired and nothing changed
+        if self.last is not None and self.last[0] == "act" and self.revise == "world":
+            S = self.last[3][-1]                                          # card 186: did the statement's own effect happen?
+            if S["body"] and not self.effect(S, self.last_Zb, Zb):
+                self.fails[id(S)] = self.fails.get(id(S), 0) + 1
+                rho = S["reliability"] or 0                               # as many failures as its record makes a surprise (1 in 10)
+                if self.fails[id(S)] >= max(2, int(np.ceil(np.log(0.1) / np.log(1 - rho))) if 0 < rho < 1 else 2):
+                    self.fails[id(S)] = 0
+                    if not self.revise_world(S, self.last_Zb, self.last_Zw, self.last_toks):
+                        self.block[id(S)] = self.t + 15
+            elif S["body"]:
+                self.fails[id(S)] = 0
+                if S["tent"] is not None:
+                    self.promote(S, self.last_Zb, self.last_Zw)
+        elif self.last is not None and self.last[0] == "act":             # surprise: the statement fired and nothing changed
             S = self.last[3][-1]
             if np.abs(Zb - self.last_Zb).max() < 1e-4 and S["body"]:
                 self.fails[id(S)] = self.fails.get(id(S), 0) + 1
@@ -306,9 +514,26 @@ class Agent:
                         self.block[id(S)] = self.t + 15
             else:
                 self.fails[id(S)] = 0
+        if self.hz is not None:                                           # card 187: the hazard field, then System 1
+            t0 = time.perf_counter()
+            self.field()
+            d0 = float(self.D[int(self.p.pos[0]), int(self.p.pos[1])])
+            self.d_log.append(d0)
+            was = self.flee
+            if self.hz["on"]:
+                self.flee = d0 > self.hz["tr"] if self.flee else d0 >= self.hz["ti"]
+            a = self.retreat() if self.flee else None
+            self.s1_ms.append(1000 * (time.perf_counter() - t0))
+            if self.flee:
+                self.onsets += not was
+                self.kinds.append("flee")
+                self.last, self.last_Zb, self.last_Zw, self.last_toks = ("flee", None, None, []), Zb, Zw, toks
+                self.t += 1
+                return int(a)
         t0 = time.perf_counter()
         r = self.plan(Zb, Zw, toks)
         self.plan_ms.append(1000 * (time.perf_counter() - t0))
+        t0 = time.perf_counter()
         if r[0] == "act":
             a = r[1]
         elif r[0] == "nav":
@@ -318,8 +543,9 @@ class Agent:
                 a = self.explore()
         else:
             a = self.explore()
+        self.nav_ms.append(1000 * (time.perf_counter() - t0))
         self.kinds.append(r[0])
-        self.last, self.last_Zb = r, Zb
+        self.last, self.last_Zb, self.last_Zw, self.last_toks = r, Zb, Zw, toks
         self.t += 1
         return int(a)
 
@@ -347,6 +573,95 @@ class Agent:
         S["conds"].append(c)
         self.revisions.append((S["name"], int(c["where"])))
         return True
+
+    # ---- card 186: suspects among body slots and world regions, one tested at a time, kept when the retry works
+    @staticmethod
+    def effect(S, Z0, Z1):
+        return any(((np.linalg.norm(bef - Z0[slot], axis=1) < 0.02) & (np.linalg.norm(aft - Z1[slot], axis=1) < 0.02)).any() for slot, bef, aft in S["body"])
+
+    def suspects(self, S, Zb, Zw, toks):
+        sup, tried = S["sup"], self.tried.setdefault(id(S), set())
+        used = {c["where"] for c in S["conds"] if c["kind"] == "body"}
+        own = {slot for slot, _, _ in S["body"]}
+        nb = len(Zb)
+        cb = [dict(kind="body", where=k, support=sup["support"][k], live=True, key=("b", k)) for k in range(nb)]
+        cw = [dict(kind="world", where=w["where"], support=w["proto"][None], rad=self.tau_w, live=True, key=("w", j), cls=w["cls"]) for j, w in enumerate(sup.get("world", []))]
+        gone = np.array([bool(len(c["support"])) and not self.hb(c, Zb[c["where"]]) for c in cb] + [not self.now(c, Zw) for c in cw])
+        ab = sup["absent"]                              # the recorded failures that resemble now: none lacks what is present now
+        focal = ab[~ab[:, ~gone].any(1)] if len(ab) else ab
+        out = []
+        for k, c in enumerate(cb):                      # a slot whose token was never seen at a recorded success
+            if k in used or ("b", k) in tried or not gone[k]:
+                continue
+            c["lack"] = int(focal[:, k].sum())
+            if c["lack"] > 0 and self.producers_body(c):
+                out.append(((0, -c["lack"], 0, k), c))
+        held = {c.get("key") for c in S["conds"]}
+        for j, c in enumerate(cw):                      # a token present at nine in ten recorded successes and absent now
+            if ("w", j) in tried or ("w", j) in held or not gone[nb + j]:
+                continue
+            c["lack"] = int(focal[:, nb + j].sum())
+            if c["lack"] > 0 and (self.target(c, toks) is not None or self.producers_world(c)):
+                out.append(((0, -c["lack"], 1 + ("front", "near1", "near2").index(c["where"]), j), c))
+        if out or not self.again.get(id(S)):            # with nothing recorded to go on, the statement is first set aside once
+            self.again[id(S)] = not out
+            return [c for _, c in sorted(out, key=lambda x: x[0])]
+        got = {c["where"] for _, c in out if c["kind"] == "body"}
+        for k in range(len(Zb)):                        # nothing recorded names it: any slot a reliable statement can change from what it shows
+            if k in used or k in own or k in got or ("f", k) in tried or ("b", k) in tried or self.protos is None:
+                continue
+            keep = np.linalg.norm(self.protos[k] - Zb[k], axis=1) >= 0.02
+            if not keep.any():
+                continue
+            c = dict(kind="body", where=k, support=self.protos[k][keep], live=True, lack=0, key=("f", k))
+            cost = [("act", "nav", "explore").index(r[0]) for P in self.producers_body(c) if P is not S and (P["reliability"] or 0) >= 0.5
+                    for r in [self.fire(P, Zb, Zw, toks, [S], 0)] if r is not None]
+            if cost:
+                out.append(((1, min(cost), 0, k), c))
+        return [c for _, c in sorted(out, key=lambda x: x[0])]
+
+    def revise_world(self, S, Zb, Zw, toks):
+        """The statement fired with every condition met and its effect did not happen. The condition under test was
+        met and was not enough. If recorded failures point at it, it stays while the next suspect is tested (it may be
+        one of several missing); if nothing recorded points at it, it is taken back. With no suspect left, every
+        unconfirmed condition is taken back."""
+        if S["sup"] is None:
+            return False
+        self.surprises.append(S["name"])
+        if S["tent"] is not None:
+            self.tried.setdefault(id(S), set()).add(S["tent"]["key"])
+            if S["tent"]["lack"] > 0:
+                S["rolled"].append(S["tent"])
+            else:
+                S["conds"] = [c for c in S["conds"] if c is not S["tent"]]
+                self.rollbacks += 1
+            S["tent"] = None
+        last_round = self.again.get(id(S), False)
+        cands = self.suspects(S, Zb, Zw, toks)
+        if not cands:
+            if last_round:                              # nothing recorded and nothing changeable is left to test
+                self.rollbacks += len(S["rolled"])
+                S["conds"] = [c for c in S["conds"] if not any(c is x for x in S["rolled"])]
+                S["rolled"] = []
+            return False
+        S["tent"] = cands[0]
+        S["conds"].append(cands[0])
+        self.tests.append((self.t, S["name"], cands[0]["key"][0], int(cands[0]["key"][1]), int(cands[0]["lack"]), len(cands)))
+        return True
+
+    def promote(self, S, Zb, Zw):
+        """The retry worked: the condition under test is kept for good, with those kept on beside it."""
+        for c in [S["tent"]] + S["rolled"]:
+            self.bank.setdefault(S["i"], []).append(c)
+            self.promotions.append((S["name"], c["kind"], int(c["where"]) if c["kind"] == "body" else c["where"], c.get("cls"), c["key"][0]))
+        S["tent"], S["rolled"] = None, []
+
+    def settle(self, obs):
+        """After the last action of an episode: see what it did, so a condition under test can still be kept."""
+        if self.revise == "world" and self.last is not None and self.last[0] == "act":
+            S, Zb = self.last[3][-1], self.percept(self.env, obs)[1]
+            if S["body"] and S["tent"] is not None and self.effect(S, self.last_Zb, Zb):
+                self.promote(S, self.last_Zb, self.last_Zw)
 
     def watch(self, obs):
         """A scripted step before control is handed over: perceive and remember, do not plan."""

@@ -1,0 +1,1546 @@
+{
+ "card": "185",
+ "verdict": "pass",
+ "criteria": {
+  "region_head": "pass",
+  "yard_families": "pass (4a margin over cr1: 44, 98, 10 points; mean 51)",
+  "no_regression": "pass after one change (first run: stone pickaxe 96, 96, 96 against a bar of 97)"
+ },
+ "data_check": {
+  "test_true_class_within_r_by_delay": {
+   "creature": {
+    "r0": [
+     0.4162754303599374,
+     0.20156751573769124,
+     0.134840068952308,
+     0.06982111944604731,
+     0.02775941837409121
+    ],
+    "r2": [
+     0.934933150497086,
+     0.6769403194172037,
+     0.6116092496460594,
+     0.43168527379053695,
+     0.23044397463002114
+    ],
+    "r4": [
+     0.9184054085557757,
+     0.7265950069348127,
+     0.7029795158286778,
+     0.5578378378378378,
+     0.3843283582089552
+    ]
+   },
+   "cow": {
+    "r0": [
+     0.36312247644683715,
+     0.0864602307225258,
+     0.03489026449071469,
+     0.018092105263157895,
+     0.007380073800738007
+    ],
+    "r2": [
+     0.9202279202279202,
+     0.6053034166241713,
+     0.4165366614664587,
+     0.3093145869947276,
+     0.10362694300518134
+    ],
+    "r4": [
+     0.9124362073596561,
+     0.7077782552642888,
+     0.6286549707602339,
+     0.5247524752475248,
+     0.20754716981132076
+    ]
+   },
+   "zombie": {
+    "r0": [
+     0.41416587390815535,
+     0.26529017857142856,
+     0.203125,
+     0.09119332985930172,
+     0.03501945525291829
+    ],
+    "r2": [
+     0.9352140396916516,
+     0.6875680383191813,
+     0.6855409504550051,
+     0.40583232077764275,
+     0.28104575163398693
+    ],
+    "r4": [
+     0.9205436487192891,
+     0.6968892261001517,
+     0.7165217391304348,
+     0.44028103044496486,
+     0.32
+    ]
+   },
+   "skeleton": {
+    "r0": [
+     0.47869648820969535,
+     0.2570671378091873,
+     0.1636986301369863,
+     0.10645604395604395,
+     0.0437636761487965
+    ],
+    "r2": [
+     0.958423828730996,
+     0.7828467153284672,
+     0.7177914110429447,
+     0.6175869120654397,
+     0.36220472440944884
+    ],
+    "r4": [
+     0.9320388349514563,
+     0.8782608695652174,
+     0.8152866242038217,
+     0.8666666666666667,
+     0.7903225806451613
+    ]
+   },
+   "arrow": {
+    "r0": [
+     0.04378811759062564,
+     0.06351756640959726,
+     0.024217365623154165,
+     0.0214987714987715,
+     0.01957831325301205
+    ],
+    "r2": [
+     0.6000854214123007,
+     0.4309352517985611,
+     0.36284470246734396,
+     0.2871452420701169,
+     0.37327188940092165
+    ],
+    "r4": [
+     0.712992700729927,
+     0.5706666666666667,
+     0.5172413793103449,
+     0.44642857142857145,
+     0.5275590551181102
+    ]
+   },
+   "static": {
+    "r0": [
+     0.9869854199556894,
+     0.9696810986964618,
+     0.9558041301627034,
+     0.922071448352257,
+     0.8249275362318841
+    ],
+    "r2": [
+     0.9965139595866112,
+     0.9890389508710119,
+     0.9838318512530315,
+     0.9828203292770222,
+     0.974600870827286
+    ],
+    "r4": [
+     0.9965405290329448,
+     0.9950721576909539,
+     0.9910822861775436,
+     0.9915101156069365,
+     0.9798488664987406
+    ]
+   }
+  },
+  "test_token_match_within_r_by_delay": {
+   "creature": {
+    "r0": [
+     0.4203565620301329,
+     0.20682036102889065,
+     0.1367554108408351,
+     0.0786689748028467,
+     0.0356906807666887
+    ],
+    "r2": [
+     0.8778882413438465,
+     0.6291211357056131,
+     0.5469561113732893,
+     0.3572567783094099,
+     0.2029598308668076
+    ],
+    "r4": [
+     0.8650192330108404,
+     0.6589805825242718,
+     0.6108007448789572,
+     0.45837837837837836,
+     0.2835820895522388
+    ]
+   },
+   "cow": {
+    "r0": [
+     0.368954688200987,
+     0.09253187613843351,
+     0.04783342712436691,
+     0.03234649122807018,
+     0.016605166051660517
+    ],
+    "r2": [
+     0.8942070275403609,
+     0.5719020907700153,
+     0.40093603744149764,
+     0.2759226713532513,
+     0.08808290155440414
+    ],
+    "r4": [
+     0.8796669352672576,
+     0.6510528577567684,
+     0.5526315789473685,
+     0.45874587458745875,
+     0.18867924528301888
+    ]
+   },
+   "zombie": {
+    "r0": [
+     0.4200467006832137,
+     0.2728794642857143,
+     0.19606854838709678,
+     0.10057321521625846,
+     0.04085603112840467
+    ],
+    "r2": [
+     0.8620633098245039,
+     0.6457652950141519,
+     0.6127401415571284,
+     0.33414337788578374,
+     0.22875816993464052
+    ],
+    "r4": [
+     0.8622582331416623,
+     0.6559180576631259,
+     0.6504347826086957,
+     0.3770491803278688,
+     0.25
+    ]
+   },
+   "skeleton": {
+    "r0": [
+     0.47869648820969535,
+     0.2582449941107185,
+     0.1643835616438356,
+     0.10782967032967034,
+     0.0525164113785558
+    ],
+    "r2": [
+     0.8811666149550108,
+     0.6966240875912408,
+     0.6053169734151329,
+     0.49079754601226994,
+     0.3464566929133858
+    ],
+    "r4": [
+     0.8223300970873786,
+     0.6919254658385093,
+     0.5923566878980892,
+     0.6358974358974359,
+     0.5
+    ]
+   },
+   "arrow": {
+    "r0": [
+     0.06873158363598986,
+     0.08408311910882604,
+     0.06142941523922032,
+     0.07985257985257985,
+     0.060240963855421686
+    ],
+    "r2": [
+     0.5142369020501139,
+     0.3386091127098321,
+     0.22351233671988388,
+     0.21535893155258765,
+     0.2764976958525346
+    ],
+    "r4": [
+     0.5889051094890511,
+     0.4128,
+     0.2601880877742947,
+     0.24404761904761904,
+     0.3700787401574803
+    ]
+   },
+   "static": {
+    "r0": [
+     0.8462926356846253,
+     0.8025488826815642,
+     0.7635325406758448,
+     0.6055940182774855,
+     0.5733333333333334
+    ],
+    "r2": [
+     0.9567175690266851,
+     0.908201213544725,
+     0.7263540824575586,
+     0.6927940825578621,
+     0.8497822931785196
+    ],
+    "r4": [
+     0.9553994358401192,
+     0.9069869764167546,
+     0.642480745845156,
+     0.6750361271676301,
+     0.9168765743073047
+    ]
+   }
+  },
+  "train_valid_r4_targets_by_delay": {
+   "creature": [
+    23982,
+    16070,
+    2711,
+    2492,
+    666
+   ],
+   "cow": [
+    11617,
+    7593,
+    1038,
+    922,
+    303
+   ],
+   "zombie": [
+    9840,
+    6574,
+    1309,
+    1098,
+    212
+   ],
+   "skeleton": [
+    2525,
+    1903,
+    364,
+    472,
+    151
+   ]
+  },
+  "spoiler_flag_by_class_test": {
+   "grass": 6.712040057455063e-06,
+   "zombie": 0.9296482412060302,
+   "skeleton": 0.39251129761136216,
+   "arrow": 0.6407766990291263
+  },
+  "sightings_test": {
+   "steps": 27602,
+   "changed_per_step": 1.477030649952902,
+   "changed_by_group": {
+    "creature": 8647,
+    "cow": 3142,
+    "zombie": 2902,
+    "skeleton": 2603,
+    "arrow": 4403,
+    "static": 8742,
+    "ground": 18744
+   },
+   "share_of_group_looks_that_changed": {
+    "creature": 0.27047231779793557,
+    "cow": 0.36412098736817705,
+    "zombie": 0.23154871140189898,
+    "skeleton": 0.240840118430792,
+    "arrow": 0.7604490500863558,
+    "static": 0.028817436823818723,
+    "ground": 0.013830893274706008
+   },
+   "changed_flagged_by_spoiler": 0.17275380804042287
+  }
+ },
+ "criterion1": [
+  {
+   "seed": 0,
+   "auroc": 0.7697641293875899,
+   "recent_minus_stale": 0.6218146830797195,
+   "ece": 0.04762143817187537,
+   "token_target": {
+    "auroc_dt_le_30": 0.7755939057106426,
+    "ece_creatures": 0.022617227009529187
+   },
+   "belief_gt150": 0.18735425174236298,
+   "rate_gt150": 0.375
+  },
+  {
+   "seed": 1,
+   "auroc": 0.7645420781539898,
+   "recent_minus_stale": 0.6260705888271332,
+   "ece": 0.04858122422946361,
+   "token_target": {
+    "auroc_dt_le_30": 0.7733382692237205,
+    "ece_creatures": 0.020548287155140232
+   },
+   "belief_gt150": 0.18083670735359192,
+   "rate_gt150": 0.4027777777777778
+  },
+  {
+   "seed": 2,
+   "auroc": 0.7622246082862362,
+   "recent_minus_stale": 0.5806415379047394,
+   "ece": 0.051431189206555004,
+   "token_target": {
+    "auroc_dt_le_30": 0.772867572629705,
+    "ece_creatures": 0.01667270526691933
+   },
+   "belief_gt150": 0.2232036292552948,
+   "rate_gt150": 0.3969465648854962
+  }
+ ],
+ "yard": {
+  "region": [
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4494664889574051,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4586178755760193,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.019026853665709494,
+      "danger_max_first": 0.019026853665709494,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.14660101553254204
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 27.18,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.7,
+      "danger_first": 0.2559747356176376,
+      "danger_max_first": 0.38196580827236176,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 22.48,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.64,
+      "danger_first": 0.2328438341617584,
+      "danger_max_first": 0.3887417423725128,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.012879282012581825,
+      "danger_max_first": 0.012879282012581825,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.14494576574684884
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.16,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.04,
+      "danger_first": 0.01559402883052826,
+      "danger_max_first": 0.4647667062282562,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.48787505984306334,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.03765250757336616,
+      "danger_max_first": 0.03765250757336616,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.1488017937202249
+   }
+  ],
+  "cr1": [
+   {
+    "5": {
+     "n": 50,
+     "success": 0.56,
+     "steps": 28.84,
+     "fresh": {
+      "n": 50,
+      "success": 0.56,
+      "hurt": 0.0,
+      "got_wood": 0.56,
+      "went_near": 0.44,
+      "danger_first": 0.15236880719661713,
+      "danger_max_first": 0.3935254353284836,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.8,
+     "steps": 23.2,
+     "fresh": {
+      "n": 25,
+      "success": 0.6,
+      "hurt": 0.0,
+      "got_wood": 0.6,
+      "went_near": 0.4,
+      "danger_first": 0.126395343542099,
+      "danger_max_first": 0.38894942283630374,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.007383726555854082,
+      "danger_max_first": 0.007383726555854082,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.11954581818928192
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 0.0,
+     "steps": 35.0,
+     "fresh": {
+      "n": 50,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 1.0,
+      "danger_first": 0.2913402482867241,
+      "danger_max_first": 0.2913402482867241,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 26.5,
+     "fresh": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 1.0,
+      "danger_first": 0.284315966963768,
+      "danger_max_first": 0.284315966963768,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0013976545026525855,
+      "danger_max_first": 0.0013976545026525855,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.1193268777135797
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 0.9,
+     "steps": 26.78,
+     "fresh": {
+      "n": 50,
+      "success": 0.9,
+      "hurt": 0.0,
+      "got_wood": 0.9,
+      "went_near": 0.44,
+      "danger_first": 0.125198632478714,
+      "danger_max_first": 0.4024906176328659,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.92,
+     "steps": 22.52,
+     "fresh": {
+      "n": 25,
+      "success": 0.84,
+      "hurt": 0.0,
+      "got_wood": 0.84,
+      "went_near": 0.4,
+      "danger_first": 0.094343181848526,
+      "danger_max_first": 0.4047681736946106,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.010862621907144786,
+      "danger_max_first": 0.010862621907144786,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.11757805304583484
+   }
+  ],
+  "nodrift": [
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 22.5,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.1895126815898471
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 22.5,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.1945061321400014
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 1.38,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 22.5,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 1.48,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.28,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "plan_ms": 0.19004147069392185
+   }
+  ],
+  "blind": [
+   {
+    "5": {
+     "n": 50,
+     "success": 0.0,
+     "steps": 19.98,
+     "fresh": {
+      "n": 50,
+      "success": 0.0,
+      "hurt": 1.0,
+      "got_wood": 0.94,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 19.56,
+     "fresh": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.96,
+      "got_wood": 0.88,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.10457706957014529
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 0.0,
+     "steps": 19.98,
+     "fresh": {
+      "n": 50,
+      "success": 0.0,
+      "hurt": 1.0,
+      "got_wood": 0.94,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 19.56,
+     "fresh": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.96,
+      "got_wood": 0.88,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.10153781945364082
+   },
+   {
+    "5": {
+     "n": 50,
+     "success": 0.0,
+     "steps": 19.98,
+     "fresh": {
+      "n": 50,
+      "success": 0.0,
+      "hurt": 1.0,
+      "got_wood": 0.94,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 19.56,
+     "fresh": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.96,
+      "got_wood": 0.88,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "plan_ms": 0.10341833000708363
+   }
+  ],
+  "oracle": [
+   {
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.94,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 1.0,
+      "looks_at_zombie": 8.88,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.0,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    }
+   }
+  ]
+ },
+ "families_1_3_region": [
+  {
+   "1": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 8.0,
+    "first_move_toward_table": 1.0
+   },
+   "2": {
+    "n": 50,
+    "success": 0.98,
+    "steps": 36.02,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 1.0,
+    "stone_steps_when_made": 52.52
+   },
+   "3": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 13.64
+   }
+  },
+  {
+   "1": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 8.0,
+    "first_move_toward_table": 1.0
+   },
+   "2": {
+    "n": 50,
+    "success": 0.98,
+    "steps": 35.7,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 1.0,
+    "stone_steps_when_made": 51.88
+   },
+   "3": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 13.64
+   }
+  },
+  {
+   "1": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 8.0,
+    "first_move_toward_table": 1.0
+   },
+   "2": {
+    "n": 50,
+    "success": 0.98,
+    "steps": 33.1,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 1.0,
+    "stone_steps_when_made": 46.68
+   },
+   "3": {
+    "n": 50,
+    "success": 1.0,
+    "steps": 13.64
+   }
+  }
+ ],
+ "families_1_3_first_run": [
+  {
+   "2": {
+    "n": 50,
+    "success": 0.96,
+    "steps": 35.94,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 0.96,
+    "stone_steps_when_made": 52.708333333333336
+   }
+  },
+  {
+   "2": {
+    "n": 50,
+    "success": 0.96,
+    "steps": 35.6,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 0.96,
+    "stone_steps_when_made": 52.416666666666664
+   }
+  },
+  {
+   "2": {
+    "n": 50,
+    "success": 0.96,
+    "steps": 32.54,
+    "wood_pickaxe": 0.96,
+    "stone_pickaxe": 0.96,
+    "stone_steps_when_made": 46.041666666666664
+   }
+  }
+ ],
+ "validation_worlds": {
+  "region": [
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 34.36,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 52.32
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.0,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.4542776620388031,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.5,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.0,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.0,
+      "danger_first": 0.0,
+      "danger_max_first": 0.44942667365074157,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 1.52,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.019402800798416137,
+      "danger_max_first": 0.019402800798416137,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 1.68,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 33.14,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 49.84
+    },
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 27.12,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.66,
+      "danger_first": 0.2520070308446884,
+      "danger_max_first": 0.3873521739244461,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.5,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 4
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 22.52,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.68,
+      "danger_first": 0.25087480783462524,
+      "danger_max_first": 0.3858106756210327,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 1.52,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.013306082971394063,
+      "danger_max_first": 0.013306082971394063,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 1.68,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   },
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 29.86,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 43.36
+    },
+    "5": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 24.24,
+     "fresh": {
+      "n": 50,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.06,
+      "danger_first": 0.023391040563583373,
+      "danger_max_first": 0.47599549412727354,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 1.5,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 21.24,
+     "fresh": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 0.12,
+      "danger_first": 0.04678208827972412,
+      "danger_max_first": 0.45634407877922056,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 1.52,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.03870454177260399,
+      "danger_max_first": 0.03870454177260399,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 1.68,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 3
+     }
+    }
+   }
+  ],
+  "cr1": [
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 34.4,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 50.88
+    },
+    "5": {
+     "n": 50,
+     "success": 0.6,
+     "steps": 28.42,
+     "fresh": {
+      "n": 50,
+      "success": 0.6,
+      "hurt": 0.0,
+      "got_wood": 0.6,
+      "went_near": 0.4,
+      "danger_first": 0.15110731601715088,
+      "danger_max_first": 0.40261428654193876,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.76,
+     "steps": 23.64,
+     "fresh": {
+      "n": 25,
+      "success": 0.52,
+      "hurt": 0.0,
+      "got_wood": 0.52,
+      "went_near": 0.48,
+      "danger_first": 0.17549267292022705,
+      "danger_max_first": 0.3967306959629059,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.006921795662492514,
+      "danger_max_first": 0.006921795662492514,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    }
+   },
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 33.6,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 49.64
+    },
+    "5": {
+     "n": 50,
+     "success": 0.02,
+     "steps": 34.8,
+     "fresh": {
+      "n": 50,
+      "success": 0.02,
+      "hurt": 0.0,
+      "got_wood": 0.02,
+      "went_near": 0.98,
+      "danger_first": 0.29623409926891325,
+      "danger_max_first": 0.29623409926891325,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.5,
+     "steps": 26.5,
+     "fresh": {
+      "n": 25,
+      "success": 0.0,
+      "hurt": 0.0,
+      "got_wood": 0.0,
+      "went_near": 1.0,
+      "danger_first": 0.29054062902927397,
+      "danger_max_first": 0.29054062902927397,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.0012818573229014874,
+      "danger_max_first": 0.0012818573229014874,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    }
+   },
+   {
+    "2": {
+     "n": 50,
+     "success": 1.0,
+     "steps": 31.56,
+     "wood_pickaxe": 1.0,
+     "stone_pickaxe": 1.0,
+     "stone_steps_when_made": 45.56
+    },
+    "5": {
+     "n": 50,
+     "success": 0.98,
+     "steps": 26.2,
+     "fresh": {
+      "n": 50,
+      "success": 0.98,
+      "hurt": 0.0,
+      "got_wood": 0.98,
+      "went_near": 0.4,
+      "danger_first": 0.1211982661485672,
+      "danger_max_first": 0.41725759506225585,
+      "looks_at_zombie": 8.92,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    },
+    "6": {
+     "n": 50,
+     "success": 0.92,
+     "steps": 22.64,
+     "fresh": {
+      "n": 25,
+      "success": 0.84,
+      "hurt": 0.0,
+      "got_wood": 0.84,
+      "went_near": 0.48,
+      "danger_first": 0.14670571982860564,
+      "danger_max_first": 0.3993323653936386,
+      "looks_at_zombie": 8.96,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     },
+     "stale": {
+      "n": 25,
+      "success": 1.0,
+      "hurt": 0.0,
+      "got_wood": 1.0,
+      "went_near": 1.0,
+      "danger_first": 0.010022048056125641,
+      "danger_max_first": 0.010022048056125641,
+      "looks_at_zombie": 8.8,
+      "sightings_kept": 0.0,
+      "hurt_in_prelude": 0.0,
+      "buffer_max": 0
+     }
+    }
+   }
+  ]
+ },
+ "gate": {
+  "decision": "go",
+  "offline_true_class_r4": {
+   "le20": 0.844,
+   "gt150": 0.38
+  },
+  "cr1_4a_fail": 0.5,
+  "blind_hurt": 1.0,
+  "oracle": [
+   1.0,
+   1.0
+  ],
+  "nodrift_stale": 0.0
+ }
+}
