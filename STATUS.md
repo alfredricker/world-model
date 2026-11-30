@@ -29,8 +29,11 @@ Overwritten each session. At most 40 lines.
   has seen); (2) **the body through a night**: nothing restores food or drink inside, and slots are filled only once in danger; (3) **a false alarm
   has no cost** in the agent's choice to close in; (4) body thresholds set by hand (drink started at 1 or 0); (5) nine achievements have no statement;
   (6) night perception gaps (card 190); (7) no sword is wanted before a fight; a kept condition is never removed.
-- **Next decision (the user's):** go-ahead to draft card 195's revision: a room on open ground from carried stone (or places learned from recorded
-  play), with closing in weighed against its cost. And: card 194 into a version, or kept?
+- **[Card 196](experiments/196-unified-event-segments-and-condition-planner/card.md) (one planner ranked by belief; no `asleep` flag): building, gate in progress** (status left `draft` for the user).
+  - Sleep found from the frame token with no flag (recall 1.0, precision 0.97 on test); statements unchanged. One additive pain model (creature 0.89/0.86,
+    empty vital 0.86/0.84 AUROC). `tools/card196/`, `--u196` in `tools/card184/run.py`.
+  - Gate, seed 0, of 16 (6c, 6d, 5a, 600 days): cr5 12, 10, 14, 13; u196 after the second review 13, 10, 10, 15; no world events 8, 2, 9, 11.
+    Fails on 5a (3 deaths: retreat caught, late clear fails) and on 6c's 40-point margin (31; restating it is the user's call).
 - **Declared:** the pose with facing; "asleep" (also the end of a try); which body slot is which; a pain signal; the true map for walking.
   **This Crafter install differs from the published rules:** table 2 wood, furnace 4 stone, a felled tree becomes grass, distances are Manhattan.
 - **Setup.** Crafter, `graph.py`, `index.py`: `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python` (`bin/prun` in front for the last two).

@@ -22,6 +22,8 @@ arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sy
 SEED, TOK, DATA, SHOTS = int(arg("--seed", 0)), arg("--tokens", "z"), arg("--data", "full"), int(arg("--shots", 0))
 QUIET = "--quiet" in sys.argv
 BRACKET, OUTD = "--bracket" in sys.argv, arg("--out", "183")      # card 191: a try ends when the agent has control again
+SEG = "--seg" in sys.argv                               # card 196: the same, with no "asleep" flag: boundaries in the frame token
+BRACKET = BRACKET or SEG
 
 import mem as M                                         # noqa: E402
 from mem import K                                       # noqa: E402
@@ -77,6 +79,11 @@ def table(D, Zw, Zb, tau):
     T["end"], T["awake"] = ends(D), ~D["sleep"]
     if BRACKET:                                         # a try whose action leaves the agent without control ends when control is back
         T["ok"] = ~D["sleep"] & (T["end"] < n) & (D["ep"][np.minimum(T["end"], n - 1)] == D["ep"])
+    if SEG:                                             # card 196: an action takes control away when most of its tries open a stretch;
+        held = T["end"] - np.arange(n) > 1              # the few tries of other actions that opened one (a placement that changed the frame) are left out
+        a_ = T["act"]
+        share = np.array([held[T["ok"] & (a_ == a)].mean() if (T["ok"] & (a_ == a)).any() else 0.0 for a in range(len(ACTS))])
+        T["ok"] &= ~(held & (share[a_] <= 0.5))
     return T
 
 
@@ -367,6 +374,16 @@ def auroc(s, y):
 # ---------------------------------------------------------------- run
 Dtr = load(["train"] + (["poke"] if DATA == "full" else []))
 Dte = load(["test", "poke_test"])
+if SEG:                                                 # card 196: "no control" is the inside of a stretch an action set off; truth kept for scoring
+    import seg as SG
+    for D_ in (Dtr, Dte):
+        D_["G"] = np.concatenate([SG.frame_token(D_["obs"][i:i + 20000]) for i in range(0, len(D_["ep"]), 20000)])
+    SEG_CUT = SG.cut_of(SG.step_change(Dtr["G"], Dtr["ep"], Dtr["pos"]), Dtr["ep"])
+    for D_ in (Dtr, Dte):
+        _, opened_, inside_ = SG.ends(SG.step_change(D_["G"], D_["ep"], D_["pos"]) > SEG_CUT, D_["ep"], D_["pos"])
+        D_["sleep_true"], D_["sleep"] = D_["sleep"], inside_
+    print(f"card 196 segments: cut {SEG_CUT:.4f}; stretches opened {int(opened_.sum())} on test; steps inside, learning {Dtr['sleep'].mean():.3f}"
+          f" (true asleep {Dtr['sleep_true'].mean():.3f})", flush=True)
 Ztr_w, Ztr_b = toks(Dtr)
 Zte_w, Zte_b = toks(Dte)
 if TOK == "truth":

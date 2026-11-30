@@ -10,7 +10,7 @@ what its actions will cause, remembers what matters, and uses all of that to
 reach goals it was not trained on. Benchmarks proceed in increasing complexity.
 Simple models should begin with simple benchmarks, i.e. MiniGrid. Progress could look like `Mgrid -> robot manipulation in simulation (OGBench) -> Crafter and Minecraft -> real robots`
 
-The main insight of the model is P12. The agent should work towards satisfying
+One of the main insights of the model is P12. The agent should work towards satisfying
 latent goals through a hierarchy. First, it should be able to infer proximity to 
 completing a given goal based on its state. When a goal is achieved, either by
 demonstration or exploration, the agent should be able to infer the *conditions* that
@@ -18,6 +18,13 @@ allowed for successful completion. These conditions themselves are sub goals
 of a higher order goal, as they must be met in order to achieve the higher order
 goal. This hierarchy extends down to primitive actions, and should allow for 
 System 1 thinking (P21).
+
+Another important insight is that to engineer a powerful model, you must think about
+how systems are *similar*, not how they are different. For example, you may think to design
+a component that learns when a condition is "spoiled" by an action. If you think in 
+terms of unified learning, the key application of the insight is that this component is a
+targeted rebuild of a more fundamental system: learning how a change of state affects 
+abstract conditions.
 
 Every experiment serves one or more properties below. A proposed change or a
 change of direction must say which property it moves toward and why the
