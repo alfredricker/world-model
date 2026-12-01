@@ -1,0 +1,295 @@
+{
+ "card": "197",
+ "seed": 0,
+ "decision": "revise",
+ "gate": "no-go",
+ "check1": {
+  "statements": 17,
+  "sleep_slots": [
+   0,
+   2,
+   3
+  ],
+  "drift_found_for": [
+   "food",
+   "drink",
+   "energy"
+  ],
+  "pain_preconditions_z": [
+   [
+    "body",
+    "1",
+    "3"
+   ],
+   [
+    "body",
+    "1",
+    "9"
+   ],
+   [
+    "body",
+    "2",
+    "9"
+   ],
+   [
+    "body",
+    "3",
+    "0"
+   ],
+   [
+    "body",
+    "6",
+    "8"
+   ],
+   [
+    "body",
+    "13",
+    "3"
+   ],
+   [
+    "near",
+    "1",
+    "None"
+   ],
+   [
+    "near",
+    "2",
+    "None"
+   ],
+   [
+    "near",
+    "3",
+    "None"
+   ],
+   [
+    "regime",
+    "0",
+    "None"
+   ]
+  ],
+  "pain_preconditions_truth": [],
+  "pain_auroc_z": {
+   "test": {
+    "creature": {
+     "n": 339,
+     "auroc": 0.8446695845825613
+    },
+    "empty_vital": {
+     "n": 4,
+     "auroc": 0.7724386057565356
+    }
+   },
+   "neglect_test": {
+    "creature": {
+     "n": 237,
+     "auroc": 0.8397805310790059
+    },
+    "empty_vital": {
+     "n": 44,
+     "auroc": 0.7670109219402506
+    }
+   }
+  },
+  "pain_auroc_truth": {
+   "test": {
+    "creature": {
+     "n": 339,
+     "auroc": 0.5
+    },
+    "empty_vital": {
+     "n": 4,
+     "auroc": 0.5
+    }
+   },
+   "neglect_test": {
+    "creature": {
+     "n": 237,
+     "auroc": 0.5
+    },
+    "empty_vital": {
+     "n": 44,
+     "auroc": 0.5
+    }
+   }
+  }
+ },
+ "check2": {
+  "n": 132,
+  "spoiled": 13,
+  "flagged": 71,
+  "precision": 0.1267605633802817,
+  "recall": 0.6923076923076923,
+  "by_start": {
+   "drink_low": 38,
+   "flagged_near": 130
+  }
+ },
+ "world_events": {
+  "z": {
+   "approach": {
+    "stay": 0.10091014922213991,
+    "away": 0.016051977832982994,
+    "toward": 0.44237050863275784,
+    "across": 0.15526097763048882
+   },
+   "leave": {
+    "stay": 0.15013906447534767,
+    "away": 0.5514075887392901,
+    "toward": 0.5833333333333334,
+    "across": 0.3601511879049676
+   },
+   "arrive": 0.048599932702189
+  },
+  "truth": {
+   "approach": {
+    "stay": 0.04712491222594991,
+    "away": 0.004631058968817536,
+    "toward": 0.1786389413988658,
+    "across": 0.05194063926940639
+   },
+   "leave": {
+    "stay": 0.08848050201703272,
+    "away": 0.4397076735688185,
+    "toward": 0.0,
+    "across": 0.22077922077922077
+   },
+   "arrive": 0.03623570614793873
+  }
+ },
+ "first_builds": {
+  "raw_contrast": {
+   "z_preconditions": [
+    "near 1"
+   ],
+   "auroc_creature": [
+    0.755,
+    0.723
+   ],
+   "auroc_empty_vital": [
+    0.42,
+    0.429
+   ],
+   "check2": {
+    "precision": 0.185,
+    "recall": 0.385
+   }
+  },
+  "focal_without_count": {
+   "z_preconditions": 51,
+   "check2": {
+    "precision": 0.127,
+    "recall": 0.692
+   }
+  }
+ },
+ "data_checks_user_rule": {
+  "z": {
+   "preconditions": 16,
+   "auroc": {
+    "test": {
+     "creature": {
+      "n": 339,
+      "auroc": 0.86758729795224
+     },
+     "empty_vital": {
+      "n": 4,
+      "auroc": 0.8130908370742013
+     }
+    },
+    "neglect_test": {
+     "creature": {
+      "n": 237,
+      "auroc": 0.8473510160874297
+     },
+     "empty_vital": {
+      "n": 44,
+      "auroc": 0.7845631223899775
+     }
+    }
+   },
+   "check2": {
+    "sleeps": 248,
+    "a": {
+     "n": 33,
+     "exact": 0.8787878787878788,
+     "empty_true": 7,
+     "empty_pred": 5,
+     "precision": 1.0,
+     "recall": 0.7142857142857143
+    },
+    "b": {
+     "creature_spoiled": 5,
+     "safe": 233,
+     "auroc": 0.8806866952789699
+    }
+   }
+  },
+  "truth": {
+   "preconditions": 22,
+   "auroc": {
+    "test": {
+     "creature": {
+      "n": 339,
+      "auroc": 0.8060069652973649
+     },
+     "empty_vital": {
+      "n": 4,
+      "auroc": 0.817982571956694
+     }
+    },
+    "neglect_test": {
+     "creature": {
+      "n": 237,
+      "auroc": 0.8054973088219946
+     },
+     "empty_vital": {
+      "n": 44,
+      "auroc": 0.8628140057822037
+     }
+    }
+   }
+  }
+ },
+ "gate_results": {
+  "cr5": {
+   "21": 12,
+   "23": 10,
+   "10": 14,
+   "20": 13,
+   "6": 16
+  },
+  "u197": {
+   "21": 0,
+   "23": 0,
+   "10": 12,
+   "20": 0,
+   "6": 16,
+   "ms": 2.02
+  },
+  "u197_noworld": {
+   "21": 0,
+   "23": 0,
+   "10": 11,
+   "20": 0,
+   "6": 16,
+   "ms": 1.58
+  },
+  "upper_bound": {
+   "21": 9,
+   "23": 2,
+   "10": 1,
+   "20": 3,
+   "6": 2,
+   "ms": 0.98
+  }
+ },
+ "deaths": {
+  "u197": {
+   "21": 16,
+   "23": 13,
+   "10": 1,
+   "20": 16
+  }
+ },
+ "sleeps_u197": 0
+}

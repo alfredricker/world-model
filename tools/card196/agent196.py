@@ -95,30 +95,44 @@ class U196(A.Agent):
             t = t1
         return lg, cur
 
-    def exposure(self, phases, d0):
-        """Expected number of pain onsets over phases [(steps, body idx or None to go on from the last, first-step mode,
-        inside)], the body tokens and the flagged token's distance carried forward by the learned rates."""
-        p = np.zeros(5); p[d0] = 1.0
+    def exposure(self, phases, d0s):
+        """Expected health lost over phases [(steps, body idx or None to go on from the last, mode, inside[, gone])]: the
+        body's rates, plus each flagged token's rate at its distance, every token carried by the learned chase record
+        (rates add: two zombies hurt twice). mode is one for all tokens or one per token; "x*" holds x for the whole
+        phase, otherwise it applies to the first step. gone: the tokens no longer there at the phase's end, or one
+        distance state every token is at then."""
+        P = []
+        for d in ([d0s] if np.isscalar(d0s) else d0s):
+            p = np.zeros(5); p[d] = 1.0; P.append(p)
         E, cur = 0.0, None
-        for L, idx, mode, inside in phases:
+        for ph in phases:
+            L, idx, mode, inside = ph[:4]
             L = int(max(L, 1))
             lg, cur = self.body_logits(idx if idx is not None else cur, L, inside)
-            H = lg[:, None] + self.wd[None]               # expected health lost per step (rates add; being inside discounts nothing)
-            if self.world and mode.endswith("*"):        # a mode held for the whole phase (a retreat, an approach, a strike)
-                P0 = self.R["chase"][mode[:-1]]
-                ps = np.empty((L, 5)); ps[0] = p
-                for t in range(1, L):
-                    ps[t] = ps[t - 1] @ P0
-                p = ps[-1] @ P0
-            elif self.world:
-                P0 = self.R["chase"][mode] if mode in ("stay", "away", "toward") else self.P_neutral
-                ps = np.empty((L, 5)); ps[0] = p
-                if L > 1:
-                    ps[1:] = (p @ P0) @ self.Pn_pow[:L - 1]
-                p = ps[-1] @ (P0 if L == 1 else self.P_neutral)
-            else:
-                ps = np.repeat(p[None], L, 0)
-            E += float((ps * H).sum())
+            E += float(lg.sum())
+            for j, p in enumerate(P):
+                m = mode[j] if isinstance(mode, list) else mode
+                if not self.world:
+                    E += L * float(p @ self.wd)
+                    continue
+                if m.endswith("*"):
+                    P0 = self.R["chase"][m[:-1]]
+                    ps = np.empty((L, 5)); ps[0] = p
+                    for t in range(1, L):
+                        ps[t] = ps[t - 1] @ P0
+                    P[j] = ps[-1] @ P0
+                else:
+                    P0 = self.R["chase"][m] if m in ("stay", "away", "toward") else self.P_neutral
+                    ps = np.empty((L, 5)); ps[0] = p
+                    if L > 1:
+                        ps[1:] = (p @ P0) @ self.Pn_pow[:L - 1]
+                    P[j] = ps[-1] @ (P0 if L == 1 else self.P_neutral)
+                E += float((ps @ self.wd).sum())
+            gone = ph[4] if len(ph) > 4 else ()
+            if isinstance(gone, int):                   # every token now at this distance state (a retreat's end)
+                P = [np.eye(5)[gone] for _ in P]
+            elif gone:
+                P = [p for j, p in enumerate(P) if j not in gone] or [np.eye(5)[4]]
         return E, cur
 
     # ---- segments: no "asleep" flag
@@ -156,8 +170,8 @@ class U196(A.Agent):
             return 30
         return d["by_token"].get(int(idx[d["slot"]]), d["mean"])
 
-    def nearest_flag(self):
-        """The nearest flagged token that moves: in view, or remembered (card 185's sightings) where the region head believes a like
+    def flags(self):
+        """Every flagged token that moves within 4 cells, nearest first (distance state 0..3, cell): in view, or remembered (card 185's sightings) where the region head believes a like
         token is still within 2 cells of where it was seen."""
         xs, ys, z = self.mem.view
         hz = z @ self.sp["w"] + self.sp["b"] >= 0
@@ -167,16 +181,18 @@ class U196(A.Agent):
         sg = self.mem.sightings(self.t, self.sp["w"], self.sp["b"], False) if self.mem.rhead is not None else None
         if sg is not None:
             pts.append(sg[0][sg[1][:, 1] >= 0.5].astype(int).reshape(-1, 2))
-        pts = np.concatenate(pts)
-        if not len(pts):
-            return 4, None
+        pts = np.unique(np.concatenate(pts), axis=0)
         me = np.array(self.p.pos, int)
-        d = np.abs(pts - me).max(1)
-        j = int(d.argmin())
-        return int(min(d[j], 5)) - 1, pts[j]
+        d = np.abs(pts - me).max(1) if len(pts) else np.zeros(0, int)
+        o = [j for j in np.argsort(d, kind="stable") if 1 <= d[j] <= 4] if len(pts) else []
+        if not o:
+            return [4], [None]
+        return [int(d[j]) - 1 for j in o], [pts[j] for j in o]
 
     def mode_of(self, a, tok):
-        """What the agent's step does to its distance from the token: stay, away or toward."""
+        """What the agent's step does to its distance from the token: stay, away or toward (one per token for a list)."""
+        if isinstance(tok, list):
+            return [self.mode_of(a, t) for t in tok]
         if tok is None or a not in (A.LEFT, A.RIGHT, A.UP, A.DOWN):
             return "stay"
         me = np.array(self.p.pos, int)
@@ -220,7 +236,7 @@ class U196(A.Agent):
 
     def decide(self, Zb, Zw, toks):
         idx = self.idx(Zb)
-        d0, tok = self.nearest_flag()
+        d0, tok = self.flags()
         rg, Lg = self.goal_chain(Zb, Zw, toks)
         a_g = self.first_action(rg)
         cands = []
@@ -257,18 +273,17 @@ class U196(A.Agent):
                     ph1, after1, rel1 = self.event(S, r, after2, None, Zb, False)
                     E, _ = self.exposure(ph2 + ph1 + [(Lg, after1, "neutral", 0)], d0)
                     cands.append((np.log(rel2 * rel1) - E, f"prefix:{S2['i']}>{S['i']}", r2))
-        if tok is not None and self.hz.get("sclear") is not None:
+        if tok[0] is not None and self.hz.get("sclear") is not None:
             Sc = self.S[self.hz["sclear"]]
-            k = 1.0 / max(Sc["reliability"] or 0.0, 0.05)
-            appr = max(int(np.abs(tok - np.array(self.p.pos, int)).sum()) - 1, 0)
-            E1, _ = self.exposure([(appr, idx, "toward*", 0), (int(np.ceil(k)), None, "stay*", 0)], d0)
-            E2, _ = self.exposure([(Lg, self.body_logits(idx, appr + int(np.ceil(k)))[1], "neutral", 0)], 4)
-            cands.append((-(E1 + E2), "clear", None))
+            k = int(np.ceil(1.0 / max(Sc["reliability"] or 0.0, 0.05)))
+            appr = max(int(np.abs(tok[0] - np.array(self.p.pos, int)).sum()) - 1, 0)
+            n = len(tok)                                # clearing removes the nearest; the others go on as they would
+            E, _ = self.exposure([(appr, idx, ["toward*"] + ["neutral"] * (n - 1), 0), (k, None, "stay*", 0, {0}), (Lg, None, "neutral", 0)], d0)
+            cands.append((-E, "clear", None))
             a, Lr = self.away()
             if a is not None and Lr:                    # like clear, a complete event: the least-pain retreat to a cell no flagged
-                E1, _ = self.exposure([(Lr, idx, "away*", 0)], d0)          # token's rate reaches, then the goal from there
-                E2, _ = self.exposure([(Lg, self.body_logits(idx, Lr)[1], "neutral", 0)], 4)
-                cands.append((-(E1 + E2), "away", a))
+                E, _ = self.exposure([(Lr, idx, "away*", 0, 3), (Lg, None, "neutral", 0)], d0)   # token's rate reaches; the
+                cands.append((-E, "away", a))           # tokens are still there, at distance 4, and may close again
             elif a is not None:                         # no such cell within 10 steps: one step, then on from where it leaves things
                 E, _ = self.exposure([(1, idx, self.mode_of(a, tok), 0), (Lg + 2, None, "neutral", 0)], d0)
                 cands.append((-E, "away", a))
@@ -373,6 +388,19 @@ class U196(A.Agent):
         if a is None:
             a, kind, r = A.NOOP, "idle", ("idle", None, None, [])
         self.choice_log.append(kind)
+        import os
+        if os.environ.get("TRACE196"):                  # diagnostic only: the truth is read here for printing, never for acting
+            s0 = np.array(self.p.pos, int)
+            zs = [tuple(np.array(o.pos, int) - s0) for o in self.w.objects if type(o).__name__ == "Zombie"]
+            zs = [z for z in zs if max(abs(z[0]), abs(z[1])) <= 4]
+            if self.t == 0 or zs or kind in ("clear", "away"):
+                xs, ys, z = self.mem.view
+                S = self.S[self.hz["sclear"]]
+                fc = next(c for c in S["conds"] if c["kind"] == "world" and c["where"] == "front")
+                m = self.hb(fc, z) & (z @ self.sp["w"] + self.sp["b"] >= 0)
+                pts = [tuple(v) for v in (np.stack([xs[m], ys[m]], 1) - s0).tolist()]
+                aw = self.away() if kind in ("clear", "away") else None
+                print(f"TR t{self.t} hp{self.p.inventory['health']} {kind} a{a} face{tuple(self.p.facing)} zombie{zs} strikable{pts[:4]} Dhere{float(self.D[tuple(s0)]):.3f} awayLr{aw[1] if aw else '-'} top{[(round(float(c[0]),3), c[1]) for c in cands[:3]]}", flush=True)
         self.in_maint = kind.startswith("prefix")
         self.kinds.append(("open:" if self.open else "") + ("m:" if self.in_maint else "") + (r[0] if isinstance(r, tuple) else kind))
         if not self.open:

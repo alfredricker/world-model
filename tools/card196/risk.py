@@ -132,7 +132,7 @@ def closure():
     return loss
 for _ in range(3):
     opt.step(closure)
-wn = np.r_[sp_(th).detach().numpy().copy(), 0.0]        # per-token and per-distance rates of health lost; no inside factor
+wn = np.r_[sp_(th).detach().numpy().copy(), 0.0]        # placeholder, replaced below by rate x severity
 bn = float(sp_(b0).detach())
 
 
@@ -167,18 +167,44 @@ def closure_b():
 for _ in range(3):
     optb.step(closure_b)
 wb, bbn = sp_(thb).detach().numpy(), float(sp_(bb).detach())
+# the user's second review: chance of pain (fitted on 0/1, so 2-point hits and deaths do not drown 1-point empty vitals)
+# times each cause's mean health lost when it fires. A pain step's health lost is shared among the causes present in
+# proportion to their rates (the additive form's own attribution); severity = shared health lost / shared pain count.
+lam_b = Xc.numpy() @ wb + bbn
+pm = yb.numpy() > 0
+resp = Xc.numpy()[pm] * wb[None] / lam_b[pm, None]
+yl = y.numpy()[pm]
+sev = (resp * yl[:, None]).sum(0) / np.maximum(resp.sum(0), 1e-9)
+sev = np.where(resp.sum(0) >= 3, sev, float(yl.mean()))           # a cause seen in under 3 pain steps: the mean
+sev0 = float(((bbn / lam_b[pm]) * yl).sum() / max((bbn / lam_b[pm]).sum(), 1e-9))
+wn = np.r_[wb * sev, 0.0]                                # expected health lost per step, per cause
+bn = bbn * sev0
+res["severity"] = dict(near=sev[NB:NB + 4].round(2).tolist(), base=round(sev0, 2),
+                       body_mean=round(float(sev[:NB][used[:NB] >= 50].mean()), 2))
+res["severity"]["by_count"] = {}
+for s_ in (1, 2, 3):
+    cnt = np.concatenate([f["inv"][:, s_] for f in tr]); tk = np.concatenate([f["idx"][:, s_] for f in tr])
+    res["severity"]["by_count"][s_] = {int(np.bincount(cnt[tk == u]).argmax()): (round(float(sev[OFF[s_] + u]), 2), round(float(resp[:, OFF[s_] + u].sum()), 1))
+                                       for u in range(NP[s_]) if used[OFF[s_] + u] >= 50}
+print("severity of body tokens (count: severity, pain share):", res["severity"]["by_count"], flush=True)
+print("health lost on pain steps:", {int(v): int((yl == v).sum()) for v in np.unique(yl)}, flush=True)
+print("severity per cause: near", res["severity"]["near"], "base", res["severity"]["base"], "body mean", res["severity"]["body_mean"], flush=True)
 res["auroc_binary_target"] = {}
 for nm, f in te.items():
-    h = design(f)[:, :-1] @ wb + bbn
+    Xd = design(f)[:, :-1]
     sel = ~f["inside"].astype(bool)
     neg = ~f["pain"] & f["same"] & sel
-    r = {}
-    for kind, pos in (("creature", f["pain"] & f["mob"]), ("empty_vital", f["pain"] & ~f["mob"] & f["vital0"])):
-        pos = pos & sel
-        m = pos | neg
-        r[kind] = dict(n=int(pos.sum()), auroc=auroc(np.round(h[m], 6), pos[m]))
-    res["auroc_binary_target"][nm] = r
-    print("binary target, outside a stretch:", nm, r, flush=True)
+    for lab, h in (("chance of pain", Xd @ wb + bbn), ("chance x severity (the agent's)", Xd @ wn[:-1] + bn)):
+        r = {}
+        for kind, pos in (("creature", f["pain"] & f["mob"]), ("empty_vital", f["pain"] & ~f["mob"] & f["vital0"])):
+            pos = pos & sel
+            m = pos | neg
+            r[kind] = dict(n=int(pos.sum()), auroc=auroc(np.round(h[m], 6), pos[m]))
+        res["auroc_binary_target"][f"{nm}, {lab}"] = r
+        print(f"{lab}, outside a stretch:", nm, r, flush=True)
+
+res["rate_near"] = wn[NB:NB + 4].round(4).tolist(); res["base_rate"] = round(bn, 5)
+res["form"] = "chance of pain (0/1 fit) x mean health lost per cause"
 
 # the world's own changes of each body slot's token, per step (no action that a learned statement says changes a body slot)
 allf = tr

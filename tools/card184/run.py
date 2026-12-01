@@ -110,6 +110,10 @@ TRACE = "--trace" in sys.argv
 U196, NOWORLD = "--u196" in sys.argv, "--no-world-events" in sys.argv     # card 196: one planner ranked by belief; no "asleep" flag
 if U196:
     REVISE, REGION, S1, QB, CLEAR, STM = "world", "learned", "u196", None, None, "196"
+U197 = "--u197" in sys.argv         # card 197: one event table, System 2 over condition-change events with no rollout
+if U197:
+    REVISE, REGION, S1, QB, CLEAR = "world", ("truth" if ARM == "oracle" else "learned"), "u197", ("truth" if ARM == "oracle" else None), None
+    STM, SLEEPT = ((None, True) if ARM == "oracle" else ("196", False))
 MVY = lambda s: A.DOWN if s > 0 else A.UP
 DAMAGE = "--damage" in sys.argv     # card 184.1's gate: the oracle's stone-pickaxe statement loses its body conditions
 OUT = K.ROOT / "runs" / arg("--out", "184")
@@ -313,7 +317,10 @@ def episode(job, bank=None):
     if SLEEPT:                                          # card 191's upper bound: "sleep moves energy to full", written by hand over the true counts' tokens
         e = qb["truth"][3]
         stm_ep = dict(stm_ep, statements=stm_ep["statements"] + [dict(name="sleep_truth", action=6, reliability=1.0, n=0, body=[(3, e[:9], np.repeat(e[9:], 9, 0))], front_after=None, conds=[], delayed=True)])
-    if U196:
+    if U197:
+        import agent197
+        ag = agent197.U197(env, R["percept"], mem, stm_ep, rng, R["support"], bank, R["events"], R["sclear"], oracle=ARM == "oracle", world=not NOWORLD, region=REGION)
+    elif U196:
         import agent196
         ag = agent196.U196(env, R["percept"], mem, stm_ep, None, rng, R["support"], bank, R["risk"], R["sclear"], world=not NOWORLD, region=REGION)
     else:
@@ -462,7 +469,7 @@ def resources():
     if QB == "on":
         q = torch.load(K.ROOT / "runs" / "188" / f"qbody_s{SEED}.pt", weights_only=False)
         qbody = dict(protos=q["protos"], short=q["risk"][30], long=q["risk"][150])
-    if CLEAR or U196:
+    if CLEAR or U196 or U197:
         sclear = next(i for i, S in enumerate(stm["statements"]) if S["action"] == 5) if oracle else \
             json.load(open(K.ROOT / "runs" / "189" / "datacheck.json"))[f"s{SEED}"]["clear"]
     if S1:
@@ -472,7 +479,8 @@ def resources():
         fcn = torch.load(K.ROOT / "runs" / "195" / f"forecast_s{SEED}.pt", weights_only=False)[FC]
         fct = fcn["theta"] if FCL == "modes" else json.load(open(K.ROOT / "runs" / "195" / f"levels_s{SEED}.json"))[f"{FC}_k8_quiet_{FCL}"]["level"]
     risk = torch.load(K.ROOT / "runs" / "196" / f"risk_s{SEED}.pt", weights_only=False) if U196 else None
-    return dict(risk=risk, fc=fcn, fc_theta=fct, shelter=shel, haz_k=hk, sclear=sclear, qb=qbody, bank=bank, rhead=rhead, support=support, percept=A.Percept(SEED, oracle, list(C.items)), stm=stm, head=None if oracle else head, tau=0.6 if oracle else tau, boil=boil,
+    events = torch.load(K.ROOT / "runs" / "197" / f"events_{'truth' if oracle else 'z'}_s{0 if oracle else SEED}.pt", weights_only=False) if U197 else None
+    return dict(events=events, risk=risk, fc=fcn, fc_theta=fct, shelter=shel, haz_k=hk, sclear=sclear, qb=qbody, bank=bank, rhead=rhead, support=support, percept=A.Percept(SEED, oracle, list(C.items)), stm=stm, head=None if oracle else head, tau=0.6 if oracle else tau, boil=boil,
                 d=20 if oracle else 64)
 
 
@@ -485,7 +493,7 @@ if __name__ == "__main__":
     cjobs = [(f, q) for f in FAMS if f in (8, 9) for q in range(NEP // CHAIN)]
     with get_context("fork").Pool(WORKERS) as pool:
         rows = pool.map(episode, jobs, chunksize=1) + [x for c in pool.map(chain, cjobs, chunksize=1) for x in c]
-    nm = f"{ARM}{'' if REVISE == 'block' else '_' + REVISE}{'_damaged' if DAMAGE else ''}{'_dw' if DW else ''}{'_' + RULE if RULE else ''}{'_' + REGION if REGION else ''}{'_th' + str(THETA) if THETA is not None else ''}{'_bank' if BANK else ''}{'_s1' + S1 + (f'_{TI:g}_{TR:g}_{LAM:g}' if S1 == 'on' or LAM else '') if S1 else ''}{'_ht' if HTRUTH else ''}{'_local' if '--local' in sys.argv else ''}{f'_{CLEAR}{KC}' if CLEAR else ''}{'_pain' if PAIN else ''}{('_qb' + QB + (f'_{TB:g}_{TS:g}' if QB == 'on' else '')) if QB else ''}{'_ct' if CTRUTH else ''}{'_stm' + STM if STM else ''}{'_st' if SLEEPT else ''}{'_urg' + URG if URG is not None else ''}{'_pre' if PRE else ''}{'_dp' if DPATH else ''}{f'_sh{SX}-{SR}-{SRB}-{SMULTI}-{SPAINS}' + ('_norest' if not SREST else '') + ('_notop' if '--no-stop' in sys.argv else '') + ('_lv2' if LEAVE2 else '') if SHELTER else ''}{f'_fc{FC}-{FCL}' + ('' if FILL else '_nofill') if FC else ''}{'_f' + '-'.join(map(str, FAMS)) if S1 else ''}{'_u196' + ('_nowe' if NOWORLD else '') if U196 else ''}{'_val' if VAL else ''}"
+    nm = f"{ARM}{'' if REVISE == 'block' else '_' + REVISE}{'_damaged' if DAMAGE else ''}{'_dw' if DW else ''}{'_' + RULE if RULE else ''}{'_' + REGION if REGION else ''}{'_th' + str(THETA) if THETA is not None else ''}{'_bank' if BANK else ''}{'_s1' + S1 + (f'_{TI:g}_{TR:g}_{LAM:g}' if S1 == 'on' or LAM else '') if S1 else ''}{'_ht' if HTRUTH else ''}{'_local' if '--local' in sys.argv else ''}{f'_{CLEAR}{KC}' if CLEAR else ''}{'_pain' if PAIN else ''}{('_qb' + QB + (f'_{TB:g}_{TS:g}' if QB == 'on' else '')) if QB else ''}{'_ct' if CTRUTH else ''}{'_stm' + STM if STM else ''}{'_st' if SLEEPT else ''}{'_urg' + URG if URG is not None else ''}{'_pre' if PRE else ''}{'_dp' if DPATH else ''}{f'_sh{SX}-{SR}-{SRB}-{SMULTI}-{SPAINS}' + ('_norest' if not SREST else '') + ('_notop' if '--no-stop' in sys.argv else '') + ('_lv2' if LEAVE2 else '') if SHELTER else ''}{f'_fc{FC}-{FCL}' + ('' if FILL else '_nofill') if FC else ''}{'_f' + '-'.join(map(str, FAMS)) if S1 else ''}{'_u196' + ('_nowe' if NOWORLD else '') if U196 else ''}{'_u197' + ('_nowe' if NOWORLD else '') if U197 else ''}{'_val' if VAL else ''}"
     for x in rows:
         if "bank" in x:
             torch.save(x.pop("bank"), OUT / f"bank_{x['fam']}_{nm}{TAG}_s{SEED}.pt")
