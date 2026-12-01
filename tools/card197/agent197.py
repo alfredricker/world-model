@@ -45,9 +45,11 @@ class U197(A.Agent):
         self.col = {s: int(ev["off"][s] - NP[0]) for s in range(1, 18)}
         nb = sum(NP[1:18])
         self.pw_body = {s: np.array(pw[self.col[s]:self.col[s] + NP[s]], np.float64) for s in range(1, 18)}
-        self.pw_near = np.r_[0.0, pw[nb:nb + 4]]           # index by Chebyshev distance 1..4
+        self.pw_near = np.r_[0.0, pw[nb:nb + 4], 0.0]      # index by Chebyshev distance 1..4; 5 = not near
         self.pw_reg = float(pw[nb + 4])
         self.dmax = max([d for d in range(1, 5) if self.pw_near[d] > 0] or [0])
+        self.hz["k"] = [float(self.pw_near[1])] + [float(v) for v in self.pw_near[1:5]]   # the user's rule (2026-12-01, fourth
+        self.KT, self.RK = A.hazard_tables(self.hz["k"])  # message): walking weighs cells by pain's powers by distance, as cr5
         self.ch = ev["chase"]
         self.G_prev, self.pos_prev, self.open, self.opened, self.open_steps = None, None, False, 0, 0
         self.choice_log, self.last_Zb_now, self.reg_now = [], None, 0
@@ -214,8 +216,7 @@ class U197(A.Agent):
         return self.ev_statement("goal", r, None, rel, None)
 
     def stay_len(self, idx, toks):
-        """How long staying lasts: until the first world event that would make a precondition of pain hold (a drifting
-        slot reaching a token of power, or a flagged token coming adjacent), its expected time."""
+        """How long staying lasts: until a drifting body slot reaches a token of power, its expected time."""
         if not self.world:
             return 1
         T = []
@@ -232,11 +233,7 @@ class U197(A.Agent):
                 if self.pw_body[s][cur] > 0:
                     T.append(t)
                     break
-        for tk in toks:
-            r = self.ch["arrive"] if tk.get("none") else self.ch["approach"]["stay"]
-            if tk["q"] < 0.5 and r > 0:
-                T.append(1.0 / r)
-        return max(1, int(np.ceil(min(T)))) if T else 1
+        return max(1, int(np.ceil(min(T)))) if T else 1    # the user's rule (2026-12-01, fourth message): body vitals only
 
     def step(self, e, idx, toks, Zb):
         """One event's two ends: (body at end, tokens at end, p_spoil, flipped preconditions at start or end)."""
@@ -247,6 +244,15 @@ class U197(A.Agent):
             mid = self.body_end(idx, Lw)
             i1 = self.apply_chain(e["r"][3], mid, Zb) if e["r"][3] else mid
             S = e["r"][3][-1] if e["r"][3] else None
+            if S is not None and not S.get("delayed") and S.get("front_after") is None:   # the user's rule (2026-12-01, third
+                reps = 0                                # message): repeated while its body slot keeps changing, as card 196
+                while reps < 9:
+                    nxt = self.idx(self.apply(S, self.tok_of(i1, Zb)))
+                    if (nxt == i1).all():
+                        break
+                    i1, reps = nxt, reps + 1
+                L = L + reps
+                e["L_used"] = L
             if S is not None and S.get("delayed"):     # a late effect: the stretch at the inside rates, the statement's own slots at its end
                 Ls = self.late(S, mid)
                 end = self.body_end(mid, Ls, "inside")
@@ -273,8 +279,8 @@ class U197(A.Agent):
             else:
                 mode = self.mode_to(tk, e["dest"])
             q1 = self.q_end(tk, mode, L)
-            d1 = tk["d"] if e["kind"] != "walk" or tk.get("none") else max(tk["d"], self.dmax + 1)
-            toks1.append(dict(tk, q=q1, d=min(d1, 4)))
+            d1 = tk["d"] if e["kind"] != "walk" or tk.get("none") else int(np.abs(tk["pos"] - np.asarray(e["dest"])).max())
+            toks1.append(dict(tk, q=q1, d=min(d1, 5)))
         h = self.hazard(idx, i1, [t for t in toks if not gone(t)], toks1, L)
         for tk in toks:
             if gone(tk):                                # the target hurts until it is gone: half the event, from adjacent
@@ -325,11 +331,11 @@ class U197(A.Agent):
                 k = int(np.ceil(1.0 / rho))
                 appr = max(int(np.abs(tj["pos"] - np.array(self.p.pos, int)).sum()) - 1, 0)
                 out.append(dict(name=f"clear{tj['id']}", r=None, S=Sc, rel=1 - (1 - rho) ** k, L=appr + k, dest=tj["pos"], kind="clear", target=tj["id"]))
-            far = self.dmax + 1
-            pts = [t["pos"] for t in toks if not t.get("none")]
-            if pts:
-                P = np.array(pts)
-                st = self.path(lambda c: np.abs(P - np.array(c)).max(1).min() >= far, maxd=20)
+            # the user's rule (2026-12-01, fourth message): walk to a cell where the token has no power
+            pw_now = f[3]                               # the power this precondition carries (adjacent once the token is expected there)
+            if not tj.get("none") and pw_now > 0:
+                P = np.array(tj["pos"])
+                st = self.path(lambda c: self.pw_near[min(int(np.abs(P - np.array(c)).max()), 5)] == 0, maxd=20)
                 if st is not None and st != "here":
                     L, dest = self.path_len
                     out.append(dict(name="walk", r=("walk", A.MOVE[st]), S=None, rel=1.0, L=L, dest=dest, kind="walk"))
@@ -342,6 +348,32 @@ class U197(A.Agent):
         if goal(s):
             self.path_len = (0, s)
             return "here"
+        if self.Dany and self.hz["lam"] > 0:            # card 187's path: steps plus lam times the hazard of each cell entered
+            import heapq
+            lam, D = self.hz["lam"], self.D
+            cost, prev, n_ins, h = {s: 0.0}, {s: None}, 0, [(0.0, 0, 0, s)]
+            while h:
+                c0, _, d, c = heapq.heappop(h)
+                if c0 > cost[c]:
+                    continue
+                if c != s and goal(c):
+                    m, L = c, d
+                    while prev[c] != s:
+                        c = prev[c]
+                    self.path_len = (L, np.array(m))
+                    return (c[0] - s[0], c[1] - s[1])
+                if d >= maxd:
+                    continue
+                for dx, dy in A.D4:
+                    n = (c[0] + dx, c[1] + dy)
+                    if not self.free(n):
+                        continue
+                    nc = c0 + 1.0 + lam * float(D[n])
+                    if nc < cost.get(n, 1e9):
+                        cost[n], prev[n] = nc, c
+                        n_ins += 1
+                        heapq.heappush(h, (nc, n_ins, d + 1, n))
+            return None
         prev, q = {s: None}, deque([(s, 0)])
         while q:
             c, d = q.popleft()
@@ -373,28 +405,52 @@ class U197(A.Agent):
                 f = max(flips, key=lambda x: x[3])
                 first = (k, f, cur_i, cur_t)
             cur_i, cur_t = i1, t1
-        return lb, first
+        return lb, first, (cur_i, cur_t, sum(e["L_used"] for e in chain))
 
     def decide(self, Zb, Zw, wtoks):
         idx = self.idx(Zb)
-        toks = self.flags() or [dict(pos=None, d=5, q=0.0, none=True)]
+        toks = self.flags()                             # the user's rule (2026-12-01, fourth message): no placeholder token when none is flagged
         chains = [[self.goal_event(Zb, Zw, wtoks)]]
+        if self.rest and not self.goal_met(Zb):         # the user's rule (2026-12-01, third message): rest after the goal too
+            chains = [chains[0] + [dict(name="stay", r=("idle", None, None, []), S=None, rel=1.0, L=None, dest=None, kind="stay")]]
         out, seen = [], set()
         frontier = [(chains[0], 0)]
         while frontier:
             ch, dep = frontier.pop(0)
-            lb, first = self.evaluate(ch, idx, toks, Zb)
-            out.append((lb, ch))
+            lb, first, end = self.evaluate(ch, idx, toks, Zb)
+            out.append((lb, ch, end))
             if first is None or dep >= self.depth:
                 continue
             k, f, i_k, t_k = first                     # inserted before event k, judged from the state the forward check gives there
-            for n in self.negations(f, i_k, t_k, Zb, Zw, wtoks):
-                key = tuple(e["name"] for e in ch[:k]) + (n["name"],) + tuple(e["name"] for e in ch[k:])
-                if key in seen:
-                    continue
-                seen.add(key)
-                frontier.append((ch[:k] + [n] + ch[k:], dep + 1))
+            at = [(k, i_k, t_k)]
+            g = next((j for j, e in enumerate(ch) if e["name"] == "goal"), None)
+            if f[0] == "body" and g is not None and g < k:    # the user's rule (2026-12-01, fourth message): a body flip after the
+                _, _, (i_g, t_g, _) = self.evaluate(ch[:g], idx, toks, Zb) if g > 0 else (None, None, (idx, toks, 0))
+                at.append((g, i_g, t_g))               # goal is also negated before the goal
+            for kk, i_a, t_a in at:
+                for n in self.negations(f, i_a, t_a, Zb, Zw, wtoks):
+                    key = tuple(e["name"] for e in ch[:kk]) + (n["name"],) + tuple(e["name"] for e in ch[kk:])
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    frontier.append((ch[:kk] + [n] + ch[kk:], dep + 1))
+        if self.rest:                                   # the user's rule (2026-12-01): resting chains are judged over one span, the
+            Lmax = max(c[2][2] for c in out)            # longest candidate's; a shorter one's end state goes on for the rest of it
+            pad = []                                    # (one check at its two ends: the world's drift and the flagged tokens with the agent still)
+            for lb, ch, (i_e, t_e, L) in out:
+                if Lmax - L > 0:
+                    e = dict(name="pad", kind="stay", r=("idle", None, None, []), rel=1.0, L=int(Lmax - L), dest=None)
+                    _, _, p_, _ = self.step(e, i_e, t_e, Zb)
+                    lb += np.log(max(1 - p_, 1e-12))
+                pad.append((lb, ch, (i_e, t_e, L)))
+            out = pad
         out.sort(key=lambda c: -c[0])
+        if os.environ.get("TRACE197"):                  # card 197.1, data check 0: each candidate's chance of pain (read only)
+            import json
+            rows = [dict(names=[e["name"] for e in c[1]], lb=float(c[0]), L=int(c[2][2]),
+                         p_pain=float(1 - np.exp(c[0] - sum(np.log(max(e["rel"], 1e-9)) for e in c[1])))) for c in out]
+            with open(f"{os.environ['TRACE197']}_{os.getpid()}.jsonl", "a") as fh:
+                fh.write(json.dumps(dict(t=int(self.t), rest=bool(self.rest), goal_met=bool(self.goal_met(Zb)), health=int(self.p.health), cands=rows)) + "\n")
         if os.environ.get("DEBUG197") and self.t % int(os.environ["DEBUG197"]) == 0:
             inv = self.p.inventory
             print(self.t, f"food {inv['food']} drink {inv['drink']} energy {inv['energy']} health {inv['health']} toks {[(t.get('d'), round(t['q'], 2)) for t in toks]}",
@@ -435,13 +491,12 @@ class U197(A.Agent):
             return A.NOOP
         toks = self.mem.tokens(self.t, self.mode)
         self.judge(Zb)
-        self.Fm = np.isin(self.w._mat_map, self.walk)
-        self.F = self.Fm & (self.w._obj_map == 0)
+        self.field()
         t0 = time.perf_counter()
         cands = self.decide(Zb, Zw, toks)
         self.plan_ms.append(1000 * (time.perf_counter() - t0))
         a, e = None, None
-        for _, ch in cands:
+        for _, ch, _ in cands:
             e = ch[0]
             a = self.first_action(e)
             if a is not None:

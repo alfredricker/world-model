@@ -174,10 +174,32 @@ w_all[fitc] = sp_(th).detach().numpy()
 base = float(sp_(b0).detach())
 lam_all = Xk @ w_all + base
 share = (Xk[ybn] * w_all[None] / lam_all[ybn, None]).sum(0)          # pain steps attributed to each condition
-pre = (w_all >= LIFT * base) & (support >= MIN_SUPPORT) & (share >= 3)
-power = np.where(pre, w_all, 0.0).astype(np.float32)
+# the user's rule (2026-12-01, third): a precondition when dropping it from the joint fit (w_i = 0, the other rates held
+# fixed) lowers the Poisson log-likelihood by more than BIC's threshold, 2 (LL_full - LL_-i) > log N, on at least 50 steps
+# with at least 3 pain steps attributed to it; then the rates are refitted on the kept preconditions alone
+r_mean = float(ybn.mean())
+N = len(ybn)
+ll_full = float((ybn * np.log(np.maximum(lam_all, 1e-12)) - lam_all).sum())
+dll = np.zeros(len(NAMES))
+for i in np.flatnonzero(w_all > 0):
+    m = Xk[:, i] > 0
+    lam_i = lam_all[m] - w_all[i]
+    dll[i] = 2 * (float((ybn[m] * np.log(np.maximum(lam_all[m], 1e-12)) - lam_all[m]).sum())
+                  - float((ybn[m] * np.log(np.maximum(lam_i, 1e-12)) - lam_i).sum()))
+# and (2026-12-01, fourth message) a joint rate of at least 0.5 x the unconditional rate of pain per step
+pre = (dll > np.log(N)) & (w_all >= 0.5 * r_mean) & (support >= MIN_SUPPORT) & (share >= 3)
+print(f"BIC threshold log N = {np.log(N):.2f}; top 2dLL:", [(str(NAMES[i]), round(float(dll[i]), 1), int(support[i]), round(float(share[i]), 1)) for i in np.argsort(-dll)[:14]], flush=True)
+Xc = torch.tensor(Xk[:, pre])
+th = torch.full((Xc.shape[1],), -4.0, requires_grad=True)
+b0 = torch.tensor([-5.0], requires_grad=True)
+opt = torch.optim.LBFGS([th, b0], max_iter=500, line_search_fn="strong_wolfe")
+for _ in range(3):
+    opt.step(closure)
+power = np.zeros(len(NAMES), np.float32)
+power[pre] = sp_(th).detach().numpy()
+base = float(sp_(b0).detach())
 cand = list(np.flatnonzero(pre))
-contrast = {int(i): (float(w_all[i] / base), float(share[i]), int(support[i])) for i in range(len(NAMES))}
+contrast = {int(i): (float(w_all[i] / r_mean), float(share[i]), int(support[i]), float(dll[i])) for i in range(len(NAMES))}
 power_kept = power
 lam = Xk @ power + base                                 # severity: health lost shared among the causes present, by their rates
 pm = ybn
@@ -186,7 +208,7 @@ sev = (resp * yl[pm, None]).sum(0) / np.maximum(resp.sum(0), 1e-9)
 sev = np.where(resp.sum(0) >= 3, sev, float(yl[pm].mean()))
 sev0 = float(((base / lam[pm]) * yl[pm]).sum() / max((base / lam[pm]).sum(), 1e-9))
 pain_ev = dict(trigger="world", effect="pain", preconditions=[dict(cond=NAMES[i], power=float(power[i]), severity=float(sev[i]), support=int(support[i]),
-                                                                  joint=dict(lift_over_base=contrast[i][0], pain_share=contrast[i][1], n=contrast[i][2])) for i in np.flatnonzero(pre)],
+                                                                  joint=dict(joint_rate_over_mean=contrast[i][0], pain_share=contrast[i][1], n=contrast[i][2], two_dll=contrast[i][3])) for i in np.flatnonzero(pre)],
                base=base, base_severity=sev0, names=NAMES, power=power_kept, severity=sev, reference=ref)
 
 res = dict(seed=SEED, tokens=TOK, pain=dict(base=round(base, 5), candidates=len(cand), preconditions=[dict(cond=list(map(str, p["cond"])), power=round(p["power"], 4), severity=round(p["severity"], 2), support=p["support"],

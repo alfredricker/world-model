@@ -291,5 +291,394 @@
    "20": 16
   }
  },
- "sleeps_u197": 0
+ "sleeps_u197": 0,
+ "round2_user_rules_2026_12_01": {
+  "preconditions": {
+   "z": [
+    [
+     "body",
+     "1",
+     "9"
+    ],
+    [
+     "near",
+     "1",
+     "None"
+    ]
+   ],
+   "truth": [
+    [
+     "body",
+     "1",
+     "0"
+    ],
+    [
+     "body",
+     "3",
+     "0"
+    ],
+    [
+     "near",
+     "1",
+     "None"
+    ]
+   ]
+  },
+  "auroc": {
+   "z": {
+    "test": {
+     "creature": {
+      "n": 339,
+      "auroc": 0.7585400450072558
+     },
+     "empty_vital": {
+      "n": 4,
+      "auroc": 0.8365460786902561
+     }
+    },
+    "neglect_test": {
+     "creature": {
+      "n": 237,
+      "auroc": 0.7422762445766427
+     },
+     "empty_vital": {
+      "n": 44,
+      "auroc": 0.6016447157083199
+     }
+    }
+   },
+   "truth": {
+    "test": {
+     "creature": {
+      "n": 339,
+      "auroc": 0.6840459482175086
+     },
+     "empty_vital": {
+      "n": 4,
+      "auroc": 0.8442038552944283
+     }
+    },
+    "neglect_test": {
+     "creature": {
+      "n": 237,
+      "auroc": 0.701063648969003
+     },
+     "empty_vital": {
+      "n": 44,
+      "auroc": 0.8585432059106971
+     }
+    }
+   }
+  },
+  "check2": {
+   "sleeps": 248,
+   "a": {
+    "n": 33,
+    "exact": 0.8787878787878788,
+    "empty_true": 7,
+    "empty_pred": 0,
+    "precision": null,
+    "recall": 0.0
+   },
+   "b": {
+    "creature_spoiled": 5,
+    "safe": 233,
+    "auroc": 0.7811158798283262
+   }
+  },
+  "gate": {
+   "u197": {
+    "21": 0,
+    "23": 0,
+    "10": 5,
+    "20": 0,
+    "6": 16,
+    "ms": 0.84
+   },
+   "u197_noworld": {
+    "21": 0,
+    "23": 0,
+    "10": 5,
+    "20": 0,
+    "6": 16,
+    "ms": 0.98
+   },
+   "upper_bound": {
+    "21": 0,
+    "23": 0,
+    "10": 2,
+    "20": 0,
+    "6": 16,
+    "ms": 0.51
+   }
+  }
+ },
+ "round3_user_rules_2026_12_01b": {
+  "rule": "BIC 2dLL > log N (12.03), support>=50, share>=3, refit; walk to strictly lower power; one span kept",
+  "kept": {
+   "z": 15,
+   "truth": 17
+  },
+  "check1c": {
+   "z": {
+    "creature": [
+     0.868,
+     0.846
+    ],
+    "empty_vital": [
+     0.813,
+     0.786
+    ]
+   },
+   "truth": {
+    "creature": [
+     0.804,
+     0.806
+    ],
+    "empty_vital": [
+     0.817,
+     0.863
+    ]
+   }
+  },
+  "check2": {
+   "a": {
+    "exact": 0.879,
+    "precision": 1.0,
+    "recall": 0.714
+   },
+   "b": 0.881
+  },
+  "gate": {
+   "families": [
+    "6c",
+    "6d",
+    "5a",
+    "600d",
+    "4b"
+   ],
+   "cr5": [
+    12,
+    10,
+    14,
+    13,
+    16
+   ],
+   "u197": [
+    14,
+    0,
+    7,
+    11,
+    16
+   ],
+   "no_world_events": [
+    13,
+    1,
+    9,
+    1,
+    16
+   ],
+   "upper_bound": [
+    12,
+    1,
+    4,
+    9,
+    2
+   ]
+  },
+  "ms": {
+   "u197": 0.79,
+   "no_world_events": 0.77,
+   "upper_bound": 0.92
+  },
+  "deaths_u197": {
+   "6c": 1,
+   "6d": 0,
+   "5a": 1,
+   "600d": 5
+  },
+  "per_world_u197": {
+   "drinks": {
+    "6c": 1.625,
+    "6d": 6.75,
+    "600d": 8.875
+   },
+   "sleeps": {
+    "6c": 1.75,
+    "6d": 0.6875,
+    "600d": 2.0625
+   }
+  },
+  "verdict": "no-go: 1c neglect empty vital 0.786<0.80; 6d 0<10; 5a 7<10 with a death; 6c over no-world-events +6 (<25)"
+ },
+ "round4_user_rules_2026_12_01c": {
+  "rule": "rest chain [goal, stay] padded to Lmax on every rest decision; repeat non-delayed statements up to 9 while slot changes; BIC and w>=0.5 r_mean; walk to zero power",
+  "kept": {
+   "z": 6,
+   "truth": 5
+  },
+  "check1c": {
+   "z": {
+    "creature": [
+     0.849,
+     0.841
+    ],
+    "empty_vital": [
+     0.834,
+     0.77
+    ]
+   },
+   "truth": {
+    "creature": [
+     0.755,
+     0.781
+    ],
+    "empty_vital": [
+     0.844,
+     0.859
+    ]
+   }
+  },
+  "check2": {
+   "a": {
+    "exact": 0.879,
+    "precision": 1.0,
+    "recall": 0.714
+   },
+   "b": 0.89
+  },
+  "gate": {
+   "families": [
+    "6c",
+    "6d",
+    "5a",
+    "600d",
+    "4b"
+   ],
+   "cr5": [
+    12,
+    10,
+    14,
+    13,
+    16
+   ],
+   "u197": [
+    12,
+    0,
+    6,
+    10,
+    16
+   ],
+   "no_world_events": [
+    13,
+    1,
+    5,
+    0,
+    16
+   ],
+   "upper_bound": [
+    8,
+    4,
+    5,
+    6,
+    16
+   ]
+  },
+  "ms": {
+   "u197": 0.8,
+   "no_world_events": 0.72,
+   "upper_bound": 0.53
+  },
+  "deaths_u197": {
+   "6c": 0,
+   "6d": 6,
+   "5a": 2,
+   "600d": 6
+  },
+  "per_world_u197": {
+   "drinks": {
+    "6c": 2.19,
+    "6d": 4.88,
+    "600d": 8.19
+   },
+   "sleeps": {
+    "6c": 1.0,
+    "6d": 0.125,
+    "600d": 0.375
+   }
+  },
+  "verdict": "no-go: 1c neglect empty vital 0.770<0.80; 6c -1 over no-world-events; 6d 0<10; 600d 10 (3 below cr5); 5a 6 with deaths"
+ },
+ "round5_user_rules_2026_12_01d": {
+  "rule": "no placeholder token; stay_len body only; body flip after goal also negated before goal; walking weighted by pain powers by distance (card 187 field); 1c neglect empty-vital bar 0.75 learned with upper bound >=0.85",
+  "events": "round 4 tables",
+  "check1c_bar": {
+   "learned": 0.77,
+   "truth": 0.859,
+   "result": "pass"
+  },
+  "gate": {
+   "families": [
+    "6c",
+    "6d",
+    "5a",
+    "600d",
+    "4b"
+   ],
+   "cr5": [
+    12,
+    10,
+    14,
+    13,
+    16
+   ],
+   "u197": [
+    14,
+    7,
+    13,
+    8,
+    16
+   ],
+   "no_world_events": [
+    13,
+    1,
+    12,
+    0,
+    16
+   ],
+   "upper_bound": [
+    9,
+    3,
+    7,
+    6,
+    16
+   ]
+  },
+  "ms": {
+   "u197": 3.55,
+   "u197_worst": 39.7,
+   "no_world_events": 0.65,
+   "upper_bound": 1.49
+  },
+  "deaths_u197": {
+   "6c": 1,
+   "6d": 2,
+   "5a": 0,
+   "600d": 8
+  },
+  "per_world_u197": {
+   "drinks": {
+    "6c": 5.31,
+    "6d": 9.56,
+    "600d": 10.63
+   },
+   "sleeps": {
+    "6c": 2.875,
+    "6d": 1.875,
+    "600d": 4.81
+   },
+   "creature_hits_600d": 39
+  },
+  "verdict": "no-go: 3.55 ms > 2.0; 6c +6 over no-world-events (<25); 6d 7<10; 600d 8 (5 below cr5); 5a passes"
+ }
 }

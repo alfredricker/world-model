@@ -29,11 +29,10 @@ Overwritten each session. At most 40 lines.
   (6) night perception gaps (card 190); (7) no sword is wanted before a fight; a kept condition is never removed.
 - **[Card 196](experiments/196-unified-event-segments-and-condition-planner/card.md) (one planner ranked by belief; no `asleep` flag): gate failed on 5a** (status `draft`).
   Gate, seed 0, of 16 (6c, 6d, 5a, 600 days): cr5 12, 10, 14, 13; u196 13, 11, 9, 12; no world events 8, 4, 8, 11. `--u196`.
-- **[Card 197](experiments/197-unified-condition-change-events-no-rollouts/card.md) (one event table, no rollouts): no-go at its gate; revise.**
-  Data checks with the user's rule: creature pain 0.87/0.85, empty vital 0.81/0.785 (asked 0.80), sleep's drink at waking 88%. Gate of 16
-  (6c, 6d, 5a, 600 days, 4b): cr5 12, 10, 14, 13, 16; u197 0, 0, 12, 0, 16 at 2.0 ms. Never sleeps: "stay" (~20 steps) beats "sleep, then
-  stay" (~100) because chains of different spans are ranked by their belief product. Open for the user: how chains of different lengths
-  are compared; whether the 5x rule (base near 0) stays. Cards 198 and 199 depend on 197 and were not started.
+- **[Card 197](experiments/197-unified-condition-change-events-no-rollouts/card.md) (one event table, no rollouts): no-go in five rounds; revise.**
+  Gate (6c, 6d, 5a, 600 d, 4b) vs cr5 12, 10, 14, 13, 16: rounds 1-4 6d 0 throughout; round 5 14, 7, 13, 8, 16 at 3.55 ms (no world events 13, 1, 12, 0).
+- **[Card 197.1](experiments/197.1-health-as-a-body-slot-death-the-spoiler/card.md) (health a body slot, a learned penalty on its tokens): stopped at its data checks; revise.**
+  Health's events are found (end needs health 1; 242 ends). The penalty measures the recorded play (0.18 off held out), has no stable reference token.
 - **Declared:** the pose with facing; "asleep" (also the end of a try); which body slot is which; a pain signal; the true map for walking.
   **This Crafter install differs from the published rules:** table 2 wood, furnace 4 stone, a felled tree becomes grass, distances are Manhattan.
 - **Setup.** Crafter, `graph.py`, `index.py`: `~/.cache/pypoetry/virtualenvs/worldmodel-iVGTe5yi-py3.13/bin/python` (`bin/prun` in front for the last two).

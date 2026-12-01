@@ -632,6 +632,12 @@ networks). The energy papers address the second.
 | Krotov 2021 (hierarchical associative memory); "Modern Methods in Associative Memory" (arXiv 2507.06211, the HAMUX framework); Energy Transformer (Hoover et al. 2023); arXiv 2604.25470 (hierarchical Hopfield models, 2026); arXiv 2608.12398 (Varma 2026, abstract only) | Layers of neurons joined by coupling blocks, every block a term of one total energy, so levels settle jointly with feedback. The alternative is stacked Hopfield layers that each retrieve in one step and pass the result up, with no total energy. None of these learns the variables between levels by a local rule from experience |
 | Rao and Ballard 1999; Scellier and Bengio 2017 (equilibrium propagation); Yamashita and Tani 2008 (multiple-timescale recurrent network); the JAX libraries PCX (arXiv 2407.01163) and JPC (arXiv 2412.03676) | Layers that all update at once and continuously, each from the states of its neighbours: predictive coding passes states up and predictions down with local learning; equilibrium propagation learns a layered energy from two settled phases; slower time constants in upper layers give them longer-lasting states. What passes between layers is always a state, never the scalar energy. CRAM reports that equilibrium propagation failed to train its energy |
 
+## Body set points (card 197.1)
+
+| Paper (papi name) | What to take from it |
+| ----------------- | -------------------- |
+| Keramati and Gutkin 2014, "Homeostatic reinforcement learning for integrating reward collection and physiological stability" (eLife); Sterling 2012, "Allostasis: a model of predictive regulation" (Physiology and Behavior); Hull 1943, drive reduction (none in papi) | **A body state's value is its distance from a set point.** The drive is how far the internal state is from where survival is likely, and an outcome is rewarding to the degree it reduces that distance; acting before a predicted deviation (allostasis) follows from the same quantity. Card 197.1: health is a body slot, each of its tokens carries a penalty learned from how often the episode's end follows it, and "the slot at its least penalised token" is a standing goal |
+
 ## Baselines
 
 | Paper | Used for |
