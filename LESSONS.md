@@ -177,6 +177,16 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   headings); factor traversability from relative offsets and propagate
   to a fixed point. *Evidence:* cards 102.1, 162, 165, 166.
 
+- **A penalty on gate openings does not find the events that matter, and
+  its weight is one more sensitive constant.** Over Crafter's tokens an
+  L0-gated state opened on a third of the listed events and as readily on
+  a thirst tick (F1 0.32; a threshold on body-token change 0.58; the gate
+  told the boundaries 0.93); one objective went from open on 92% of steps
+  to 0.3% within a factor of 1.4 of the weight. A shut gate trains neither
+  itself nor its candidate: hold gates open first. Count how many changes
+  a test's event list leaves out before asking a detector for precision
+  (2.2 unlisted body-token changes per listed one). *Evidence:* card 201.
+
 ## Perception in moving-view worlds (Crafter, Craftium)
 
 - **Appearance cannot tell look-alikes apart; correspondence needs a
