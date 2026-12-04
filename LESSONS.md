@@ -186,6 +186,37 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   itself nor its candidate: hold gates open first. Count how many changes
   a test's event list leaves out before asking a detector for precision
   (2.2 unlisted body-token changes per listed one). *Evidence:* card 201.
+- **A policy cloned from a teacher that reads the map copies its single
+  actions and not its walks; action accuracy on recordings says nothing
+  about living.** 87% of a script's actions predicted, held out, gave 12
+  to 28% of worlds alive at step 300 (the script 76 to 92%, random 0%).
+  Relabelling the learner's own states with the teacher's answers
+  (DAgger) raised agreement there from 38 to 53% and survival not at all.
+  Reading the memory as a map through convolutions, in place of a sum
+  over entries, moved the crafting chain (wood pickaxe in 18–30% of
+  worlds to 70%) at the same offline accuracy. Each walk to a target
+  loses a quarter to a half of the worlds, the policy ignores a goal
+  token, and it lives as long with its memory cleared: test a policy by
+  running it, link by link. A read of memory fitted on 424 worlds
+  memorises the episodes; a contrastive distance to "the episode ended"
+  does read a night in the open from a night closed in (AUROC 0.99 on
+  dark steps, health 0.95). *Evidence:* cards 202, 203.
+- **A contrastive closeness says what the recorded play went on to do,
+  not what can be reached, and cannot rank two moves.** Its preferred
+  move brought a seen token nearer on 46% of steps (chance 46%) with the
+  memory read as a map, summed or cleared; the same network told the
+  answer scored 99.6% in view and 97.9% from memory (55% with memory
+  cleared). Two moves from one state differ in what follows by less than
+  a step of discount. Gate a learned distance on the choice it must
+  make, with a labelled fit of the same inputs beside it: that is what
+  separated the read (sound) from the objective (not). A closeness
+  learned by propagation (1 when the goal is observed next, else a
+  discounted best of the next state) does order states by distance
+  (rank correlation 0.41 against 0.11) but hardly separates the moves
+  of one state (47%; 57% with informative goals and twice the time):
+  one outcome per recorded step teaches a value little about what an
+  action does. Learn the action's one-step effect on tokens densely and
+  apart, before any value is built on it. *Evidence:* cards 202.1, 202.2.
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 

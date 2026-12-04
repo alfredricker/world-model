@@ -1,0 +1,1696 @@
+{
+ "card": "202",
+ "seed": 0,
+ "gate": {
+  "bar_alive_300": 0.38,
+  "verdict": "no-go"
+ },
+ "bounds_test_worlds": {
+  "live_noop_50x600": {
+   "episodes": 50,
+   "steps": 258,
+   "mean_steps": 176.5,
+   "deaths": 50,
+   "deaths_in_dark": 41,
+   "dark_steps_sealed": 0.0,
+   "dark_steps_asleep": 0.0,
+   "asleep_sealed": null,
+   "crafter_score": 100.00000000000003,
+   "achievements": {
+    "collect_coal": 100.0,
+    "collect_diamond": 100.0,
+    "collect_drink": 100.0,
+    "collect_iron": 100.0,
+    "collect_sapling": 100.0,
+    "collect_stone": 100.0,
+    "collect_wood": 100.0,
+    "defeat_skeleton": 100.0,
+    "defeat_zombie": 100.0,
+    "eat_cow": 100.0,
+    "eat_plant": 100.0,
+    "make_iron_pickaxe": 100.0,
+    "make_iron_sword": 100.0,
+    "make_stone_pickaxe": 100.0,
+    "make_stone_sword": 100.0,
+    "make_wood_pickaxe": 100.0,
+    "make_wood_sword": 100.0,
+    "place_furnace": 100.0,
+    "place_plant": 100.0,
+    "place_stone": 100.0,
+    "place_table": 100.0,
+    "wake_up": 100.0
+   },
+   "policy": "noop",
+   "seconds": 33.84466767311096
+  },
+  "live_random_50x600": {
+   "episodes": 50,
+   "steps": 295,
+   "mean_steps": 179.96,
+   "deaths": 50,
+   "deaths_in_dark": 43,
+   "dark_steps_sealed": 0.0,
+   "dark_steps_asleep": 0.1159563924677899,
+   "asleep_sealed": 0.0,
+   "crafter_score": 1.6113368930983203,
+   "achievements": {
+    "collect_drink": 18.0,
+    "collect_sapling": 64.0,
+    "collect_wood": 24.0,
+    "place_plant": 54.0,
+    "place_table": 8.0,
+    "wake_up": 96.0
+   },
+   "policy": "random",
+   "seconds": 34.44228935241699
+  },
+  "live_script0_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 525.1,
+   "alive_300": 0.92,
+   "alive_600": 0.7,
+   "deaths": 15,
+   "deaths_in_dark": 8,
+   "dark_steps_sealed": 0.8764940239043825,
+   "dark_steps_asleep": 0.6436918990703852,
+   "asleep_sealed": 1.0,
+   "crafter_score": 24.94212852589243,
+   "achievements": {
+    "collect_coal": 42.0,
+    "collect_diamond": 6.0,
+    "collect_drink": 100.0,
+    "collect_iron": 34.0,
+    "collect_stone": 100.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 100.0,
+    "eat_cow": 98.0,
+    "make_iron_pickaxe": 32.0,
+    "make_stone_pickaxe": 76.0,
+    "make_stone_sword": 74.0,
+    "make_wood_pickaxe": 100.0,
+    "make_wood_sword": 98.0,
+    "place_furnace": 70.0,
+    "place_stone": 92.0,
+    "place_table": 100.0,
+    "wake_up": 92.0
+   },
+   "policy": "script0",
+   "seconds": 51.431217193603516
+  },
+  "live_script_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 478.78,
+   "alive_300": 0.76,
+   "alive_600": 0.64,
+   "deaths": 18,
+   "deaths_in_dark": 13,
+   "dark_steps_sealed": 0.8632646880678376,
+   "dark_steps_asleep": 0.6450635978195033,
+   "asleep_sealed": 1.0,
+   "crafter_score": 100.00000000000003,
+   "achievements": {
+    "collect_coal": 100.0,
+    "collect_diamond": 100.0,
+    "collect_drink": 100.0,
+    "collect_iron": 100.0,
+    "collect_sapling": 100.0,
+    "collect_stone": 100.0,
+    "collect_wood": 100.0,
+    "defeat_skeleton": 100.0,
+    "defeat_zombie": 100.0,
+    "eat_cow": 100.0,
+    "eat_plant": 100.0,
+    "make_iron_pickaxe": 100.0,
+    "make_iron_sword": 100.0,
+    "make_stone_pickaxe": 100.0,
+    "make_stone_sword": 100.0,
+    "make_wood_pickaxe": 100.0,
+    "make_wood_sword": 100.0,
+    "place_furnace": 100.0,
+    "place_plant": 100.0,
+    "place_stone": 100.0,
+    "place_table": 100.0,
+    "wake_up": 100.0
+   },
+   "policy": "script",
+   "seconds": 48.36402487754822
+  }
+ },
+ "live_validation": {
+  "live_pol_full_c1_s0_t0.5_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 275.08,
+   "alive_300": 0.24,
+   "alive_600": 0.04,
+   "deaths": 48,
+   "deaths_in_dark": 39,
+   "dark_steps_sealed": 0.21856027753686036,
+   "dark_steps_asleep": 0.16999132697311362,
+   "asleep_sealed": 1.0,
+   "crafter_score": 7.290801438061353,
+   "achievements": {
+    "collect_coal": 4.0,
+    "collect_drink": 78.0,
+    "collect_stone": 28.000000000000004,
+    "collect_wood": 100.0,
+    "defeat_zombie": 98.0,
+    "eat_cow": 52.0,
+    "make_stone_pickaxe": 6.0,
+    "make_stone_sword": 6.0,
+    "make_wood_pickaxe": 62.0,
+    "make_wood_sword": 54.0,
+    "place_furnace": 4.0,
+    "place_stone": 18.0,
+    "place_table": 86.0,
+    "wake_up": 18.0
+   },
+   "seconds": 12.444113492965698,
+   "action_share": {
+    "noop": 0.09531772575250837,
+    "move": 0.7831903446270176,
+    "do": 0.10964083175803403,
+    "sleep": 0.0020357714119528863,
+    "place": 0.005089428529882216,
+    "make": 0.004725897920604915
+   }
+  },
+  "live_pol_full_c1_s0_t0_b0.3_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 308.74,
+   "alive_300": 0.34,
+   "alive_600": 0.1,
+   "deaths": 45,
+   "deaths_in_dark": 39,
+   "dark_steps_sealed": 0.2914197371811389,
+   "dark_steps_asleep": 0.23911363050760112,
+   "asleep_sealed": 0.9730603448275862,
+   "crafter_score": 8.194725191783244,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 78.0,
+    "collect_stone": 38.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 72.0,
+    "make_stone_pickaxe": 12.0,
+    "make_stone_sword": 10.0,
+    "make_wood_pickaxe": 70.0,
+    "make_wood_sword": 62.0,
+    "place_furnace": 4.0,
+    "place_stone": 26.0,
+    "place_table": 90.0,
+    "wake_up": 30.0
+   },
+   "seconds": 13.523734092712402,
+   "action_share": {
+    "noop": 0.13338083824577315,
+    "move": 0.7451577379024422,
+    "do": 0.10461877307767053,
+    "sleep": 0.0025263976161171214,
+    "place": 0.009328237351817063,
+    "make": 0.004988015806179957
+   }
+  },
+  "live_pol_full_c1_s0_t0_b0_clear_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 310.28,
+   "alive_300": 0.38,
+   "alive_600": 0.08,
+   "deaths": 46,
+   "deaths_in_dark": 34,
+   "dark_steps_sealed": 0.3343534812547819,
+   "dark_steps_asleep": 0.249171129813823,
+   "asleep_sealed": 0.9836233367451381,
+   "crafter_score": 8.380451155469958,
+   "achievements": {
+    "collect_coal": 6.0,
+    "collect_drink": 90.0,
+    "collect_stone": 48.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 78.0,
+    "make_stone_pickaxe": 8.0,
+    "make_stone_sword": 8.0,
+    "make_wood_pickaxe": 74.0,
+    "make_wood_sword": 60.0,
+    "place_furnace": 2.0,
+    "place_stone": 30.0,
+    "place_table": 90.0,
+    "wake_up": 32.0
+   },
+   "seconds": 13.555062055587769,
+   "action_share": {
+    "noop": 0.1490911434833054,
+    "move": 0.7209617120020626,
+    "do": 0.11428387263117185,
+    "sleep": 0.0030939796313007605,
+    "place": 0.007734949078251901,
+    "make": 0.004834343173907438
+   }
+  },
+  "live_pol_full_c1_s0_t0_b0_noact_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 287.36,
+   "alive_300": 0.26,
+   "alive_600": 0.04,
+   "deaths": 48,
+   "deaths_in_dark": 38,
+   "dark_steps_sealed": 0.18856985091109885,
+   "dark_steps_asleep": 0.13059083379348427,
+   "asleep_sealed": 0.9894291754756871,
+   "crafter_score": 6.422532739754972,
+   "achievements": {
+    "collect_drink": 82.0,
+    "collect_stone": 34.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 62.0,
+    "make_stone_pickaxe": 4.0,
+    "make_stone_sword": 4.0,
+    "make_wood_pickaxe": 68.0,
+    "make_wood_sword": 62.0,
+    "place_furnace": 2.0,
+    "place_stone": 14.000000000000002,
+    "place_table": 86.0,
+    "wake_up": 18.0
+   },
+   "seconds": 12.37204647064209,
+   "action_share": {
+    "noop": 0.09194042316258352,
+    "move": 0.7870267260579065,
+    "do": 0.10655623608017817,
+    "sleep": 0.003619153674832962,
+    "place": 0.0059855233853006685,
+    "make": 0.0048719376391982185
+   }
+  },
+  "live_pol_full_c1_s0_t0_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 305.76,
+   "alive_300": 0.32,
+   "alive_600": 0.12,
+   "deaths": 44,
+   "deaths_in_dark": 35,
+   "dark_steps_sealed": 0.26004492138757174,
+   "dark_steps_asleep": 0.2320938357873721,
+   "asleep_sealed": 0.8849462365591397,
+   "crafter_score": 8.022175556744829,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 78.0,
+    "collect_stone": 38.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 68.0,
+    "make_stone_pickaxe": 10.0,
+    "make_stone_sword": 10.0,
+    "make_wood_pickaxe": 70.0,
+    "make_wood_sword": 62.0,
+    "place_furnace": 4.0,
+    "place_stone": 24.0,
+    "place_table": 92.0,
+    "wake_up": 26.0
+   },
+   "seconds": 13.805401802062988,
+   "action_share": {
+    "noop": 0.13324175824175824,
+    "move": 0.7464678178963893,
+    "do": 0.10361067503924647,
+    "sleep": 0.0024201988487702773,
+    "place": 0.009288330716902146,
+    "make": 0.004971219256933543
+   }
+  },
+  "live_pol_full_c1_s0_t0_b1_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 312.08,
+   "alive_300": 0.3,
+   "alive_600": 0.1,
+   "deaths": 45,
+   "deaths_in_dark": 38,
+   "dark_steps_sealed": 0.24492753623188407,
+   "dark_steps_asleep": 0.2036231884057971,
+   "asleep_sealed": 0.930011862396204,
+   "crafter_score": 7.643262692272787,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 84.0,
+    "collect_stone": 40.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 92.0,
+    "eat_cow": 70.0,
+    "make_stone_pickaxe": 8.0,
+    "make_stone_sword": 6.0,
+    "make_wood_pickaxe": 70.0,
+    "make_wood_sword": 66.0,
+    "place_furnace": 2.0,
+    "place_stone": 24.0,
+    "place_table": 88.0,
+    "wake_up": 28.000000000000004
+   },
+   "seconds": 13.593395233154297,
+   "action_share": {
+    "noop": 0.12336580364009228,
+    "move": 0.7541015124327095,
+    "do": 0.10792104588567034,
+    "sleep": 0.002435273006921302,
+    "place": 0.007305819020763907,
+    "make": 0.004870546013842604
+   }
+  },
+  "live_pol_full_c1_s0_t0_b3_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 285.98,
+   "alive_300": 0.32,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 37,
+   "dark_steps_sealed": 0.2272234273318872,
+   "dark_steps_asleep": 0.18600867678958785,
+   "asleep_sealed": 0.9591836734693877,
+   "crafter_score": 7.086766269109821,
+   "achievements": {
+    "collect_drink": 88.0,
+    "collect_stone": 40.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 92.0,
+    "eat_cow": 66.0,
+    "make_stone_pickaxe": 10.0,
+    "make_stone_sword": 8.0,
+    "make_wood_pickaxe": 74.0,
+    "make_wood_sword": 68.0,
+    "place_stone": 30.0,
+    "place_table": 94.0,
+    "wake_up": 26.0
+   },
+   "seconds": 12.648793935775757,
+   "action_share": {
+    "noop": 0.10203510735016434,
+    "move": 0.7668368417371845,
+    "do": 0.10958808308273306,
+    "sleep": 0.0029372683404433877,
+    "place": 0.01279809776907476,
+    "make": 0.005804601720400028
+   }
+  },
+  "live_pol_full_c2_s0_t0.25_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 595,
+   "mean_steps": 257.54,
+   "alive_300": 0.24,
+   "deaths": 50,
+   "deaths_in_dark": 34,
+   "dark_steps_sealed": 0.07018716577540107,
+   "dark_steps_asleep": 0.061163101604278076,
+   "asleep_sealed": 1.0,
+   "crafter_score": 4.690608636704355,
+   "achievements": {
+    "collect_drink": 90.0,
+    "collect_stone": 30.0,
+    "collect_wood": 98.0,
+    "defeat_zombie": 96.0,
+    "eat_cow": 72.0,
+    "make_wood_pickaxe": 60.0,
+    "make_wood_sword": 42.0,
+    "place_stone": 6.0,
+    "place_table": 86.0,
+    "wake_up": 12.0
+   },
+   "seconds": 11.272012710571289,
+   "action_share": {
+    "noop": 0.0491574124407859,
+    "move": 0.8285314902539411,
+    "do": 0.11291449871864565,
+    "sleep": 0.0010095519142657452,
+    "place": 0.0044264968548574975,
+    "make": 0.003960549817504077
+   }
+  },
+  "live_pol_full_c2_s0_t0_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 281.38,
+   "alive_300": 0.26,
+   "alive_600": 0.08,
+   "deaths": 46,
+   "deaths_in_dark": 33,
+   "dark_steps_sealed": 0.27135542980328753,
+   "dark_steps_asleep": 0.18862840204796552,
+   "asleep_sealed": 0.9957142857142857,
+   "crafter_score": 6.112444477120998,
+   "achievements": {
+    "collect_drink": 88.0,
+    "collect_stone": 30.0,
+    "collect_wood": 96.0,
+    "defeat_zombie": 100.0,
+    "eat_cow": 64.0,
+    "make_stone_pickaxe": 2.0,
+    "make_stone_sword": 2.0,
+    "make_wood_pickaxe": 57.99999999999999,
+    "make_wood_sword": 50.0,
+    "place_furnace": 2.0,
+    "place_stone": 18.0,
+    "place_table": 88.0,
+    "wake_up": 22.0
+   },
+   "seconds": 12.173360586166382,
+   "action_share": {
+    "noop": 0.12289430663160139,
+    "move": 0.7527187433364134,
+    "do": 0.11244580282891463,
+    "sleep": 0.0034117563437344517,
+    "place": 0.0045490084583126025,
+    "make": 0.003980382401023527
+   }
+  },
+  "live_pol_full_d1_s0_t0.5_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 559,
+   "mean_steps": 250.02,
+   "alive_300": 0.18,
+   "deaths": 50,
+   "deaths_in_dark": 35,
+   "dark_steps_sealed": 0.18122644741349778,
+   "dark_steps_asleep": 0.16032887975334018,
+   "asleep_sealed": 0.7457264957264957,
+   "crafter_score": 4.327425422494957,
+   "achievements": {
+    "collect_drink": 84.0,
+    "collect_stone": 22.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 92.0,
+    "eat_cow": 44.0,
+    "make_wood_pickaxe": 28.000000000000004,
+    "make_wood_sword": 20.0,
+    "place_stone": 14.000000000000002,
+    "place_table": 74.0,
+    "wake_up": 16.0
+   },
+   "seconds": 10.925287961959839,
+   "action_share": {
+    "noop": 0.08167346612271019,
+    "move": 0.7919366450683946,
+    "do": 0.11495080393568514,
+    "sleep": 0.002239820814334853,
+    "place": 0.007279417646588273,
+    "make": 0.001919846412287017
+   }
+  },
+  "live_pol_full_d2_s0_t0.5_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 233.1,
+   "alive_300": 0.14,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 41,
+   "dark_steps_sealed": 0.16659894351889476,
+   "dark_steps_asleep": 0.14018691588785046,
+   "asleep_sealed": 0.8115942028985508,
+   "crafter_score": 4.381119564050403,
+   "achievements": {
+    "collect_drink": 86.0,
+    "collect_stone": 24.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 52.0,
+    "make_wood_pickaxe": 40.0,
+    "make_wood_sword": 26.0,
+    "place_stone": 10.0,
+    "place_table": 80.0,
+    "wake_up": 10.0
+   },
+   "seconds": 10.534526348114014,
+   "action_share": {
+    "noop": 0.05997425997425997,
+    "move": 0.8145860145860145,
+    "do": 0.11634491634491634,
+    "sleep": 0.001287001287001287,
+    "place": 0.004976404976404976,
+    "make": 0.0028314028314028314
+   }
+  },
+  "live_pol_full_nb_s0_t0.5_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 249.94,
+   "alive_300": 0.2,
+   "alive_600": 0.06,
+   "deaths": 47,
+   "deaths_in_dark": 38,
+   "dark_steps_sealed": 0.19844213649851633,
+   "dark_steps_asleep": 0.1572700296735905,
+   "asleep_sealed": 0.7971698113207547,
+   "crafter_score": 4.70192516190405,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 78.0,
+    "collect_stone": 16.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 84.0,
+    "eat_cow": 54.0,
+    "make_stone_sword": 4.0,
+    "make_wood_pickaxe": 24.0,
+    "make_wood_sword": 20.0,
+    "place_stone": 10.0,
+    "place_table": 70.0,
+    "wake_up": 10.0
+   },
+   "seconds": 10.66568374633789,
+   "action_share": {
+    "noop": 0.10242458189965592,
+    "move": 0.6696007041690005,
+    "do": 0.18740497719452667,
+    "sleep": 0.004080979435064415,
+    "place": 0.017524205809394254,
+    "make": 0.018964551492358164
+   }
+  },
+  "live_pol_full_nb_s0_t0_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 552,
+   "mean_steps": 231.4,
+   "alive_300": 0.22,
+   "deaths": 50,
+   "deaths_in_dark": 31,
+   "dark_steps_sealed": 0.22405952873088053,
+   "dark_steps_asleep": 0.1818933443571724,
+   "asleep_sealed": 0.8704545454545455,
+   "crafter_score": 4.625950871063452,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 70.0,
+    "collect_sapling": 2.0,
+    "collect_stone": 16.0,
+    "collect_wood": 94.0,
+    "defeat_skeleton": 2.0,
+    "defeat_zombie": 74.0,
+    "eat_cow": 54.0,
+    "make_wood_pickaxe": 18.0,
+    "make_wood_sword": 14.000000000000002,
+    "place_stone": 12.0,
+    "place_table": 44.0,
+    "wake_up": 14.000000000000002
+   },
+   "seconds": 9.808563947677612,
+   "action_share": {
+    "noop": 0.13189282627484875,
+    "move": 0.642523768366465,
+    "do": 0.21503889369057907,
+    "sleep": 0.00216076058772688,
+    "place": 0.005358686257562662,
+    "make": 0.003025064822817632
+   }
+  },
+  "live_pol_full_nb_s0_t1_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 248.94,
+   "alive_300": 0.18,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 37,
+   "dark_steps_sealed": 0.09029264810849394,
+   "dark_steps_asleep": 0.16059957173447537,
+   "asleep_sealed": 0.2,
+   "crafter_score": 6.793873272904628,
+   "achievements": {
+    "collect_coal": 6.0,
+    "collect_drink": 72.0,
+    "collect_sapling": 8.0,
+    "collect_stone": 20.0,
+    "collect_wood": 92.0,
+    "defeat_zombie": 88.0,
+    "eat_cow": 44.0,
+    "make_stone_pickaxe": 2.0,
+    "make_stone_sword": 2.0,
+    "make_wood_pickaxe": 28.000000000000004,
+    "make_wood_sword": 24.0,
+    "place_plant": 8.0,
+    "place_stone": 16.0,
+    "place_table": 88.0,
+    "wake_up": 12.0
+   },
+   "seconds": 10.556476593017578,
+   "action_share": {
+    "noop": 0.0710211295894593,
+    "move": 0.5425403711737768,
+    "do": 0.1252510645135374,
+    "sleep": 0.0032939664176106693,
+    "place": 0.1044428376315578,
+    "make": 0.153450630674058
+   }
+  },
+  "live_pol_full_s0_t0.25_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 480,
+   "mean_steps": 225.72,
+   "alive_300": 0.14,
+   "deaths": 50,
+   "deaths_in_dark": 43,
+   "dark_steps_sealed": 0.07785234899328859,
+   "dark_steps_asleep": 0.052796420581655484,
+   "asleep_sealed": 0.8050847457627118,
+   "crafter_score": 3.1918795051449376,
+   "achievements": {
+    "collect_drink": 72.0,
+    "collect_stone": 6.0,
+    "collect_wood": 98.0,
+    "defeat_skeleton": 2.0,
+    "defeat_zombie": 90.0,
+    "eat_cow": 52.0,
+    "make_wood_pickaxe": 10.0,
+    "make_wood_sword": 6.0,
+    "place_stone": 4.0,
+    "place_table": 34.0,
+    "wake_up": 4.0
+   },
+   "seconds": 9.654175281524658,
+   "action_share": {
+    "noop": 0.07407407407407407,
+    "move": 0.7270955165692008,
+    "do": 0.1912989544568492,
+    "sleep": 0.0011518695729222045,
+    "place": 0.005670742512847776,
+    "make": 0.000708842814105972
+   }
+  },
+  "live_pol_full_s0_t0.5_b0_clear_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 259.18,
+   "alive_300": 0.2,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 35,
+   "dark_steps_sealed": 0.144865925441465,
+   "dark_steps_asleep": 0.08633093525179857,
+   "asleep_sealed": 0.9166666666666666,
+   "crafter_score": 4.711359246665886,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 72.0,
+    "collect_sapling": 8.0,
+    "collect_stone": 18.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 84.0,
+    "eat_cow": 54.0,
+    "make_wood_pickaxe": 22.0,
+    "make_wood_sword": 14.000000000000002,
+    "place_stone": 10.0,
+    "place_table": 50.0,
+    "wake_up": 12.0
+   },
+   "seconds": 11.101226091384888,
+   "action_share": {
+    "noop": 0.1094220233042673,
+    "move": 0.7008256809939039,
+    "do": 0.17663399953700132,
+    "sleep": 0.0013118296164827533,
+    "place": 0.00925997376340767,
+    "make": 0.0025464927849371093
+   }
+  },
+  "live_pol_full_s0_t0.5_b0_noact_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 250.3,
+   "alive_300": 0.16,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 37,
+   "dark_steps_sealed": 0.08311081441922563,
+   "dark_steps_asleep": 0.08444592790387183,
+   "asleep_sealed": 0.6600790513833992,
+   "crafter_score": 5.152135417201035,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 86.0,
+    "collect_sapling": 6.0,
+    "collect_stone": 20.0,
+    "collect_wood": 100.0,
+    "defeat_skeleton": 4.0,
+    "defeat_zombie": 86.0,
+    "eat_cow": 62.0,
+    "make_wood_pickaxe": 22.0,
+    "make_wood_sword": 16.0,
+    "place_stone": 12.0,
+    "place_table": 46.0,
+    "wake_up": 8.0
+   },
+   "seconds": 10.948903799057007,
+   "action_share": {
+    "noop": 0.10755093887335197,
+    "move": 0.7200159808230124,
+    "do": 0.1601278465840991,
+    "sleep": 0.002796644027167399,
+    "place": 0.0059928086296444265,
+    "make": 0.0035157810627247303
+   }
+  },
+  "live_pol_full_s0_t0.5_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 252.14,
+   "alive_300": 0.24,
+   "alive_600": 0.04,
+   "deaths": 48,
+   "deaths_in_dark": 35,
+   "dark_steps_sealed": 0.16051532033426183,
+   "dark_steps_asleep": 0.18279944289693592,
+   "asleep_sealed": 0.6076190476190476,
+   "crafter_score": 4.944956265188916,
+   "achievements": {
+    "collect_coal": 6.0,
+    "collect_drink": 74.0,
+    "collect_sapling": 2.0,
+    "collect_stone": 16.0,
+    "collect_wood": 98.0,
+    "defeat_zombie": 86.0,
+    "eat_cow": 57.99999999999999,
+    "make_wood_pickaxe": 18.0,
+    "make_wood_sword": 18.0,
+    "place_plant": 2.0,
+    "place_stone": 12.0,
+    "place_table": 50.0,
+    "wake_up": 10.0
+   },
+   "seconds": 11.083014249801636,
+   "action_share": {
+    "noop": 0.12667565638137543,
+    "move": 0.7199175061473785,
+    "do": 0.14317442690568732,
+    "sleep": 0.002220988339811216,
+    "place": 0.005473149837391925,
+    "make": 0.0025382723883556756
+   }
+  },
+  "live_pol_full_s0_t0_b0_noact_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 262.5,
+   "alive_300": 0.28,
+   "alive_600": 0.08,
+   "deaths": 46,
+   "deaths_in_dark": 31,
+   "dark_steps_sealed": 0.2023121387283237,
+   "dark_steps_asleep": 0.11946050096339114,
+   "asleep_sealed": 0.9623655913978495,
+   "crafter_score": 4.362048411358468,
+   "achievements": {
+    "collect_coal": 6.0,
+    "collect_drink": 68.0,
+    "collect_stone": 18.0,
+    "collect_wood": 96.0,
+    "defeat_zombie": 82.0,
+    "eat_cow": 44.0,
+    "make_wood_pickaxe": 18.0,
+    "make_wood_sword": 14.000000000000002,
+    "place_stone": 16.0,
+    "place_table": 52.0,
+    "wake_up": 12.0
+   },
+   "seconds": 11.075409412384033,
+   "action_share": {
+    "noop": 0.1948952380952381,
+    "move": 0.6300190476190476,
+    "do": 0.16601904761904762,
+    "sleep": 0.0014476190476190476,
+    "place": 0.004952380952380952,
+    "make": 0.0026666666666666666
+   }
+  },
+  "live_pol_full_s0_t0_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 232.12,
+   "alive_300": 0.12,
+   "alive_600": 0.04,
+   "deaths": 48,
+   "deaths_in_dark": 39,
+   "dark_steps_sealed": 0.0919802356518434,
+   "dark_steps_asleep": 0.12618776130748766,
+   "asleep_sealed": 0.4608433734939759,
+   "crafter_score": 4.487013885924076,
+   "achievements": {
+    "collect_coal": 6.0,
+    "collect_drink": 80.0,
+    "collect_sapling": 2.0,
+    "collect_stone": 14.000000000000002,
+    "collect_wood": 96.0,
+    "defeat_zombie": 94.0,
+    "eat_cow": 48.0,
+    "make_wood_pickaxe": 22.0,
+    "make_wood_sword": 20.0,
+    "place_stone": 10.0,
+    "place_table": 42.0,
+    "wake_up": 6.0
+   },
+   "seconds": 10.147985696792603,
+   "action_share": {
+    "noop": 0.10063760124073755,
+    "move": 0.718335343787696,
+    "do": 0.17413406858521455,
+    "sleep": 0.0011201102877821817,
+    "place": 0.003963467172152335,
+    "make": 0.0018094089264173703
+   }
+  },
+  "live_pol_full_s0_t1_b0_val_50x600": {
+   "episodes": 50,
+   "steps": 600,
+   "mean_steps": 232.88,
+   "alive_300": 0.14,
+   "alive_600": 0.02,
+   "deaths": 49,
+   "deaths_in_dark": 39,
+   "dark_steps_sealed": 0.05010183299389002,
+   "dark_steps_asleep": 0.11812627291242363,
+   "asleep_sealed": 0.3896551724137931,
+   "crafter_score": 5.448648965909102,
+   "achievements": {
+    "collect_coal": 2.0,
+    "collect_drink": 66.0,
+    "collect_sapling": 12.0,
+    "collect_stone": 16.0,
+    "collect_wood": 98.0,
+    "defeat_zombie": 88.0,
+    "eat_cow": 44.0,
+    "make_wood_pickaxe": 28.000000000000004,
+    "make_wood_sword": 22.0,
+    "place_plant": 6.0,
+    "place_stone": 8.0,
+    "place_table": 78.0,
+    "wake_up": 10.0
+   },
+   "seconds": 10.446368217468262,
+   "action_share": {
+    "noop": 0.09910683613878392,
+    "move": 0.6843009275163174,
+    "do": 0.13019580900034353,
+    "sleep": 0.0017176228100309172,
+    "place": 0.037186533837169355,
+    "make": 0.04749227069735486
+   }
+  }
+ },
+ "own_play_rounds": {
+  "dag1_pol_full_nb_s0": {
+   "episodes": 200,
+   "steps": 600,
+   "mean_steps": 244.61,
+   "alive_300": 0.185,
+   "alive_600": 0.02,
+   "deaths": 196,
+   "deaths_in_dark": 144,
+   "dark_steps_sealed": 0.10632107907960857,
+   "dark_steps_asleep": 0.12404125892621,
+   "asleep_sealed": 0.6638237384506042,
+   "crafter_score": 4.900807148672331,
+   "achievements": {
+    "collect_coal": 1.0,
+    "collect_drink": 73.5,
+    "collect_sapling": 2.5,
+    "collect_stone": 13.0,
+    "collect_wood": 98.0,
+    "defeat_skeleton": 1.5,
+    "defeat_zombie": 87.5,
+    "eat_cow": 53.0,
+    "make_wood_pickaxe": 18.0,
+    "make_wood_sword": 15.5,
+    "place_furnace": 1.5,
+    "place_plant": 0.5,
+    "place_stone": 10.5,
+    "place_table": 61.5,
+    "wake_up": 11.5
+   },
+   "round": 1,
+   "ckpt": "pol_full_nb_s0",
+   "temp": 0.5,
+   "mix": 0.0,
+   "rows": 48922,
+   "agree_with_demonstrator": 0.38377417112955314,
+   "seconds": 160.15886092185974
+  },
+  "dag2_pol_full_d1_s0": {
+   "episodes": 300,
+   "steps": 600,
+   "mean_steps": 265.87,
+   "alive_300": 0.21666666666666667,
+   "alive_600": 0.05333333333333334,
+   "deaths": 284,
+   "deaths_in_dark": 225,
+   "dark_steps_sealed": 0.17336517453381434,
+   "dark_steps_asleep": 0.16142472435343733,
+   "asleep_sealed": 0.8158640226628895,
+   "crafter_score": 5.314043396875915,
+   "achievements": {
+    "collect_coal": 3.0,
+    "collect_drink": 82.66666666666667,
+    "collect_sapling": 0.33333333333333337,
+    "collect_stone": 20.333333333333332,
+    "collect_wood": 99.33333333333333,
+    "defeat_zombie": 92.33333333333333,
+    "eat_cow": 48.66666666666667,
+    "make_stone_pickaxe": 1.3333333333333335,
+    "make_stone_sword": 1.0,
+    "make_wood_pickaxe": 29.666666666666668,
+    "make_wood_sword": 25.666666666666664,
+    "place_furnace": 0.33333333333333337,
+    "place_stone": 15.333333333333332,
+    "place_table": 70.66666666666667,
+    "wake_up": 14.333333333333334
+   },
+   "round": 2,
+   "ckpt": "pol_full_d1_s0",
+   "temp": 0.5,
+   "mix": 0.0,
+   "rows": 79761,
+   "agree_with_demonstrator": 0.49331126741139153,
+   "seconds": 244.21947836875916
+  },
+  "dag3_pol_full_d2_s0": {
+   "episodes": 300,
+   "steps": 600,
+   "mean_steps": 258.8833333333333,
+   "alive_300": 0.21666666666666667,
+   "alive_600": 0.02666666666666667,
+   "deaths": 292,
+   "deaths_in_dark": 232,
+   "dark_steps_sealed": 0.11928385344493099,
+   "dark_steps_asleep": 0.11207804445429854,
+   "asleep_sealed": 0.7987141444114738,
+   "crafter_score": 4.837162698243882,
+   "achievements": {
+    "collect_coal": 0.33333333333333337,
+    "collect_drink": 84.66666666666667,
+    "collect_sapling": 1.0,
+    "collect_stone": 19.666666666666664,
+    "collect_wood": 99.66666666666667,
+    "defeat_zombie": 96.66666666666667,
+    "eat_cow": 56.666666666666664,
+    "make_stone_pickaxe": 0.33333333333333337,
+    "make_stone_sword": 0.33333333333333337,
+    "make_wood_pickaxe": 39.33333333333333,
+    "make_wood_sword": 29.333333333333332,
+    "place_stone": 11.666666666666666,
+    "place_table": 78.0,
+    "wake_up": 11.333333333333332
+   },
+   "round": 3,
+   "ckpt": "pol_full_d2_s0",
+   "temp": 0.5,
+   "mix": 0.0,
+   "rows": 77665,
+   "agree_with_demonstrator": 0.5125732311852186,
+   "seconds": 249.06789660453796
+  },
+  "dag4_pol_full_c1_s0": {
+   "episodes": 200,
+   "steps": 600,
+   "mean_steps": 280.4,
+   "alive_300": 0.265,
+   "alive_600": 0.065,
+   "deaths": 187,
+   "deaths_in_dark": 137,
+   "dark_steps_sealed": 0.21540202248780144,
+   "dark_steps_asleep": 0.174245102892299,
+   "asleep_sealed": 0.9204545454545454,
+   "crafter_score": 6.4795407340027005,
+   "achievements": {
+    "collect_coal": 2.5,
+    "collect_drink": 83.5,
+    "collect_iron": 0.5,
+    "collect_stone": 31.0,
+    "collect_wood": 100.0,
+    "defeat_zombie": 95.0,
+    "eat_cow": 63.0,
+    "make_stone_pickaxe": 3.0,
+    "make_stone_sword": 3.0,
+    "make_wood_pickaxe": 56.00000000000001,
+    "make_wood_sword": 49.0,
+    "place_furnace": 0.5,
+    "place_stone": 16.5,
+    "place_table": 87.5,
+    "wake_up": 17.0
+   },
+   "round": 4,
+   "ckpt": "pol_full_c1_s0",
+   "temp": 0.3,
+   "mix": 0.0,
+   "rows": 56080,
+   "agree_with_demonstrator": 0.5326497860199715,
+   "seconds": 168.63369417190552
+  },
+  "dag5_pol_full_c1_s0": {
+   "episodes": 200,
+   "steps": 600,
+   "mean_steps": 356.965,
+   "alive_300": 0.485,
+   "alive_600": 0.22,
+   "deaths": 156,
+   "deaths_in_dark": 112,
+   "dark_steps_sealed": 0.47872852785358805,
+   "dark_steps_asleep": 0.37459196232675124,
+   "asleep_sealed": 0.9742857142857143,
+   "crafter_score": 9.647836333131636,
+   "achievements": {
+    "collect_coal": 3.5000000000000004,
+    "collect_drink": 98.0,
+    "collect_stone": 55.50000000000001,
+    "collect_wood": 100.0,
+    "defeat_skeleton": 1.0,
+    "defeat_zombie": 97.5,
+    "eat_cow": 85.0,
+    "make_stone_pickaxe": 13.0,
+    "make_stone_sword": 10.5,
+    "make_wood_pickaxe": 77.0,
+    "make_wood_sword": 63.5,
+    "place_furnace": 5.0,
+    "place_stone": 43.0,
+    "place_table": 95.0,
+    "wake_up": 44.0
+   },
+   "round": 5,
+   "ckpt": "pol_full_c1_s0",
+   "temp": 0.3,
+   "mix": 0.3,
+   "rows": 71393,
+   "agree_with_demonstrator": 0.7421035675766532,
+   "seconds": 179.30212593078613
+  }
+ },
+ "offline": {
+  "pol_full_c1_s0": {
+   "iters": 17627,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8557033974938638,
+     "mean_prob": 0.8056203126907349,
+     "by_kind": {
+      "noop": [
+       0.9802506646410938,
+       15798
+      ],
+      "move": [
+       0.7305888767720828,
+       18340
+      ],
+      "do": [
+       0.9394476817836331,
+       3947
+      ],
+      "sleep": [
+       0.9317269076305221,
+       249
+      ],
+      "place": [
+       0.8691588785046729,
+       214
+      ],
+      "make": [
+       0.6942675159235668,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.897736057426836,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8365069112517762,
+     "mean_prob": 0.7740480899810791,
+     "by_kind": {
+      "noop": [
+       0.9768958095961514,
+       15798
+      ],
+      "move": [
+       0.6929661941112323,
+       18340
+      ],
+      "do": [
+       0.9379275399037243,
+       3947
+      ],
+      "sleep": [
+       0.9357429718875502,
+       249
+      ],
+      "place": [
+       0.8364485981308412,
+       214
+      ],
+      "make": [
+       0.7707006369426752,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.8824958586416345,
+      9055
+     ]
+    }
+   },
+   "seconds": 428.1295688152313,
+   "peak_ram_gb": 16.921472,
+   "peak_gpu_gb": 9.078593024
+  },
+  "pol_full_c2_s0": {
+   "iters": 17108,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8468931662575895,
+     "mean_prob": 0.8077638745307922,
+     "by_kind": {
+      "noop": [
+       0.9793644765160147,
+       15798
+      ],
+      "move": [
+       0.7165757906215922,
+       18340
+      ],
+      "do": [
+       0.9250063339244996,
+       3947
+      ],
+      "sleep": [
+       0.9397590361445783,
+       249
+      ],
+      "place": [
+       0.8457943925233645,
+       214
+      ],
+      "make": [
+       0.6305732484076433,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.8840419657647709,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8254489084097661,
+     "mean_prob": 0.7728475332260132,
+     "by_kind": {
+      "noop": [
+       0.965755158880871,
+       15798
+      ],
+      "move": [
+       0.6828789531079608,
+       18340
+      ],
+      "do": [
+       0.9229794780846212,
+       3947
+      ],
+      "sleep": [
+       0.9397590361445783,
+       249
+      ],
+      "place": [
+       0.8271028037383178,
+       214
+      ],
+      "make": [
+       0.7261146496815286,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.8600773053561568,
+      9055
+     ]
+    }
+   },
+   "seconds": 414.0797555446625,
+   "peak_ram_gb": 19.581132,
+   "peak_gpu_gb": 10.687258112
+  },
+  "pol_full_d1_s0": {
+   "iters": 11250,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8683115876501744,
+     "mean_prob": 0.8122386932373047,
+     "by_kind": {
+      "noop": [
+       0.9956956576781871,
+       15798
+      ],
+      "move": [
+       0.7375136314067612,
+       18340
+      ],
+      "do": [
+       0.9602229541423867,
+       3947
+      ],
+      "sleep": [
+       0.963855421686747,
+       249
+      ],
+      "place": [
+       0.8785046728971962,
+       214
+      ],
+      "make": [
+       0.8535031847133758,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.9082274986195472,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8538690091719416,
+     "mean_prob": 0.7891072034835815,
+     "by_kind": {
+      "noop": [
+       0.9940498797316116,
+       15798
+      ],
+      "move": [
+       0.709051254089422,
+       18340
+      ],
+      "do": [
+       0.9566759564225994,
+       3947
+      ],
+      "sleep": [
+       0.9598393574297188,
+       249
+      ],
+      "place": [
+       0.8738317757009346,
+       214
+      ],
+      "make": [
+       0.8853503184713376,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.89906129210381,
+      9055
+     ]
+    }
+   },
+   "seconds": 276.1279995441437,
+   "peak_ram_gb": 13.061976,
+   "peak_gpu_gb": 7.112227328
+  },
+  "pol_full_d2_s0": {
+   "iters": 11161,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8636093527967963,
+     "mean_prob": 0.8068597912788391,
+     "by_kind": {
+      "noop": [
+       0.9958222559817699,
+       15798
+      ],
+      "move": [
+       0.7295528898582334,
+       18340
+      ],
+      "do": [
+       0.9516088168229034,
+       3947
+      ],
+      "sleep": [
+       0.9799196787148594,
+       249
+      ],
+      "place": [
+       0.8785046728971962,
+       214
+      ],
+      "make": [
+       0.802547770700637,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.900276090557703,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8468156568918744,
+     "mean_prob": 0.7809993624687195,
+     "by_kind": {
+      "noop": [
+       0.9865805798202304,
+       15798
+      ],
+      "move": [
+       0.7017993456924755,
+       18340
+      ],
+      "do": [
+       0.9528756017228275,
+       3947
+      ],
+      "sleep": [
+       0.963855421686747,
+       249
+      ],
+      "place": [
+       0.8738317757009346,
+       214
+      ],
+      "make": [
+       0.8343949044585988,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.8874654886802872,
+      9055
+     ]
+    }
+   },
+   "seconds": 276.9391305446625,
+   "peak_ram_gb": 15.02934,
+   "peak_gpu_gb": 8.114665984
+  },
+  "pol_full_nb_s0": {
+   "iters": 17726,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8676656762692159,
+     "mean_prob": 0.7043272256851196,
+     "by_kind": {
+      "noop": [
+       0.9964552474996835,
+       15798
+      ],
+      "move": [
+       0.7365866957470011,
+       18340
+      ],
+      "do": [
+       0.9594628832024322,
+       3947
+      ],
+      "sleep": [
+       0.9678714859437751,
+       249
+      ],
+      "place": [
+       0.8130841121495327,
+       214
+      ],
+      "make": [
+       0.8280254777070064,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.9141910546659304,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8533522800671748,
+     "mean_prob": 0.685204267501831,
+     "by_kind": {
+      "noop": [
+       0.9899354348651728,
+       15798
+      ],
+      "move": [
+       0.712649945474373,
+       18340
+      ],
+      "do": [
+       0.958449455282493,
+       3947
+      ],
+      "sleep": [
+       0.9598393574297188,
+       249
+      ],
+      "place": [
+       0.780373831775701,
+       214
+      ],
+      "make": [
+       0.8343949044585988,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.9009387078961899,
+      9055
+     ]
+    }
+   },
+   "seconds": 424.90926814079285,
+   "peak_ram_gb": 10.101504,
+   "peak_gpu_gb": 6.488654848
+  },
+  "pol_full_s0": {
+   "iters": 14373,
+   "offline": {
+    "bank": {
+     "accuracy": 0.8666838909701589,
+     "mean_prob": 0.7704058885574341,
+     "by_kind": {
+      "noop": [
+       0.9970249398658058,
+       15798
+      ],
+      "move": [
+       0.7389312977099237,
+       18340
+      ],
+      "do": [
+       0.9554091715226755,
+       3947
+      ],
+      "sleep": [
+       0.9196787148594378,
+       249
+      ],
+      "place": [
+       0.6869158878504673,
+       214
+      ],
+      "make": [
+       0.6050955414012739,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.9092214246272777,
+      9055
+     ]
+    },
+    "bank_cleared": {
+     "accuracy": 0.8560392714119622,
+     "mean_prob": 0.7517300248146057,
+     "by_kind": {
+      "noop": [
+       0.9891758450436764,
+       15798
+      ],
+      "move": [
+       0.7240458015267176,
+       18340
+      ],
+      "do": [
+       0.952115530782873,
+       3947
+      ],
+      "sleep": [
+       0.9196787148594378,
+       249
+      ],
+      "place": [
+       0.6635514018691588,
+       214
+      ],
+      "make": [
+       0.6242038216560509,
+       157
+      ]
+     },
+     "dark_awake": [
+      0.9011595803423523,
+      9055
+     ]
+    }
+   },
+   "seconds": 425.58815932273865,
+   "peak_ram_gb": 10.101832,
+   "peak_gpu_gb": 6.701856256
+  }
+ },
+ "diagnostics": {
+  "goaldiag_c1_s0": {
+   "None": {
+    "wood_pickaxe": {
+     "by_100": 0.6,
+     "by_220": 0.7,
+     "median_step": 65.0
+    },
+    "stone": {
+     "by_100": 0.22,
+     "by_220": 0.36,
+     "median_step": 83.5
+    },
+    "table": {
+     "by_100": 0.82,
+     "by_220": 0.92,
+     "median_step": 30.5
+    },
+    "cells_visited": 66.38
+   },
+   "wood_pickaxe": {
+    "wood_pickaxe": {
+     "by_100": 0.58,
+     "by_220": 0.66,
+     "median_step": 63.0
+    },
+    "stone": {
+     "by_100": 0.24,
+     "by_220": 0.34,
+     "median_step": 80.0
+    },
+    "table": {
+     "by_100": 0.84,
+     "by_220": 0.88,
+     "median_step": 30.0
+    },
+    "cells_visited": 61.4
+   },
+   "stone": {
+    "wood_pickaxe": {
+     "by_100": 0.62,
+     "by_220": 0.7,
+     "median_step": 64.0
+    },
+    "stone": {
+     "by_100": 0.24,
+     "by_220": 0.36,
+     "median_step": 83.5
+    },
+    "table": {
+     "by_100": 0.88,
+     "by_220": 0.92,
+     "median_step": 30.0
+    },
+    "cells_visited": 67.08
+   }
+  },
+  "stonediag_c1_s0": {
+   "policy": {
+    "pickaxe": 0.7,
+    "stone": 0.36,
+    "stone_seen_at_all": 0.9,
+    "median_first_seen": 17.0,
+    "stone_after_pick_if_seen": [
+     0.59,
+     29
+    ],
+    "stone_after_pick_if_unseen": [
+     0.17,
+     6
+    ],
+    "by_distance": {
+     "0-5": [
+      0.69,
+      13
+     ],
+     "6-12": [
+      0.45,
+      20
+     ],
+     "13-25": [
+      0.0,
+      2
+     ],
+     "26-99": [
+      null,
+      0
+     ]
+    },
+    "steps_pick_to_stone": 20.0
+   },
+   "script": {
+    "pickaxe": 1.0,
+    "stone": 1.0,
+    "stone_seen_at_all": 1.0,
+    "median_first_seen": 14.5,
+    "stone_after_pick_if_seen": [
+     1.0,
+     39
+    ],
+    "stone_after_pick_if_unseen": [
+     1.0,
+     11
+    ],
+    "by_distance": {
+     "0-5": [
+      1.0,
+      20
+     ],
+     "6-12": [
+      1.0,
+      27
+     ],
+     "13-25": [
+      1.0,
+      3
+     ],
+     "26-99": [
+      null,
+      0
+     ]
+    },
+    "steps_pick_to_stone": 13.5
+   }
+  },
+  "duskdiag_c1_s0": {
+   "first_dark_step": 148,
+   "reached_dusk": 0.98,
+   "alive_at_320": 0.21,
+   "pickaxe_and_stone": {
+    "worlds": 19,
+    "alive_at_320": 0.53,
+    "slept": 0.53
+   },
+   "pickaxe_no_stone": {
+    "worlds": 34,
+    "alive_at_320": 0.26,
+    "slept": 0.15
+   },
+   "no_pickaxe": {
+    "worlds": 45,
+    "alive_at_320": 0.04,
+    "slept": 0.07
+   }
+  }
+ }
+}

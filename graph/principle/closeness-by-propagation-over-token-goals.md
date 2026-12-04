@@ -1,0 +1,11 @@
+---
+id: principle/closeness-by-propagation-over-token-goals
+type: principle
+title: The closeness of an action to a token goal is 1 when the goal is observed next and otherwise a discounted share of the best closeness from the next state
+status: tested
+links:
+- rel: addresses
+  to: problem/open-loop-skills
+  basis: claimed
+---
+Goal-conditioned temporal-difference learning with hindsight goals (HER; [LITERATURE.md](../../LITERATURE.md)), with a goal's holding read from tokens and the maximum taken over actions the data supports. Tested in [card 202.2](../../experiments/202.2-closeness-by-propagation/card.md) over card 181's tokens and the bank read as a map, and it failed its gate: the closeness falls off with distance (rank correlation 0.41 after 800 seconds, the contrastive form 0.11) but barely differs between the moves of one state, because one recorded outcome a step teaches little about what an action does to the tokens around the agent. The hand-built form over a believed map passed in card 067.
