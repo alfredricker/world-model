@@ -1,0 +1,173 @@
+"""Card 209, live trials in unmodified Crafter: card 202.1's trials (its evaluator, targets, budgets and scoring), with
+the action chosen by the closeness of each action's imagined next state.
+
+  --who  close   the action whose imagined next state is closest to "this token beside me" (ties at random); with
+                 --tau > 0, drawn in proportion to closeness ** (1 / tau)
+         c1 | random | script   card 202.1's baselines and bound, unchanged
+  --mode any | oov | pair       card 202.1's (criteria 1, 3, 2); --clear: the bank is emptied at every step
+  --kinds tree,water            the kinds the evaluator picks targets from (default card 202.1's four)
+Each trial also counts the moves the model said would shift the agent and that did not (the watched item of card 209).
+
+  MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 600 python tools/card209/trial.py --seed 0 --ckpt cl_td_before_s0
+      [--who close] [--mode any] [--tau 0] [--clear] [--val] [--worlds 50] [--passes 3]   -> runs/209/trial_<...>.json
+"""
+import importlib.util
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+sys.argv += [] if "--tau" in sys.argv else ["--tau", "0"]
+sys.path.insert(0, str(HERE.parent / "card202_1"))
+import trial as T1  # noqa: E402  (card 202.1's evaluator; it loads card 202.1's own `close`)
+_spec = importlib.util.spec_from_file_location("close209", HERE / "close.py")
+C = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(C)
+from trial import CLEAR, D4, LV, MODE, NW, PASSES, R, TAU, TMAX, VAL, WHO  # noqa: E402
+
+S, PL, P, NA, OFF, dev, arg = C.S, C.PL, C.P, C.NA, C.OFF, C.dev, C.arg
+CK = arg("--ckpt", f"cl_td_before_s{C.SEED}")
+if "--kinds" in sys.argv:                                         # the evaluator's kinds (card 209: tree,water cannot be placed by the agent)
+    T1.KINDS4 = tuple(arg("--kinds", "").split(","))
+
+
+@torch.no_grad()
+def choose(net, M, D, idx, z, g):
+    """-> the action for each world, and the shift the model imagines for it."""
+    S.VIEW_ONLY = CLEAR
+    St = M.encode(D, idx)
+    S.VIEW_ONLY = False
+    sc, sh = [], []
+    for a in range(NA):
+        st = C.imagine(M, St, torch.full_like(idx, a))
+        sc.append(torch.sigmoid(C.beside_score(net, st, z))); sh.append(st["shift"])
+    sc, sh = torch.stack(sc, 1), torch.stack(sh, 1)
+    if TAU <= 0:
+        a = (sc + 1e-6 * torch.rand(sc.shape, device=dev, generator=g)).argmax(1)
+    else:
+        a = torch.multinomial(torch.softmax(torch.log(sc.clamp(min=1e-9)) / TAU, 1), 1, generator=g)[:, 0]
+    return a, sh[torch.arange(len(a), device=dev), a]
+
+
+def run_pass(net, M, ck, ps, val, rng, c1=None):
+    seeds = LV.SEED0 + 500 * val + np.arange(NW)
+    Wd = LV.Worlds(seeds, TMAX, enc_seed=ck["seed"], stats=(c1[1] if c1 else ck)["stats"])
+    D = Wd.D
+    D["pact"] = torch.full((D["n"],), NA, dtype=torch.long, device=dev)
+    R.EPS = 0.0
+    ex = [R.Explorer(e, np.random.default_rng(int(sd) * 10 + ps)) for e, sd in zip(Wd.envs, seeds)]
+    T0 = rng.integers(20, 141, NW)
+    phase = np.zeros(NW, int)
+    seen = [np.full((64, 64), -1, np.int16) for _ in range(NW)]
+    tr = [None] * NW
+    prev = torch.full((NW,), NA, dtype=torch.long, device=dev)
+    zg = torch.zeros(NW, 64, device=dev)
+    c1cell = torch.as_tensor(T1.C.NB4[rng.integers(0, 4, NW)], device=dev)
+    g = torch.Generator(device=dev).manual_seed(ps)
+    rng_act = np.random.default_rng(7 + ps)
+    out, secs, nact = [], 0.0, 0
+    for t in range(TMAX):
+        Wd.observe()
+        lv = np.flatnonzero(Wd.alive)
+        if len(lv) == 0:
+            break
+        for i in lv:
+            e = Wd.envs[i]; p = e._player
+            x, y = int(p.pos[0]) + OFF[:, 0], int(p.pos[1]) + OFF[:, 1]
+            ok = (x >= 0) & (x < 64) & (y >= 0) & (y < 64)
+            seen[i][x[ok], y[ok]] = e._world._mat_map[x[ok], y[ok]]
+            if phase[i] == 0 and t >= T0[i]:
+                if t > 140:
+                    phase[i] = 2; Wd.alive[i] = False
+                    continue
+                c = T1.pick(Wd, i, ex[i], seen, rng)
+                if c is not None:
+                    c.update(world=int(i), t0=t, budget=3 * c["L"] + 10, moves=0, unseen_blocks=0)
+                    tr[i], phase[i] = c, 1
+                    zg[i] = D["zw"][c["zi"]].float()
+        acts, said = {}, {}
+        tri = np.array([i for i in lv if phase[i] == 1], int)
+        if len(tri) and WHO in ("close", "c1"):
+            idx = torch.as_tensor(Wd.index(tri), device=dev); it = torch.as_tensor(tri, device=dev)
+            D["pact"][idx] = prev[it]
+            if WHO == "close":
+                torch.cuda.synchronize(); ta = time.time()
+                a, sh = choose(net, M, D, idx, zg[it], g)
+                torch.cuda.synchronize(); secs += time.time() - ta; nact += 1
+                said = {int(i): bool(v) for i, v in zip(tri, (sh != 0).any(1).cpu().numpy())}
+            else:
+                ka = torch.zeros(len(tri), dtype=torch.long, device=dev) if CLEAR else None
+                h = c1[0].state(D, idx, prev[it], ka)
+                a = c1[0].policy(h, c1[0].psi_world(zg[it], c1cell[it])).argmax(1)
+            acts.update({int(i): int(v) for i, v in zip(tri, a.cpu().numpy())})
+        for i in lv:
+            if phase[i] == 0:
+                acts[int(i)] = int(ex[i].act()[0])
+            elif phase[i] == 1 and WHO == "random":
+                acts[int(i)] = int(rng_act.integers(1, 5))
+            elif phase[i] == 1 and WHO == "script":
+                a = ex[i].at(ex[i].beside(tr[i]["kind"]), R.NOOP)
+                acts[int(i)] = int(R.NOOP if a is None else a)
+        for i, a in acts.items():
+            prev[i] = a
+        before = {int(i): tuple(int(v) for v in Wd.envs[i]._player.pos) for i in tri}
+        Wd.step(acts)
+        for i in tri:
+            c = tr[i]
+            if 1 <= acts[int(i)] <= 4:
+                c["moves"] += 1
+                if said.get(int(i), False) and tuple(int(v) for v in Wd.envs[i]._player.pos) == before[int(i)]:
+                    c["unseen_blocks"] += 1
+            used = Wd.t - c["t0"]
+            end = None
+            if not Wd.alive[i]:
+                end = "died"
+            elif T1.beside(Wd.envs[i], c["kind"]):
+                end = "reached"
+            elif "other" in c and T1.beside(Wd.envs[i], c["other"]):
+                end = "other"
+            elif used >= c["budget"]:
+                end = "timeout"
+            if end:
+                c.update(end=end, steps=int(used), ps=ps, last_act=int(acts[int(i)]))
+                c.pop("zi")
+                out.append(c)
+                phase[i] = 2; Wd.alive[i] = False
+    return out, int((np.array([x is None for x in tr])).sum()), secs, nact
+
+
+def blocks(T):
+    """The watched item: moves the model said would shift the agent and that did not, over all trials and in those that timed out."""
+    def part(rows):
+        mv = sum(r["moves"] for r in rows)
+        return dict(trials=len(rows), moves=mv, unseen_blocks=sum(r["unseen_blocks"] for r in rows), share=(sum(r["unseen_blocks"] for r in rows) / mv) if mv else None,
+                    trials_with_3_or_more=int(sum(r["unseen_blocks"] >= 3 for r in rows)))
+    return dict(all=part(T), reached=part([r for r in T if r["end"] == "reached"]), timeout=part([r for r in T if r["end"] == "timeout"]))
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    torch.cuda.set_per_process_memory_fraction(float(arg("--gpu", 0.3)))
+    M, mck = C.load_model()
+    net, ck = C.load_close(CK)
+    c1 = None
+    if WHO == "c1":
+        ck1 = torch.load(P.ROOT / "runs" / "202" / "pol_full_c1_s0.pt")
+        PL.READ, PL.NEARON, PL.BANK = ck1["read"], ck1.get("near", False), ck1["bank"]
+        n1 = PL.Net().to(dev); n1.load_state_dict(ck1["net"])
+        c1 = (n1.eval(), ck1)
+    rng = np.random.default_rng(1000 + (500 if VAL else 0))
+    T, none, secs, nact = [], 0, 0.0, 0
+    for ps in range(PASSES):
+        a, b, c, d = run_pass(net, M, ck, ps, VAL, rng, c1)
+        T += a; none += b; secs += c; nact += d
+    res = dict(ckpt=CK, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
+               reached_by_placing=int(sum(r["end"] == "reached" and 7 <= r["last_act"] <= 10 for r in T)), kinds=list(T1.KINDS4),
+               blocks=blocks(T) if WHO == "close" else None, ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
+    nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
+    json.dump(res, open(C.OUT / f"{nm}.json", "w"), indent=1)
+    print(nm, json.dumps({k: v for k, v in res.items() if k != "rows"}))

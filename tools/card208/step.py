@@ -61,6 +61,7 @@ CW = CB = None                                                    # the codebook
 if CODE or "--codes" in sys.argv:
     _ck = torch.load(arg("--codes", str(P.ROOT / "runs" / "208.2" / f"codes_s{SEED}.pt")))
     CW, CB = _ck["world"].to(dev).float(), _ck["body"].to(dev).float()
+VIEW_ONLY = False
 OBJ0 = 13                                                         # scoring only: a faced class from here on is a creature or another object
 TH, THB, NCLS, NCNT, SIDE, C = 0.995, 1e-2, 24, 10, 2 * W + 1, PL.CW
 KINDS4 = ("tree", "stone", "water", "table")
@@ -100,6 +101,8 @@ class Net(PL.Net):
         mask = e >= 0
         ec = e.clamp(min=0)
         age = t[:, None, None] - ec // 62
+        if VIEW_ONLY:                                             # card 209, a baseline: the bank cleared, only the current view is read
+            mask = mask & (age == 0)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             z = D["zw"][ec]
             a = torch.log1p(age.float()) / math.log(1000.0)
