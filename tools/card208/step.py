@@ -9,6 +9,18 @@ default: nothing changes). The imagined next view is those tokens read around th
   --target tok   the encoder's tokens (the card's model)        --target lab   the simulator's labels (gate: upper bound)
   --noact        the action withheld (gate: trivial baseline)
   --baselines <ckpt>   nothing-changes, every-move-goes-through and the true next tokens, scored by the same measures
+                       (<ckpt> in --out's folder, or "208/t_lab_s0" for another card's)
+  --plain              card 208.1: every target weighs the same        --out 208.1   the folder under runs/ (default 208)
+  --own dag1,dag2      the own-play sets scored without labels (seed 0, token model; default dag5)
+  --loss code          card 208.2: the predicted vector is scored by the likelihood of the next token's code, a softmax of
+                       negative squared distances to the codes of tools/card208_2/codes.py (--codes <file>); the imagined
+                       token is the most probable code
+  --balance            card 208.2: half of every batch is drawn evenly over actions (a weighting by the input, not the outcome)
+  --codemask           card 208.3: a world target with no code within the match tolerance carries no likelihood term
+  --iters 13000        card 208.3: the fit's length in iterations (--secs is then only a cap)
+  --und grass          card 208.3, scoring: `do` at these faced kinds is counted with the outcomes the state does not decide
+  --posew 100          card 208.2, diagnostic: the pose's squared error times a constant
+  --poselik            card 208.2, diagnostic: the pose's error as a Gaussian likelihood with a learned spread (as tau for codes)
 
   MEMMAX=24G bash tools/card181/run.sh 590 python tools/card208/step.py --seed 0 [--secs 400] [--target lab] [--noact]
       -> runs/208/t_<target>[_noact]_s<seed>.{json,pt}
@@ -37,8 +49,19 @@ import check208 as DC  # noqa: E402
 TARGET, NOACT, BASE = arg("--target", "tok"), "--noact" in sys.argv, arg("--baselines", None)
 PLAIN = "--plain" in sys.argv      # diagnostic after the gate: every target weighs the same (no averaging of changed targets apart)
 SEED, SECS, TAG, B = PL.SEED, float(arg("--secs", 400)), PL.TAG, int(arg("--bs", 256))
-OUT = P.ROOT / "runs" / "208"
-NAME = f"t_{TARGET}{'_noact' if NOACT else ''}{TAG}_s{SEED}"
+OUT = P.ROOT / "runs" / arg("--out", "208")
+OWN = arg("--own", "dag5").split(",")
+CODE, BALANCE = arg("--loss", "mse") == "code", "--balance" in sys.argv
+POSEW, POSELIK = float(arg("--posew", 1)), "--poselik" in sys.argv
+CODEMASK, ITERS, SIGMIN = "--codemask" in sys.argv, int(arg("--iters", 0)), 0.02
+UND = [K.ID[k] for k in arg("--und", "").split(",") if k]
+NAME = (f"t_{TARGET}{'_noact' if NOACT else ''}{'_plain' if PLAIN else ''}{'_code' if CODE else ''}{'_mask' if CODEMASK else ''}{'_bal' if BALANCE else ''}"
+        f"{f'_pw{POSEW:g}' if POSEW != 1 else ''}{'_plik' if POSELIK else ''}{TAG}_s{SEED}")
+CW = CB = None                                                    # the codebooks (world: unit vectors; body: prepared tokens)
+if CODE or "--codes" in sys.argv:
+    _ck = torch.load(arg("--codes", str(P.ROOT / "runs" / "208.2" / f"codes_s{SEED}.pt")))
+    CW, CB = _ck["world"].to(dev).float(), _ck["body"].to(dev).float()
+OBJ0 = 13                                                         # scoring only: a faced class from here on is a creature or another object
 TH, THB, NCLS, NCNT, SIDE, C = 0.995, 1e-2, 24, 10, 2 * W + 1, PL.CW
 KINDS4 = ("tree", "stone", "water", "table")
 OFFT = torch.as_tensor(OFF, device=dev).long()                    # (62, 2) view cell -> offset
@@ -63,6 +86,12 @@ class Net(PL.Net):
         s.wout = nn.Sequential(nn.Conv2d(C, 128, 1), nn.ReLU(), nn.Conv2d(128, ow, 1))
         s.posehead = G201.mlp(PL.HID + 32, PL.HID, 4)             # shift (2), next facing (2)
         s.bodyhead = G201.mlp(PL.HID + 32 + 64 + 32, PL.HID, ob)
+        if CODE:                                                  # temperatures start at a code's squared distance to its nearest other code
+            dw = (2 - 2 * (CW @ CW.T)).fill_diagonal_(9).amin(1).median()
+            db = torch.cdist(CB, CB).pow(2).fill_diagonal_(9e9).amin(1).median()
+            s.ltau = nn.Parameter(torch.log(torch.stack([dw, db])))
+        if POSELIK:
+            s.lsig = nn.Parameter(torch.zeros(()))
 
     def encode(s, D, t):
         """-> the map's features (m, C, 25, 25), the state h, each position's last-seen token, whether it has one, its entry."""
@@ -154,6 +183,14 @@ def loss_fn(net, D, t):
         ch = seen & ((S["z0"].gather(1, idx[..., None].expand(-1, -1, 64)) * ztgt).sum(-1) < TH)
         tb = D["zbs"][t + 1].float()
         lb = (bo - tb).pow(2).sum(-1)
+        if CODE:                                                  # -log p(next code), p a softmax of negative squared distances to the codes
+            tau = net.ltau.exp()
+            sim = ztgt @ CW.T
+            l = F.cross_entropy((2 * (pred @ CW.T) / tau[0]).reshape(-1, len(CW)), sim.argmax(-1).reshape(-1), reduction="none").view(len(t), 62)
+            if CODEMASK:                                          # no code within the tolerance: no target
+                l = l * (sim.amax(-1) > TH)
+            db = torch.cdist(bo.reshape(-1, 64), CB).pow(2)
+            lb = F.cross_entropy(-db / tau[1], torch.cdist(tb.reshape(-1, 64), CB).argmin(-1), reduction="none").view(len(t), 18)
         chb = (tb - S["zbs"]).abs().amax(-1) > THB
         used = D["slot_used"][None].expand_as(chb)
     else:
@@ -175,7 +212,10 @@ def loss_fn(net, D, t):
     blk = mv & (sh == 0).all(1)
     lpose = gmean(lp, ~mv) + gmean(lp, mv & ~blk) + gmean(lp, blk)
     if PLAIN:
-        lpose = lp.mean()
+        lpose = lp.mean() * POSEW
+    if POSELIK:                                                   # -log N(error; 0, sigma^2) over the pose's 4 numbers, sigma learned
+        ls = net.lsig.clamp(min=math.log(SIGMIN))
+        lpose = (lp / (2 * torch.exp(2 * ls)) + 4 * ls).mean()
     return lw + lbody + lpose, {k: float(v.detach()) for k, v in dict(world=lw, w_changed=gmean(l, ch), body=lbody, pose=lpose, pose_blocked=gmean(lp, blk)).items()}
 
 
@@ -183,14 +223,24 @@ def train(net, D):
     opt = torch.optim.AdamW(net.parameters(), 5e-4, weight_decay=1e-4)
     g = torch.Generator(device=dev).manual_seed(SEED)
     valid = torch.nonzero(D["nxt"])[:, 0]
+    if BALANCE:                                                   # the steps of each action, side by side
+        av = D["act"][valid]
+        order = torch.argsort(av, stable=True)
+        cnt = torch.bincount(av, minlength=NA)
+        offs, acts = torch.cumsum(cnt, 0) - cnt, torch.nonzero(cnt > 0)[:, 0]
     t0, it, log = time.time(), 0, []
     while True:
         el = time.time() - t0
-        if el > SECS:
+        if el > SECS or (ITERS and it >= ITERS):
             break
+        frac = it / ITERS if ITERS else el / SECS
         for pg in opt.param_groups:
-            pg["lr"] = 5e-4 * min(1, (it + 1) / 100) * (0.5 * (1 + math.cos(math.pi * el / SECS)) * 0.95 + 0.05)
+            pg["lr"] = 5e-4 * min(1, (it + 1) / 100) * (0.5 * (1 + math.cos(math.pi * frac)) * 0.95 + 0.05)
         t = valid[torch.randint(0, len(valid), (B,), device=dev, generator=g)]
+        if BALANCE:
+            a = acts[torch.randint(0, len(acts), (B // 2,), device=dev, generator=g)]
+            r = (torch.rand(B // 2, device=dev, generator=g) * cnt[a]).long().clamp(max=cnt[a] - 1)
+            t = torch.cat([t[:B - B // 2], valid[order[offs[a] + r]]])
         loss, parts = loss_fn(net, D, t)
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -209,7 +259,7 @@ class Model:
     """What the scorer asks of a predictor: begin(D, t) once per batch, then for an action the rounded shift, the map
     (tokens, or class probabilities) and the body slots (tokens, or counts)."""
     def __init__(s, net):
-        s.net, s.kind = net, TARGET
+        s.net, s.kind, s.code = net, TARGET, CODE and TARGET == "tok"
 
     def begin(s, D, t):
         s.S = s.net.encode(D, t)
@@ -219,12 +269,19 @@ class Model:
         o, pose, bo = s.net.heads(s.S, act)
         if s.kind == "lab":
             o, bo = torch.softmax(o, -1), bo[:, :16].argmax(-1)
+        if s.code:                                                # the distribution over codes is kept; the imagined token is the most probable code
+            s.pw = torch.softmax(2 * (o @ CW.T) / s.net.ltau[0].exp(), -1)
+            o = CW[s.pw.argmax(-1)]
+            bo = CB[torch.cdist(bo.reshape(-1, 64), CB).argmin(-1)].view(len(act), 18, 64)
         return torch.round(pose[:, :2]).long().clamp(-1, 1), o, bo
 
 
 class Baseline:
     """copy: nothing changes and the agent stays. moves: every move goes through (the shift an action's name implies,
-    scoring only) and nothing else changes. oracle: the true shift and the true next tokens, for the action taken."""
+    scoring only) and nothing else changes. oracle: the true shift and the true next tokens, for the action taken.
+    oracle_code: the same with each true next token replaced by its code (what the codebook itself loses)."""
+    code = False
+
     def __init__(s, net, how):
         s.net, s.how, s.kind = net, how, "tok"
 
@@ -237,11 +294,14 @@ class Baseline:
         sh = torch.zeros(len(t), 2, dtype=torch.long, device=dev)
         if s.how == "moves":
             sh = D5[act]
-        if s.how == "oracle":
+        if s.how in ("oracle", "oracle_code"):
             sh = D["shift"][t]
             idx, ztgt = next_targets(D, t)
-            o = o.scatter(1, idx[..., None].expand(-1, -1, 64), ztgt)
             bo = D["zbs"][t + 1].float()
+            if s.how == "oracle_code":
+                ztgt = CW[(ztgt @ CW.T).argmax(-1)]
+                bo = CB[torch.cdist(bo.reshape(-1, 64), CB).argmin(-1)].view(len(t), 18, 64)
+            o = o.scatter(1, idx[..., None].expand(-1, -1, 64), ztgt)
         return sh, o, bo
 
 
@@ -278,7 +338,16 @@ def evaluate(M, D, proto=None, pok=None, four=True):
     full = "clsflat" in D
     held = D["nxt"] & (torch.as_tensor(D["src"] < 2, device=dev) if full else True)
     te = torch.nonzero(held)[:, 0]
-    R = {k: [] for k in ("act", "dark", "sleep", "sh_ok", "blocked", "ahead", "ich", "imatch", "iall", "inothing", "ifalse", "bstrict_ch", "bstrict_ok")}
+    LABK = ("ahead", "ich", "imatch", "iall", "inothing", "ifalse", "bstrict_ch", "bstrict_ok", "c0", "pch", "fch", "pk", "kch")
+    code = getattr(M, "code", False)
+    if code and full:                                             # each code's kind, by majority over the scored tokens (scoring only)
+        tab = torch.zeros(len(CW), 40, device=dev)
+        for i in range(0, len(te), 3840):
+            tt = te[i:i + 384]
+            cd = (D["zw"].view(-1, 62, 64)[tt].float() @ CW.T).argmax(-1).reshape(-1)
+            tab.index_put_((cd, D["clsflat"][tt].reshape(-1)), torch.ones(len(cd), device=dev), accumulate=True)
+        ckind = torch.where(tab.sum(1) > 0, tab.argmax(1), torch.full((len(CW),), -1, device=dev))
+    R = {k: [] for k in ("act", "dark", "sleep", "sh_ok", "blocked") + LABK}
     G = torch.zeros(2, 5, 2, device=dev)                          # [day/dark, group, (n, matched)]
     for i in range(0, len(te), 384):
         t = te[i:i + 384]
@@ -309,7 +378,7 @@ def evaluate(M, D, proto=None, pok=None, four=True):
                 mm = gm & (dark == bool(dk))[:, None]
                 G[dk, gi, 0] += mm.sum(); G[dk, gi, 1] += (mm & match).sum()
         if not full:
-            for k in ("ahead", "ich", "imatch", "iall", "inothing", "ifalse", "bstrict_ch", "bstrict_ok"):
+            for k in LABK:
                 R[k].append(torch.zeros(len(t), device=dev))
             continue
         a4 = act.clamp(max=4)
@@ -323,14 +392,22 @@ def evaluate(M, D, proto=None, pok=None, four=True):
         c0, c1 = D["clsflat"][t, c], D["clsflat"][t + 1, c]
         fch = D["matflat"][t, c] != D["matflat"][t + 1, c]
         if M.kind == "tok":
-            fmatch = (pf * D["zw"].view(-1, 62, 64)[t + 1, c].float()).sum(-1) > TH
-            fpred = (pf * D["zw"].view(-1, 62, 64)[t, c].float()).sum(-1) <= TH
+            zc, zn = D["zw"].view(-1, 62, 64)[t, c].float(), D["zw"].view(-1, 62, 64)[t + 1, c].float()
+            fmatch = (pf * zn).sum(-1) > TH
+            fpred = (pf * zc).sum(-1) <= TH
             name = body_names(bo, proto, pok)
             strict = (bo - D["zbs"][t + 1].float()).abs().amax(-1)[:, :16] < THB
+            # the faced position's token changes: the event, and the probability the model gives it
+            fev = (zc * zn).sum(-1) <= TH
+            pch = 1 - (M.pw[ar, fidx] * ((zc @ CW.T) > TH).float()).sum(-1) if M.code else fpred.float()
         else:
             fmatch, fpred = pf.argmax(-1) == c1, pf.argmax(-1) != c0
             name = bo
             strict = name == D["invt"][t + 1]
+            fev, pch = c0 != c1, 1 - pf.gather(1, c0[:, None])[:, 0]
+        R["c0"].append(c0); R["pch"].append(pch); R["fch"].append(fev)
+        # the faced kind is gone: the event by the simulator, and the mass on codes of another kind
+        R["kch"].append(c0 != c1); R["pk"].append(1 - (M.pw[ar, fidx] * (ckind[None] == c0[:, None])).sum(-1) if code else pch)
         i0, i1 = D["invt"][t], D["invt"][t + 1]
         d = i1 - i0
         eff = d != 0
@@ -359,15 +436,37 @@ def evaluate(M, D, proto=None, pok=None, four=True):
             bl = m & mv & (R["blocked"] > 0)
             r["pose"]["blocked_by"] = {(K.NAMES[k] if k < len(K.NAMES) else str(k)): [float(R["sh_ok"][bl & (ah == k)].mean()), int((bl & (ah == k)).sum())]
                                        for k in np.unique(ah[bl]) if (bl & (ah == k)).sum() >= 20}
-            inter = {}
-            for kind, ids in list(ACTK.items()) + [("do_place_make", ACTK["do"] + ACTK["place"] + ACTK["make"])]:
-                mk = m & np.isin(act, ids)
+            def inter_of(sel):
+              inter = {}
+              for kind, ids in list(ACTK.items()) + [("do_place_make", ACTK["do"] + ACTK["place"] + ACTK["make"])]:
+                mk = m & sel & np.isin(act, ids)
                 inter[kind] = dict(changed_targets=int(R["ich"][mk].sum()), matched=float(R["imatch"][mk].sum() / max(R["ich"][mk].sum(), 1)),
                                    steps_with_effect=int((mk & (R["ich"] > 0)).sum()), all_matched=float(R["iall"][mk & (R["ich"] > 0)].mean()) if (mk & (R["ich"] > 0)).any() else None,
                                    nothing_steps=int((mk & (R["inothing"] > 0)).sum()),
                                    false_change=float(R["ifalse"][mk & (R["inothing"] > 0)].mean()) if (mk & (R["inothing"] > 0)).any() else None,
                                    body_strict=float(R["bstrict_ok"][mk].sum() / max(R["bstrict_ch"][mk].sum(), 1)))
-            r["interactions"] = inter
+              return inter
+            r["interactions"] = inter_of(np.ones(len(act), bool))
+            r["interactions_decided"] = inter_of((R["c0"] < OBJ0) & ~((act == 5) & np.isin(R["c0"], UND)))   # the state and the action decide the outcome
+            for k in UND:
+                mk = m & (act == 5) & (R["c0"] == k)
+                no = mk & (R["inothing"] > 0)
+                r.setdefault("do_undecided_other", {})[K.NAMES[k]] = dict(steps=int(mk.sum()), nothing_steps=int(no.sum()), false_change=float(R["ifalse"][no].mean()) if no.any() else None)
+            und = {}
+            for kname in ("cow", "zombie"):                               # a faced creature: its hidden health and its own step decide
+                mk = m & (act == 5) & (R["c0"] == K.ID[kname])
+                if mk.sum() < 20:
+                    continue
+                no = mk & (R["inothing"] > 0)
+                und[kname] = dict(steps=int(mk.sum()), faced_token_changes=float(R["fch"][mk].mean()), mean_probability_given=float(R["pch"][mk].mean()),
+                                  faced_kind_changes=float(R["kch"][mk].mean()), mean_probability_kind_changes=float(R["pk"][mk].mean()),
+                                  nothing_steps=int(no.sum()), false_change=float(R["ifalse"][no].mean()) if no.any() else None)
+            mk = m & (act == 5) & np.isin(R["c0"], [K.ID["cow"], K.ID["zombie"]])
+            if mk.any():
+                no = mk & (R["inothing"] > 0)
+                und["both"] = dict(steps=int(mk.sum()), nothing_steps=int(no.sum()), false_change=float(R["ifalse"][no].mean()) if no.any() else None,
+                                   brier=float(((R["pch"] - R["fch"]) ** 2)[mk].mean()), brier_of_the_base_rate=float(R["fch"][mk].mean() * (1 - R["fch"][mk].mean())))
+            r["do_at_a_creature"] = und
         res[lab] = r
     if full:
         res.update(arrival(M, D, te, four))
@@ -379,7 +478,7 @@ def arrival(M, D, te, four):
     """Rows of card 202.2: a test-kind token exactly two cells away, in view, and a move taken."""
     from sklearn.metrics import roc_auc_score
     g = torch.Generator(device=dev).manual_seed(0)
-    rows = {k: [] for k in ("score", "y", "hit", "chance", "dark", "kind")}
+    rows = {k: [] for k in ("score", "y", "hit", "chance", "dark", "kind", "blk", "toward")}
     for ki, kind in enumerate(KINDS4):
         for i in range(0, len(te), 1024):
             t = te[i:i + 1024]
@@ -397,7 +496,9 @@ def arrival(M, D, te, four):
                 aa = torch.full_like(act, a) if four else act
                 sh, o, _ = M(D, t, aa)
                 nidx = mapi(sh[:, None, 0] + OFFT[NB4][None, :, 0], sh[:, None, 1] + OFFT[NB4][None, :, 1])      # (m, 4)
-                if M.kind == "tok":
+                if M.code:                                        # the probability that a neighbour shows a token matching the target
+                    s4 = (M.pw.gather(1, nidx[..., None].expand(-1, -1, len(CW))) * ((z @ CW.T) > TH).float()[:, None]).sum(-1)
+                elif M.kind == "tok":
                     s4 = (o.gather(1, nidx[..., None].expand(-1, -1, 64)) * z[:, None]).sum(-1)
                 else:
                     s4 = o.gather(1, nidx[..., None].expand(-1, -1, NCLS))[..., K.ID[kind]]
@@ -408,15 +509,23 @@ def arrival(M, D, te, four):
             rows["score"].append(taken); rows["y"].append((D["clsflat"][t + 1][:, NB4] == K.ID[kind]).any(1))
             rows["hit"].append(lowers.gather(1, pref[:, None])[:, 0] if four else torch.zeros_like(taken))
             rows["chance"].append(lowers.float().mean(1)); rows["dark"].append(D["dark"][t]); rows["kind"].append(torch.full_like(act, ki))
+            # card 208.1: the move taken was blocked; had it gone through, the token would be beside the agent
+            rows["blk"].append((D["shift"][t] == 0).all(1)); rows["toward"].append(lowers.gather(1, (act - 1)[:, None])[:, 0])
     R = {k: torch.cat(v).float().cpu().numpy() for k, v in rows.items()}
     out = {}
     for dk, lab in ((0, "day"), (1, "dark")):
         m = R["dark"] == dk
         if m.sum() < 20 or len(np.unique(R["y"][m])) < 2:
             continue
+        th = TH if M.kind == "tok" and not M.code else 0.5
+        bl = m & (R["blk"] > 0)
+        bt = bl & (R["toward"] > 0)
         out[lab] = dict(rows=int(m.sum()), arrivals=int(R["y"][m].sum()), auroc=float(roc_auc_score(R["y"][m], R["score"][m])),
-                        says_arrives_when_it_does=float((R["score"][m & (R["y"] > 0)] > (TH if M.kind == "tok" else 0.5)).mean()),
-                        says_arrives_when_it_does_not=float((R["score"][m & (R["y"] == 0)] > (TH if M.kind == "tok" else 0.5)).mean()),
+                        blocked_rows=int(bl.sum()), blocked_toward_rows=int(bt.sum()), blocked_toward_arrivals=int(R["y"][bt].sum()),
+                        blocked_arrival_accuracy=float((R["score"][bt] <= th).mean()) if bt.any() else None,
+                        blocked_any_says_no_arrival=float((R["score"][bl] <= th).mean()) if bl.any() else None,
+                        says_arrives_when_it_does=float((R["score"][m & (R["y"] > 0)] > th).mean()),
+                        says_arrives_when_it_does_not=float((R["score"][m & (R["y"] == 0)] > th).mean()),
                         preferred_move_brings_nearer=float(R["hit"][m].mean()) if four else None, chance=float(R["chance"][m].mean()),
                         auroc_by_kind={KINDS4[k]: float(roc_auc_score(R["y"][m & (R["kind"] == k)], R["score"][m & (R["kind"] == k)]))
                                        for k in range(4) if len(np.unique(R["y"][m & (R["kind"] == k)])) == 2})
@@ -440,10 +549,10 @@ if __name__ == "__main__":
     torch.manual_seed(SEED); np.random.seed(SEED)
     OUT.mkdir(parents=True, exist_ok=True)
     if BASE:
-        ck = torch.load(OUT / f"{BASE}.pt")
+        ck = torch.load((P.ROOT / "runs" / f"{BASE}.pt") if "/" in BASE else (OUT / f"{BASE}.pt"))
         net = Net().to(dev).eval()
         E = P.load("eval", SEED); PL.prepare(E, ck["stats"]); attach(E)
-        res = {how: evaluate(Baseline(net, how), E, ck["proto"], ck["pok"], four=how != "oracle") for how in ("copy", "moves", "oracle")}
+        res = {how: evaluate(Baseline(net, how), E, ck["proto"], ck["pok"], four="oracle" not in how) for how in ("copy", "moves", "oracle") + (("oracle_code",) if CW is not None else ())}
         json.dump(res, open(OUT / f"baselines_s{SEED}.json", "w"), indent=1)
         print(json.dumps(res))
         sys.exit()
@@ -456,9 +565,10 @@ if __name__ == "__main__":
     del L
     torch.cuda.empty_cache()
     net.eval()
-    torch.save(dict(net=net.state_dict(), stats=stats, seed=SEED, target=TARGET, noact=NOACT, plain=PLAIN, proto=proto, pok=pok), OUT / f"{NAME}.pt")
+    torch.save(dict(net=net.state_dict(), stats=stats, seed=SEED, target=TARGET, noact=NOACT, plain=PLAIN, code=CODE, balance=BALANCE, codemask=CODEMASK, poselik=POSELIK, proto=proto, pok=pok), OUT / f"{NAME}.pt")
     E = P.load("eval", SEED); PL.prepare(E, stats); attach(E)
-    res = dict(name=NAME, seed=SEED, target=TARGET, noact=NOACT, plain=PLAIN, iters=iters, train_steps=nL, held_out=evaluate(Model(net), E, proto, pok), log=log)
+    res = dict(name=NAME, seed=SEED, target=TARGET, noact=NOACT, plain=PLAIN, code=CODE, balance=BALANCE, tau=(net.ltau.exp().tolist() if CODE else None), codemask=CODEMASK, poselik=POSELIK,
+               sigma=(float(net.lsig.exp()) if POSELIK else None), sigma_floor=SIGMIN, iters_asked=ITERS, bs=B, iters=iters, train_steps=nL, held_out=evaluate(Model(net), E, proto, pok), log=log)
     with torch.no_grad():                                         # one state, one action: the time a step of acting would add
         t1 = torch.nonzero(E["nxt"])[:200, 0]
         torch.cuda.synchronize(); ta = time.time()
@@ -468,7 +578,7 @@ if __name__ == "__main__":
     del E
     torch.cuda.empty_cache()
     if TARGET == "tok" and not NOACT and SEED == 0 and "--no-own" not in sys.argv:        # states the script does not visit (no labels there)
-        O = prep2.load("dag5", SEED); PL.prepare(O, stats); attach(O)
+        O = prep2.load(OWN, SEED); PL.prepare(O, stats); attach(O)
         res["own_play"] = evaluate(Model(net), O)
     res["seconds"] = time.time() - t0
     res["peak_ram_gb"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6

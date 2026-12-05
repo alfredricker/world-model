@@ -129,8 +129,8 @@ Rows: 7,647 arrival steps (chance for the chosen move 41.8%, not the 46% the car
 - An interaction's effect is a change of the faced position's material, of an item count, or a rise of food or drink. Falling vitals are the world's own.
 - Another job held 7 GB of the GPU; fits ran at a batch of 256.
 
-**Diagnostics started after the gate, not yet read** (seed 0, `runs/208/t_tok_plain_s0.json`, `t_lab_plain_s0.json`, `t_tok_s0.json`): the token model and the label-told fit with every target weighted alike, and the token model as drafted. They place the fault; they do not re-run the gate.
+**Diagnostics started after the gate, not yet read** (seed 0, `runs/208/t_tok_plain_s0.json`, `t_lab_plain_s0.json`, `t_tok_s0.json`): the token model and the label-told fit with every target weighted alike, and the token model as drafted. They place the fault; they do not re-run the gate. (2026-12-04: none of the three finished; only a partial log of the first exists. [Card 208.1](../208.1-one-step-effect-plain-likelihood/card.md) ran these fits.)
 
 ## 8. Decision
 
-**Revise.** The part is right and the state carries it; the training rule and one bar are wrong. The revision (card 208.1, not drafted): every target weighted alike, so the fit is a plain likelihood; the arrival bar set above "every move goes through" (0.97), which makes it a test of blocked moves on those rows; everything else as here. The dark slices stay without a bar until the encoder's reading of the dark is repaired (data check 2).
+**Revise.** The part is right and the state carries it; the training rule and one bar are wrong. The revision ([card 208.1](../208.1-one-step-effect-plain-likelihood/card.md)): every target weighted alike, so the fit is a plain likelihood; the arrival bar set above "every move goes through" (0.97), which makes it a test of blocked moves on those rows; everything else as here. The dark slices stay without a bar until the encoder's reading of the dark is repaired (data check 2).

@@ -1,0 +1,1360 @@
+{
+ "card": "208.3",
+ "slice": "daylight, held-out worlds",
+ "verdict": "fail (criterion 4)",
+ "gate": {
+  "verdict": "go",
+  "note": "label-told fit passes all four criteria"
+ },
+ "bars": {
+  "arrival_auroc": 0.985,
+  "blocked_arrivals": 0.9,
+  "four_move": 0.95,
+  "blocked_moves": 0.95,
+  "free_moves": 0.99,
+  "decided_matched": 0.8,
+  "each_action_matched": 0.7,
+  "decided_false_change_max": 0.05,
+  "body_within_tolerance": 0.75,
+  "noact_gap_points": 20,
+  "creature_probability_within_points": 10,
+  "creature_false_change_max": 0.4311403393745422
+ },
+ "datacheck": {
+  "s0": {
+   "world_codes": {
+    "codes": 128,
+    "merge_rounds": 4,
+    "codes_before_merging": 169,
+    "nearest_other_code_cos_max": 0.9945665597915649,
+    "codes_with_another_within_0p99": 59,
+    "sample_tokens": 3720000,
+    "codes_dropped_under_5_members": 11,
+    "cap_hit": false,
+    "codes_holding_99pct": 19
+   },
+   "body_codes": {
+    "codes": 81,
+    "sample_tokens": 1600000,
+    "codes_dropped_under_5_members": 0
+   },
+   "day_within_tolerance": 0.9979338049888611,
+   "dark_within_tolerance": 0.06971748918294907
+  },
+  "s1": {
+   "world_codes": {
+    "codes": 129,
+    "merge_rounds": 3,
+    "codes_before_merging": 166,
+    "nearest_other_code_cos_max": 0.9948831796646118,
+    "codes_with_another_within_0p99": 66,
+    "sample_tokens": 3720000,
+    "codes_dropped_under_5_members": 11,
+    "cap_hit": false,
+    "codes_holding_99pct": 17
+   },
+   "body_codes": {
+    "codes": 81,
+    "sample_tokens": 1600000,
+    "codes_dropped_under_5_members": 0
+   },
+   "day_within_tolerance": 0.9969464540481567,
+   "dark_within_tolerance": 0.07102983444929123
+  },
+  "s2": {
+   "world_codes": {
+    "codes": 117,
+    "merge_rounds": 5,
+    "codes_before_merging": 148,
+    "nearest_other_code_cos_max": 0.994830846786499,
+    "codes_with_another_within_0p99": 46,
+    "sample_tokens": 3720000,
+    "codes_dropped_under_5_members": 17,
+    "cap_hit": false,
+    "codes_holding_99pct": 19
+   },
+   "body_codes": {
+    "codes": 81,
+    "sample_tokens": 1600000,
+    "codes_dropped_under_5_members": 0
+   },
+   "day_within_tolerance": 0.997622549533844,
+   "dark_within_tolerance": 0.06836695969104767
+  }
+ },
+ "do_by_faced_kind_train_s0": {
+  "water": {
+   "steps": 13772,
+   "something_changes": 0.9970955848693848
+  },
+  "grass": {
+   "steps": 1459,
+   "something_changes": 0.11446195840835571
+  },
+  "stone": {
+   "steps": 4281,
+   "something_changes": 0.9537491202354431
+  },
+  "path": {
+   "steps": 138,
+   "something_changes": 0.043478261679410934
+  },
+  "sand": {
+   "steps": 108,
+   "something_changes": 0.009259259328246117
+  },
+  "tree": {
+   "steps": 8244,
+   "something_changes": 1.0
+  },
+  "coal": {
+   "steps": 139,
+   "something_changes": 0.3093525171279907
+  },
+  "cow": {
+   "steps": 4319,
+   "something_changes": 0.6652002334594727
+  },
+  "zombie": {
+   "steps": 6183,
+   "something_changes": 0.3550056517124176
+  }
+ },
+ "baselines_s0": {
+  "nothing_changes": {
+   "arrival_auroc": 0.5132689897903985,
+   "blocked_arrivals": 1.0,
+   "four_move": 0.41885706782341003,
+   "blocked_moves": 1.0,
+   "free_moves": 0.0,
+   "blocked_by": {
+    "water": [
+     1.0,
+     122
+    ],
+    "stone": [
+     1.0,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.0,
+    "do": 0.0,
+    "place": 0.0,
+    "make": 0.0,
+    "false_change": 0.006237006280571222,
+    "body_within_tolerance": 0.0,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.0,
+     "nothing_steps": 106,
+     "false_change": 0.0
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.0,
+     "nothing_steps": 350,
+     "false_change": 0.0
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.0,
+     "brier": 0.44841673970222473,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.0
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9964965581893921,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9284154772758484,
+     98471
+    ],
+    "never_seen": [
+     0.0,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.0,
+     7610
+    ],
+    "changed_otherwise": [
+     0.0,
+     21308
+    ]
+   }
+  },
+  "every_move_goes_through": {
+   "arrival_auroc": 0.9723785769554708,
+   "blocked_arrivals": 0.0,
+   "four_move": 1.0,
+   "blocked_moves": 0.0,
+   "free_moves": 1.0,
+   "blocked_by": {
+    "water": [
+     0.0,
+     122
+    ],
+    "stone": [
+     0.0,
+     156
+    ],
+    "tree": [
+     0.0,
+     287
+    ],
+    "cow": [
+     0.0,
+     153
+    ],
+    "zombie": [
+     0.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.0,
+    "do": 0.0,
+    "place": 0.0,
+    "make": 0.0,
+    "false_change": 0.006237006280571222,
+    "body_within_tolerance": 0.0,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.0,
+     "nothing_steps": 106,
+     "false_change": 0.0
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.0,
+     "nothing_steps": 350,
+     "false_change": 0.0
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.0,
+     "brier": 0.44841673970222473,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.0
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9964965581893921,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9284154772758484,
+     98471
+    ],
+    "never_seen": [
+     0.0,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.0,
+     7610
+    ],
+    "changed_otherwise": [
+     0.0,
+     21308
+    ]
+   }
+  },
+  "true_next_tokens": {
+   "arrival_auroc": 1.0,
+   "blocked_arrivals": 1.0,
+   "four_move": null,
+   "blocked_moves": 1.0,
+   "free_moves": 1.0,
+   "blocked_by": {
+    "water": [
+     1.0,
+     122
+    ],
+    "stone": [
+     1.0,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.999780535697937,
+    "do": 1.0,
+    "place": 1.0,
+    "make": 0.997668981552124,
+    "false_change": 0.006930007133632898,
+    "body_within_tolerance": 1.0,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.6618497371673584,
+     "nothing_steps": 106,
+     "false_change": 0.0
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.33175355195999146,
+     "nothing_steps": 350,
+     "false_change": 0.0
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.0,
+     "brier": 0.0,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.0
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     1.0,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     1.0,
+     98471
+    ],
+    "never_seen": [
+     1.0,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     1.0,
+     7610
+    ],
+    "changed_otherwise": [
+     1.0,
+     21308
+    ]
+   }
+  },
+  "true_next_codes": {
+   "arrival_auroc": 1.0,
+   "blocked_arrivals": 1.0,
+   "four_move": null,
+   "blocked_moves": 1.0,
+   "free_moves": 1.0,
+   "blocked_by": {
+    "water": [
+     1.0,
+     122
+    ],
+    "stone": [
+     1.0,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.9995611310005188,
+    "do": 1.0,
+    "place": 0.9983948469161987,
+    "make": 0.997668981552124,
+    "false_change": 0.006237006280571222,
+    "body_within_tolerance": 0.9996750950813293,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.6618497371673584,
+     "nothing_steps": 106,
+     "false_change": 0.0
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.36650869250297546,
+     "nothing_steps": 350,
+     "false_change": 0.05428571254014969
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.0416666679084301,
+     "brier": 0.02247191034257412,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.0
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9978592395782471,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9998476505279541,
+     98471
+    ],
+    "never_seen": [
+     0.9998815655708313,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.9968462586402893,
+     7610
+    ],
+    "changed_otherwise": [
+     0.9942275285720825,
+     21308
+    ]
+   }
+  }
+ },
+ "fits": {
+  "label_told": {
+   "file": "t_lab_plain_bal_plik_s0",
+   "iters": 13000,
+   "seconds": 494.287220954895,
+   "tau": null,
+   "sigma": 0.021157000213861465,
+   "ms_per_step": 0.9803760051727295,
+   "arrival_auroc": 0.9999895233465034,
+   "blocked_arrivals": 1.0,
+   "four_move": 0.9777690768241882,
+   "blocked_moves": 0.9977827072143555,
+   "free_moves": 1.0,
+   "blocked_by": {
+    "water": [
+     1.0,
+     122
+    ],
+    "stone": [
+     1.0,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.9477726817131042,
+    "do": 0.9711840152740479,
+    "place": 0.8362760543823242,
+    "make": 0.9184148907661438,
+    "false_change": 0.023562023416161537,
+    "body_within_tolerance": 0.9769330620765686,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.6317710876464844,
+     "nothing_steps": 106,
+     "false_change": 0.849056601524353
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.3541370928287506,
+     "nothing_steps": 350,
+     "false_change": 0.17428570985794067
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.33114033937454224,
+     "brier": 0.2382456511259079,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.009999999776482582
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9973469376564026,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9980095624923706,
+     98471
+    ],
+    "never_seen": [
+     0.7732575535774231,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.5678055286407471,
+     7610
+    ],
+    "changed_otherwise": [
+     0.4660690724849701,
+     21308
+    ]
+   }
+  },
+  "action_withheld": {
+   "file": "t_tok_noact_plain_code_mask_bal_plik_s0",
+   "iters": 13000,
+   "seconds": 378.78340339660645,
+   "tau": [
+    0.009184666909277439,
+    0.10382425785064697
+   ],
+   "sigma": 0.3514668345451355,
+   "ms_per_step": 0.9698176383972168,
+   "arrival_auroc": 0.5229930361067934,
+   "blocked_arrivals": 0.9945652173913043,
+   "four_move": 0.4183339774608612,
+   "blocked_moves": 0.9767184257507324,
+   "free_moves": 0.060661762952804565,
+   "blocked_by": {
+    "water": [
+     0.9672130942344666,
+     122
+    ],
+    "stone": [
+     0.9487179517745972,
+     156
+    ],
+    "tree": [
+     0.9790940880775452,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     0.9937888383865356,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.5218345522880554,
+    "do": 0.5857346653938293,
+    "place": 0.14606741070747375,
+    "make": 0.5454545617103577,
+    "false_change": 0.15731115639209747,
+    "body_within_tolerance": 0.5539311170578003,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.575391411781311,
+     "nothing_steps": 106,
+     "false_change": 0.650943398475647
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.5057212710380554,
+     "nothing_steps": 350,
+     "false_change": 0.37142857909202576
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.4364035129547119,
+     "brier": 0.2682092487812042,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.09000000357627869
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9931919574737549,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9974510073661804,
+     98471
+    ],
+    "never_seen": [
+     0.7751525044441223,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.5019710659980774,
+     7610
+    ],
+    "changed_otherwise": [
+     0.4720762073993683,
+     21308
+    ]
+   }
+  },
+  "main_s0": {
+   "file": "t_tok_plain_code_mask_bal_plik_s0",
+   "iters": 13000,
+   "seconds": 402.072696685791,
+   "tau": [
+    0.008602889254689217,
+    0.09374233335256577
+   ],
+   "sigma": 0.03754648193717003,
+   "ms_per_step": 0.9946334362030029,
+   "arrival_auroc": 0.9998647621525757,
+   "blocked_arrivals": 1.0,
+   "four_move": 0.9761998057365417,
+   "blocked_moves": 0.9955654144287109,
+   "free_moves": 0.9999343752861023,
+   "blocked_by": {
+    "water": [
+     0.9918032884597778,
+     122
+    ],
+    "stone": [
+     0.9935897588729858,
+     156
+    ],
+    "tree": [
+     0.996515691280365,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.9633530974388123,
+    "do": 0.9754636287689209,
+    "place": 0.9213483333587646,
+    "make": 0.9254079461097717,
+    "false_change": 0.034650035202503204,
+    "body_within_tolerance": 0.9727095365524292,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.6756186485290527,
+     "nothing_steps": 106,
+     "false_change": 0.8773584961891174
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.493709921836853,
+     "nothing_steps": 350,
+     "false_change": 0.3285714387893677
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.45614033937454224,
+     "brier": 0.2538982927799225,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.009999999776482582
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9937014579772949,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9975728988647461,
+     98471
+    ],
+    "never_seen": [
+     0.7739385366439819,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.5959264039993286,
+     7610
+    ],
+    "changed_otherwise": [
+     0.47564294934272766,
+     21308
+    ]
+   }
+  },
+  "main_s1": {
+   "file": "t_tok_plain_code_mask_bal_plik_s1",
+   "iters": 13000,
+   "seconds": 382.84041929244995,
+   "tau": [
+    0.009206529706716537,
+    0.12632471323013306
+   ],
+   "sigma": 0.03795982524752617,
+   "ms_per_step": 0.9875953197479247,
+   "arrival_auroc": 0.9995394380953032,
+   "blocked_arrivals": 1.0,
+   "four_move": 0.9742382764816284,
+   "blocked_moves": 0.9944567680358887,
+   "free_moves": 0.9998686909675598,
+   "blocked_by": {
+    "water": [
+     0.9918032884597778,
+     122
+    ],
+    "stone": [
+     0.9807692170143127,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     0.9934640526771545,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.9670836329460144,
+    "do": 0.9754636287689209,
+    "place": 0.9486356377601624,
+    "make": 0.9254079461097717,
+    "false_change": 0.0492030493915081,
+    "body_within_tolerance": 0.9662118554115295,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.6596136093139648,
+     "nothing_steps": 106,
+     "false_change": 0.9150943160057068
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.344391793012619,
+     "mean_probability_given": 0.48293209075927734,
+     "nothing_steps": 350,
+     "false_change": 0.3400000035762787
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.4736842215061188,
+     "brier": 0.25276920199394226,
+     "brier_of_the_base_rate": 0.2481154203414917
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.029999999329447746
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9933381080627441,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9975728988647461,
+     98471
+    ],
+    "never_seen": [
+     0.7735239863395691,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.5869907736778259,
+     7610
+    ],
+    "changed_otherwise": [
+     0.46259620785713196,
+     21308
+    ]
+   }
+  },
+  "main_s2": {
+   "file": "t_tok_plain_code_mask_bal_plik_s2",
+   "iters": 13000,
+   "seconds": 381.4127917289734,
+   "tau": [
+    0.009512241929769516,
+    0.10409504175186157
+   ],
+   "sigma": 0.04426839202642441,
+   "ms_per_step": 0.9588956832885742,
+   "arrival_auroc": 0.9978120912906827,
+   "blocked_arrivals": 1.0,
+   "four_move": 0.9768536686897278,
+   "blocked_moves": 0.9922394752502441,
+   "free_moves": 1.0,
+   "blocked_by": {
+    "water": [
+     1.0,
+     122
+    ],
+    "stone": [
+     0.9615384340286255,
+     156
+    ],
+    "tree": [
+     1.0,
+     287
+    ],
+    "cow": [
+     1.0,
+     153
+    ],
+    "zombie": [
+     1.0,
+     161
+    ]
+   },
+   "decided": {
+    "matched": 0.9640114307403564,
+    "do": 0.9780313968658447,
+    "place": 0.9181380271911621,
+    "make": 0.9160839319229126,
+    "false_change": 0.0464310459792614,
+    "body_within_tolerance": 0.9701104760169983,
+    "changed_targets": 4557,
+    "nothing_steps": 1443
+   },
+   "creature": {
+    "cow": {
+     "steps": 346,
+     "faced_token_changes": 0.6618497371673584,
+     "mean_probability_given": 0.7088826894760132,
+     "nothing_steps": 106,
+     "false_change": 0.9245283007621765
+    },
+    "zombie": {
+     "steps": 633,
+     "faced_token_changes": 0.33175355195999146,
+     "mean_probability_given": 0.422856867313385,
+     "nothing_steps": 350,
+     "false_change": 0.24857142567634583
+    },
+    "both": {
+     "steps": 979,
+     "nothing_steps": 456,
+     "false_change": 0.40570175647735596,
+     "brier": 0.23589123785495758,
+     "brier_of_the_base_rate": 0.2473391741514206
+    }
+   },
+   "do_at_grass": {
+    "steps": 128,
+    "nothing_steps": 100,
+    "false_change": 0.09000000357627869
+   },
+   "world_tokens_matching": {
+    "in_view_unchanged": [
+     0.9938743710517883,
+     1422875
+    ],
+    "from_bank_unchanged": [
+     0.9973189830780029,
+     98471
+    ],
+    "never_seen": [
+     0.7750044465065002,
+     33774
+    ],
+    "changed_at_an_interaction": [
+     0.5822601914405823,
+     7610
+    ],
+    "changed_otherwise": [
+     0.4659282863140106,
+     21308
+    ]
+   }
+  }
+ },
+ "kind_level_read_no_bar": {
+  "main_s0": {
+   "cow": {
+    "probability_the_kind_is_gone": 0.6205769293010235,
+    "kind_is_gone": 0.661849707365036,
+    "mass_on_another_code_of_its_kind": 0.055041659623384476,
+    "next_is_another_code_of_its_kind": 0.0
+   },
+   "zombie": {
+    "probability_the_kind_is_gone": 0.36047542095184326,
+    "kind_is_gone": 0.33175352960824966,
+    "mass_on_another_code_of_its_kind": 0.13323456048965454,
+    "next_is_another_code_of_its_kind": 0.03475513309240341
+   }
+  },
+  "main_s1": {
+   "cow": {
+    "probability_the_kind_is_gone": 0.652571143116802,
+    "kind_is_gone": 0.661849707365036,
+    "mass_on_another_code_of_its_kind": 0.007042406592518091,
+    "next_is_another_code_of_its_kind": 0.0
+   },
+   "zombie": {
+    "probability_the_kind_is_gone": 0.4256153479218483,
+    "kind_is_gone": 0.33175357803702354,
+    "mass_on_another_code_of_its_kind": 0.05731614679098129,
+    "next_is_another_code_of_its_kind": 0.05213269963860512
+   }
+  },
+  "main_s2": {
+   "cow": {
+    "probability_the_kind_is_gone": 0.6346345320343971,
+    "kind_is_gone": 0.661849707365036,
+    "mass_on_another_code_of_its_kind": 0.07424815744161606,
+    "next_is_another_code_of_its_kind": 0.0
+   },
+   "zombie": {
+    "probability_the_kind_is_gone": 0.3717985562980175,
+    "kind_is_gone": 0.3317535500973463,
+    "mass_on_another_code_of_its_kind": 0.05105813220143318,
+    "next_is_another_code_of_its_kind": 0.011058451607823372
+   }
+  }
+ },
+ "own_play_dag1_5_s0": {
+  "steps": 332621,
+  "day": {
+   "pose": {
+    "blocked_recognised": [
+     0.8376364707946777,
+     7785
+    ],
+    "free_right": [
+     0.9999942779541016,
+     175025
+    ],
+    "other_actions_zero": 1.0
+   },
+   "world": {
+    "in_view_unchanged": [
+     0.9946387410163879,
+     11969973
+    ],
+    "from_bank_unchanged": [
+     0.9980276226997375,
+     1043402
+    ],
+    "never_seen": [
+     0.7763336896896362,
+     396640
+    ],
+    "changed_at_an_interaction": [
+     0.5968860387802124,
+     36481
+    ],
+    "changed_otherwise": [
+     0.5299733877182007,
+     209686
+    ]
+   }
+  },
+  "dark": {
+   "pose": {
+    "blocked_recognised": [
+     0.7951748967170715,
+     4145
+    ],
+    "free_right": [
+     0.9995948672294617,
+     64175
+    ],
+    "other_actions_zero": 1.0
+   },
+   "world": {
+    "in_view_unchanged": [
+     0.5899922847747803,
+     719045
+    ],
+    "from_bank_unchanged": [
+     0.46858716011047363,
+     59880
+    ],
+    "never_seen": [
+     0.10105136781930923,
+     90073
+    ],
+    "changed_at_an_interaction": [
+     0.016520291566848755,
+     874924
+    ],
+    "changed_otherwise": [
+     0.018178047612309456,
+     5222398
+    ]
+   }
+  }
+ },
+ "dark_no_bar": {
+  "label_told": {
+   "pose": {
+    "blocked_recognised": [
+     0.9950248599052429,
+     201
+    ],
+    "free_right": [
+     0.9992917776107788,
+     2824
+    ],
+    "other_actions_zero": 1.0,
+    "blocked_by": {
+     "stone": [
+      1.0,
+      72
+     ],
+     "tree": [
+      1.0,
+      24
+     ],
+     "zombie": [
+      1.0,
+      90
+     ]
+    }
+   },
+   "arrival_auroc": 1.0
+  },
+  "action_withheld": {
+   "pose": {
+    "blocked_recognised": [
+     0.8059701323509216,
+     201
+    ],
+    "free_right": [
+     0.5254957675933838,
+     2824
+    ],
+    "other_actions_zero": 0.9946444630622864,
+    "blocked_by": {
+     "stone": [
+      0.625,
+      72
+     ],
+     "tree": [
+      0.875,
+      24
+     ],
+     "zombie": [
+      0.9333333373069763,
+      90
+     ]
+    }
+   },
+   "arrival_auroc": 0.4293932230102443
+  },
+  "main_s0": {
+   "pose": {
+    "blocked_recognised": [
+     0.9900497794151306,
+     201
+    ],
+    "free_right": [
+     1.0,
+     2824
+    ],
+    "other_actions_zero": 1.0,
+    "blocked_by": {
+     "stone": [
+      0.9722222089767456,
+      72
+     ],
+     "tree": [
+      1.0,
+      24
+     ],
+     "zombie": [
+      1.0,
+      90
+     ]
+    }
+   },
+   "arrival_auroc": 0.4490281061203047
+  },
+  "main_s1": {
+   "pose": {
+    "blocked_recognised": [
+     0.9950248599052429,
+     201
+    ],
+    "free_right": [
+     1.0,
+     2824
+    ],
+    "other_actions_zero": 1.0,
+    "blocked_by": {
+     "stone": [
+      1.0,
+      72
+     ],
+     "tree": [
+      1.0,
+      24
+     ],
+     "zombie": [
+      1.0,
+      90
+     ]
+    }
+   },
+   "arrival_auroc": 0.45793744605801345
+  },
+  "main_s2": {
+   "pose": {
+    "blocked_recognised": [
+     0.96517413854599,
+     201
+    ],
+    "free_right": [
+     0.9992917776107788,
+     2824
+    ],
+    "other_actions_zero": 1.0,
+    "blocked_by": {
+     "stone": [
+      0.9166666865348816,
+      72
+     ],
+     "tree": [
+      1.0,
+      24
+     ],
+     "zombie": [
+      1.0,
+      90
+     ]
+    }
+   },
+   "arrival_auroc": 0.4518096363841044
+  }
+ },
+ "false_change_breakdown": {
+  "main_s0": [
+   {
+    "action": "do",
+    "faced": "zombie",
+    "nothing_steps": 350,
+    "false": 115,
+    "faced_position_false": 111
+   },
+   {
+    "action": "do",
+    "faced": "cow",
+    "nothing_steps": 106,
+    "false": 93,
+    "faced_position_false": 86
+   },
+   {
+    "action": "10",
+    "faced": "grass",
+    "nothing_steps": 103,
+    "false": 5,
+    "faced_position_false": 2
+   },
+   {
+    "action": "9",
+    "faced": "grass",
+    "nothing_steps": 95,
+    "false": 5,
+    "faced_position_false": 5
+   },
+   {
+    "action": "8",
+    "faced": "grass",
+    "nothing_steps": 35,
+    "false": 15,
+    "faced_position_false": 15
+   }
+  ],
+  "main_s1": [
+   {
+    "action": "do",
+    "faced": "zombie",
+    "nothing_steps": 350,
+    "false": 119,
+    "faced_position_false": 116
+   },
+   {
+    "action": "do",
+    "faced": "cow",
+    "nothing_steps": 106,
+    "false": 97,
+    "faced_position_false": 93
+   },
+   {
+    "action": "9",
+    "faced": "grass",
+    "nothing_steps": 95,
+    "false": 10,
+    "faced_position_false": 9
+   },
+   {
+    "action": "8",
+    "faced": "grass",
+    "nothing_steps": 35,
+    "false": 22,
+    "faced_position_false": 22
+   }
+  ],
+  "main_s2": [
+   {
+    "action": "do",
+    "faced": "zombie",
+    "nothing_steps": 350,
+    "false": 87,
+    "faced_position_false": 84
+   },
+   {
+    "action": "do",
+    "faced": "cow",
+    "nothing_steps": 106,
+    "false": 98,
+    "faced_position_false": 98
+   },
+   {
+    "action": "do",
+    "faced": "grass",
+    "nothing_steps": 100,
+    "false": 9,
+    "faced_position_false": 0
+   },
+   {
+    "action": "9",
+    "faced": "grass",
+    "nothing_steps": 95,
+    "false": 6,
+    "faced_position_false": 6
+   },
+   {
+    "action": "8",
+    "faced": "grass",
+    "nothing_steps": 35,
+    "false": 17,
+    "faced_position_false": 17
+   },
+   {
+    "action": "do",
+    "faced": "path",
+    "nothing_steps": 14,
+    "false": 6,
+    "faced_position_false": 0
+   }
+  ]
+ },
+ "main_mean": {
+  "arrival_auroc": 0.9990720971795205,
+  "blocked_arrivals": 1.0,
+  "four_move": 0.9757639169692993,
+  "blocked_moves": 0.9940872192382812,
+  "free_moves": 0.9999343554178873,
+  "decided_matched": 0.9648160537083944,
+  "decided_do": 0.9763195514678955,
+  "decided_place": 0.9293739994366964,
+  "decided_make": 0.9222999413808187,
+  "decided_false_change": 0.04342804352442423,
+  "decided_body_within_tolerance": 0.9696772893269857,
+  "cow_gap_points": 2.101266384124756,
+  "zombie_gap_points": 13.053332765897116,
+  "creature_false_change": 0.445175439119339,
+  "kind_level_cow_gap_points": 2.5922172547628484,
+  "kind_level_zombie_gap_points": 5.420955580969651
+ }
+}

@@ -160,7 +160,19 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **A loss must neither drop rare certain changes nor forecast random
   ones; score the next code by its likelihood** (83–87% and 94–96%).
   Train each place's source where the content changed (32% → 92%).
-  *Evidence:* cards 005, 006, 102.4, 105.2, 105.7, 105.8.
+  Over Crafter's tokens a squared error fails both ways: changed targets
+  averaged apart forecast a change on 93% of steps with none; weighted
+  alike, moves are learned (arrival AUROC 0.999, blocked moves 98–99%)
+  and a hit on a cow or zombie, whose outcome the state does not decide,
+  is blurred into a change (25%; labels 9%). The likelihood of the next
+  code learns the changes (90%) and a calibrated chance at a cow, but a
+  squared-error term left beside it is drowned: blocked moves 99% → 43%,
+  and 99.4% on three seeds once the pose has its own learned spread.
+  Make every term a likelihood. Draw batches evenly over actions, a
+  weighting by the input (`place` 55% → 82%). Codes close together leak
+  probability to each other (a zombie's 13 points high). Set a false-change bar from the label-told fit and
+  an arrival bar above "every move goes through" (0.97). *Evidence:*
+  cards 005, 006, 102.4, 105.2, 105.7, 105.8, 208–208.3.
 - **Query a network only in the form it was trained on.** A transition
   model fed its own predicted vectors gave chains that held in
   imagination and not in the scene (43%; recalling remembered vectors,
@@ -261,6 +273,7 @@ record" is `old:phwm/docs/05-experimental-record.md`.
 - **Change pass/fail criteria at most once; then open a new experiment.**
   Log every loss term separately, time a change under the run's own load,
   profile before a long run, wait on a file a run writes (074.2, 092, 105.1).
+  Budget a fit in iterations: the same 400 s gave 6,900 to 14,000 (208.1, 208.2).
 - **A script that resets its arguments loses flags read later** (three
   times in cards 182–188: read every flag at the top). Put every flag and
   family in a result's file name (four overwrites in cards 185–193), and
