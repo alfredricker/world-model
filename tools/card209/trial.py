@@ -7,6 +7,8 @@ the action chosen by the closeness of each action's imagined next state.
   --mode any | oov | pair       card 202.1's (criteria 1, 3, 2); --clear: the bank is emptied at every step
   --kinds tree,water            the kinds the evaluator picks targets from (default card 202.1's four)
   --moves                       a diagnosis: the choice is among the four moves only (tag the output with --tag _moves)
+  --oracle                      card 209.3, a diagnosis and upper bound: each action's next state is the real one, from a copy of
+                                the simulator stepped with that action and read as the bank would hold it (tag the output with --tag _oracle)
 Each trial also counts the moves the model said would shift the agent and that did not (the watched item of card 209).
 
   MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 600 python tools/card209/trial.py --seed 0 --ckpt cl_td_before_s0
@@ -17,6 +19,8 @@ import json
 import sys
 import time
 from pathlib import Path
+
+import copy
 
 import numpy as np
 import torch
@@ -33,20 +37,66 @@ from trial import CLEAR, D4, LV, MODE, NW, PASSES, R, TAU, TMAX, VAL, WHO  # noq
 S, PL, P, NA, OFF, dev, arg = C.S, C.PL, C.P, C.NA, C.OFF, C.dev, C.arg
 CK = arg("--ckpt", f"cl_td_before_s{C.SEED}")
 MOVES = "--moves" in sys.argv
+ORACLE = "--oracle" in sys.argv
+ORC = dict(checked=0, code_same=0.0, known_same=0.0, body_same=0.0)   # the oracle's state for the action taken against the bank's state a step later
 NEAR = (C.DX.abs() <= 1) & (C.DY.abs() <= 1)                      # the agent's cell and the eight around it
 if "--kinds" in sys.argv:                                         # the evaluator's kinds (card 209: tree,water cannot be placed by the agent)
     T1.KINDS4 = tuple(arg("--kinds", "").split(","))
 
 
 @torch.no_grad()
-def choose(net, M, D, idx, z, g):
+def real_next(Wd, tri, St):
+    """Card 209.3: for each world and each of the 17 actions, the state a copy of the simulator is in after that action, in
+    the form `imagine` gives: the encoder's token of the real next frame at the 62 view positions, the bank's code
+    elsewhere, the real body tokens, facing and shift. The copy carries the simulator's random state, so it also knows the
+    world's own next changes: an upper bound for any one-step model. -> a list of 17 states."""
+    n = len(tri)
+    obs, sh, face = np.zeros((n, NA, 64, 64, 3), np.uint8), np.zeros((n, NA, 2), np.int64), np.zeros((n, NA, 2), np.float32)
+    for k, i in enumerate(tri):
+        e = Wd.envs[i]
+        p0 = np.array(e._player.pos)
+        for a in range(NA):
+            c = copy.deepcopy(e)
+            LV.steady(c)                                          # the patched spawner must point at the copy's own world
+            obs[k, a] = c.step(a)[0]
+            sh[k, a], face[k, a] = np.array(c._player.pos) - p0, c._player.facing
+    w, h = LV.K.tiles(obs.reshape(n * NA, 64, 64, 3))
+    tok = np.concatenate([w[:, LV.P.M62].reshape(n * NA, 62, 147), h.reshape(n * NA, 18, 147)], 1)
+    z = torch.nn.functional.normalize(Wd.enc(torch.as_tensor(tok, device=dev).float() / 255), dim=-1).view(n, NA, 80, 64)
+    mu, sd = Wd.stats
+    zb = torch.where(sd[0] > 1e-4, (z[:, :, 62:] - mu[0]) / sd[0].clamp(min=1e-4), torch.zeros_like(z[:, :, 62:])).half().float()
+    cur = (St["z0"] @ C.CW.T).argmax(-1)
+    sh, face = torch.as_tensor(sh, device=dev), torch.as_tensor(face, device=dev)
+    out = []
+    for a in range(NA):
+        x, y = C.DX[None] + sh[:, a, :1], C.DY[None] + sh[:, a, 1:]
+        ok = (x.abs() <= C.W) & (y.abs() <= C.W)
+        src = (x.clamp(-C.W, C.W) + C.W) * C.SIDE + y.clamp(-C.W, C.W) + C.W
+        code = cur.gather(1, src)
+        code[:, C.VCELL] = (z[:, a, :62].half().float() @ C.CW.T).argmax(-1)
+        body = C.CB[torch.cdist(zb[:, a].reshape(-1, 64), C.CB).argmin(-1)].view(n, 18, 64)
+        out.append(dict(code=code, known=(St["m0"].gather(1, src) & ok) | C.VIEW[None], body=body, face=face[:, a], shift=sh[:, a]))
+    return out
+
+
+@torch.no_grad()
+def choose(net, M, D, idx, z, g, Wd=None, tri=None):
     """-> the action for each world, and the shift the model imagines for it."""
     S.VIEW_ONLY = CLEAR
     St = M.encode(D, idx)
     S.VIEW_ONLY = False
+    if ORACLE:
+        cur, bodyq = (St["z0"] @ C.CW.T).argmax(-1), C.CB[torch.cdist(St["zbs"].reshape(-1, 64), C.CB).argmin(-1)].view(len(idx), 18, 64)
+        for k, i in enumerate(tri):                               # a check of the oracle: what it said the action taken leads to, against the bank now
+            if Wd.oracle_last.get(int(i), (None,))[0] == Wd.t - 1:
+                _, c0, k0, b0 = Wd.oracle_last[int(i)]
+                both = k0 & St["m0"][k]
+                ORC["checked"] += 1; ORC["code_same"] += float((c0 == cur[k])[both].float().mean()); ORC["known_same"] += float((k0 == St["m0"][k]).float().mean())
+                ORC["body_same"] += float(((b0 - bodyq[k]).abs().amax(-1) < 1e-6).float().mean())
+        real = real_next(Wd, tri, St)
     sc, sh, sts = [], [], []
     for a in range(NA):
-        st = C.imagine(M, St, torch.full_like(idx, a))
+        st = real[a] if ORACLE else C.imagine(M, St, torch.full_like(idx, a))
         sc.append(torch.sigmoid(C.beside_score(net, st, z))); sh.append(st["shift"]); sts.append(st)
     sc, sh = torch.stack(sc, 1), torch.stack(sh, 1)
     if MOVES:                                                     # a diagnosis, not the card's agent: only the four moves may be chosen
@@ -59,6 +109,9 @@ def choose(net, M, D, idx, z, g):
     code, known, body = (torch.stack([st[k] for st in sts], 1) for k in ("code", "known", "body"))
     dm = (code[ar, a] != code[:, 0]) & known[ar, a] & known[:, 0]
     diff = torch.stack([dm.any(1), (dm & NEAR[None]).any(1), (body[ar, a] - body[:, 0]).abs().amax((1, 2)) > 1e-6, sc[ar, a] - sc[:, 1:5].amax(1) > 0.02, (sc[ar, a] - sc[:, 0]).abs() < 1e-4], 1)
+    if ORACLE:
+        for k, i in enumerate(tri):
+            Wd.oracle_last[int(i)] = (Wd.t, code[k, a[k]], known[k, a[k]], body[k, a[k]])
     return a, sh[ar, a], diff
 
 
@@ -76,6 +129,7 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
     Wd = LV.Worlds(seeds, TMAX, enc_seed=ck["seed"], stats=(c1[1] if c1 else ck)["stats"])
     D = Wd.D
     D["pact"] = torch.full((D["n"],), NA, dtype=torch.long, device=dev)
+    Wd.oracle_last = {}
     R.EPS = 0.0
     ex = [R.Explorer(e, np.random.default_rng(int(sd) * 10 + ps)) for e, sd in zip(Wd.envs, seeds)]
     T0 = rng.integers(20, 141, NW)
@@ -114,7 +168,7 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
             D["pact"][idx] = prev[it]
             if WHO == "close":
                 torch.cuda.synchronize(); ta = time.time()
-                a, sh, diff = choose(net, M, D, idx, zg[it], g)
+                a, sh, diff = choose(net, M, D, idx, zg[it], g, Wd, tri)
                 torch.cuda.synchronize(); secs += time.time() - ta; nact += 1
                 for i, v, d in zip(tri, a.cpu().numpy(), diff.cpu().numpy()):
                     if not 1 <= v <= 4:                           # a non-move was chosen: [count, its imagined map differs, differs beside the agent, body differs, closer by 0.02 than any move]
@@ -202,7 +256,7 @@ if __name__ == "__main__":
         T += a; none += b; secs += c; nact += d
     res = dict(ckpt=CK, read=C.READ, model=C.MODEL, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
                reached_by_placing=int(sum(r["end"] == "reached" and 7 <= r["last_act"] <= 10 for r in T)), kinds=list(T1.KINDS4),
-               blocks=blocks(T) if WHO == "close" else None, ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
+               blocks=blocks(T) if WHO == "close" else None, oracle=({k: (v / max(ORC["checked"], 1) if k != "checked" else v) for k, v in ORC.items()} if ORACLE else None), ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
     nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
     json.dump(res, open(C.OUT / f"{nm}.json", "w"), indent=1)
     print(nm, json.dumps({k: v for k, v in res.items() if k != "rows"}))

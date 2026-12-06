@@ -229,12 +229,12 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   98% in view on three seeds, 84% of seen tokens reached live, memory
   used (77% out of view, 39% with it cleared). Match the goal against
   the map before the read; joined after it the same fit is near chance
-  (66%). It repeats any action the model wrongly imagines to work. Read
-  an imagined state only where the model had a target. A maximum over
-  imagined actions the recordings never took rates them unchecked: a
-  failed try or a sleep outranks every move on 26 to 57% of steps past
-  6 cells (moves only 88% live, every action 77%). *Evidence:* cards
-  202.1, 202.2, 209, 209.1, 209.2.
+  (66%). Read an imagined state only where the model had a target. Swap
+  in the truth before repairing a part: real next states add 2 points.
+  From memory it is flat past 6 cells because a goal the state does not
+  locate is valued 0.6 (met at 0.01 to 0.19): a maximum or an upper
+  expectile lifts a bootstrap nothing anchors; with neither it is 0.2.
+  *Evidence:* cards 202.1, 202.2, 209, 209.1, 209.2, 209.3, 210.
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 

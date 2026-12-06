@@ -1,0 +1,274 @@
+{
+ "card": "209.3",
+ "date": "2026-12-06",
+ "stopped_at": "feasibility gate (offline, from the bank alone); the live square was run and is reported",
+ "seed": 0,
+ "change": "the closeness's target reads the state imagined for the action the data took next, fitted at the 0.9 expectile (close.py --boot data), in place of the maximum over 17 imagined actions",
+ "fit": {
+  "name": "runs/209.3/cl_td_before_d_s0",
+  "iters": 4000,
+  "train_seconds": 326,
+  "seconds": 388,
+  "peak_ram_gb": 13.2,
+  "peak_gpu_gb": 6.6
+ },
+ "data_check": {
+  "stalled_choices_card_209_2": {
+   "R": {
+    "awake_non_move_choices": 921,
+    "imagined_body_differs_from_noop": 0.92,
+    "imagined_map_differs": 0.41,
+    "changed_nothing_in_simulator": 811
+   },
+   "RO": {
+    "awake_non_move_choices": 892,
+    "imagined_body_differs_from_noop": 0.81,
+    "imagined_map_differs": 0.24,
+    "changed_nothing_in_simulator": 752
+   }
+  },
+  "non_move_rated_above_every_move_arm_R": {
+   "columns": [
+    "as is",
+    "with noop's body tokens",
+    "with noop's map"
+   ],
+   "in view 4-6": [
+    0.159,
+    0.071,
+    0.126
+   ],
+   "bank 4-6": [
+    0.164,
+    0.101,
+    0.12
+   ],
+   "bank 7-9": [
+    0.342,
+    0.28,
+    0.186
+   ],
+   "bank 10-12": [
+    0.567,
+    0.532,
+    0.262
+   ],
+   "bank 13-24": [
+    0.499,
+    0.482,
+    0.245
+   ]
+  },
+  "simulator_copy_and_step_ms": 1.42
+ },
+ "gate_offline": {
+  "bars": {
+   "in_view_min": 0.75,
+   "bank_only_min": 0.65,
+   "rank_corr_in_view_min": 0.5
+  },
+  "arm_R": {
+   "in_view": 0.971,
+   "bank_only": 0.725,
+   "bank_only_7_12": 0.67,
+   "rank_corr_in_view": 0.938,
+   "rank_corr_bank_only": 0.565,
+   "mean_closeness_bank_only": {
+    "4": 0.771,
+    "6": 0.691,
+    "8": 0.645,
+    "12": 0.619
+   }
+  },
+  "new_target": {
+   "in_view": 0.948,
+   "in_view_ci": [
+    0.942,
+    0.955
+   ],
+   "bank_only": 0.586,
+   "bank_only_ci": [
+    0.571,
+    0.601
+   ],
+   "bank_only_4_6": 0.794,
+   "bank_only_7_12": 0.522,
+   "in_view_7_12": 0.875,
+   "rank_corr_in_view": 0.928,
+   "rank_corr_bank_only": 0.299,
+   "over_estimate_bank_only": 0.544,
+   "mean_closeness_in_view": {
+    "2": 0.991,
+    "3": 0.881,
+    "4": 0.789,
+    "6": 0.671
+   },
+   "mean_closeness_bank_only": {
+    "4": 0.761,
+    "6": 0.625,
+    "8": 0.609,
+    "12": 0.617
+   },
+   "non_move_rated_above_every_move": {
+    "in view 4-6": 0.089,
+    "bank 4-6": 0.236,
+    "bank 7-9": 0.489,
+    "bank 10-12": 0.586,
+    "bank 13-24": 0.515
+   }
+  },
+  "passed": false
+ },
+ "gate_live": {
+  "trials": 298,
+  "bars": {
+   "reached_min": 0.83,
+   "stalled_max": 27
+  },
+  "arm_R_imagined": {
+   "reached": 0.768,
+   "ci": [
+    0.72,
+    0.816
+   ],
+   "timeout": 58,
+   "stalled_asleep": 31,
+   "stalled_awake": 27,
+   "trials_fell_asleep": 74,
+   "by_path": [
+    0.944,
+    0.577,
+    0.143
+   ],
+   "kind_out_of_view": 0.579,
+   "target_in_view": 0.935
+  },
+  "arm_R_real_next_states": {
+   "reached": 0.785,
+   "ci": [
+    0.738,
+    0.832
+   ],
+   "timeout": 55,
+   "stalled_asleep": 32,
+   "stalled_awake": 17,
+   "trials_fell_asleep": 65,
+   "by_path": [
+    0.956,
+    0.588,
+    0.238
+   ],
+   "kind_out_of_view": 0.621,
+   "target_in_view": 0.927,
+   "awake_non_move_choices_in_timeouts": 730,
+   "of_them_changed_nothing": 604
+  },
+  "new_target_imagined": {
+   "reached": 0.661,
+   "ci": [
+    0.607,
+    0.715
+   ],
+   "timeout": 92,
+   "stalled_asleep": 40,
+   "stalled_awake": 42,
+   "trials_fell_asleep": 78,
+   "by_path": [
+    0.906,
+    0.32,
+    0.143
+   ],
+   "kind_out_of_view": 0.393,
+   "target_in_view": 0.903
+  },
+  "new_target_real_next_states": {
+   "reached": 0.681,
+   "ci": [
+    0.628,
+    0.734
+   ],
+   "timeout": 85,
+   "stalled_asleep": 48,
+   "stalled_awake": 27,
+   "trials_fell_asleep": 95,
+   "by_path": [
+    0.928,
+    0.34,
+    0.143
+   ],
+   "kind_out_of_view": 0.421,
+   "target_in_view": 0.919
+  },
+  "arm_R_four_moves_only": {
+   "reached": 0.876,
+   "timeout": 35
+  },
+  "paired": {
+   "arm_R_imagined_to_real": {
+    "lost": 9,
+    "gained": 14
+   },
+   "new_imagined_to_real": {
+    "lost": 5,
+    "gained": 11
+   },
+   "imagined_R_to_new": {
+    "lost": 38,
+    "gained": 6
+   },
+   "real_R_to_new": {
+    "lost": 39,
+    "gained": 8
+   }
+  },
+  "oracle_check": {
+   "steps": [
+    3060,
+    3850
+   ],
+   "code_same": 1.0,
+   "known_same": [
+    0.9995,
+    0.9996
+   ],
+   "body_same": 1.0
+  },
+  "passed": false
+ },
+ "diagnosis_after_the_miss": {
+  "what": "held-out recordings, the kind remembered and out of view: share of recorded moves that lower the path to the remembered token; share of steps with a token of the kind beside the agent within the path plus 2 steps",
+  "recorded_move_lowers_the_path": {
+   "tree": {
+    "4-6": 0.437,
+    "7-9": 0.476,
+    "10-12": 0.474,
+    "13-24": 0.496
+   },
+   "water": {
+    "4-6": 0.341,
+    "7-9": 0.429,
+    "10-12": 0.444,
+    "13-24": 0.467
+   },
+   "chance": 0.44
+  },
+  "beside_within_path_plus_2": {
+   "tree": {
+    "4-6": 0.167,
+    "7-9": 0.122,
+    "10-12": 0.093,
+    "13-24": 0.074
+   },
+   "water": {
+    "4-6": 0.134,
+    "7-9": 0.087,
+    "10-12": 0.08,
+    "13-24": 0.118
+   }
+  }
+ },
+ "verdict": "gate no-go",
+ "decision": "stop",
+ "reading": "third row of the decision table: with real next states the closeness still misses, so the t+1 prediction is cleared; the closeness from memory is the limit, and the recordings hold no returns to remembered tokens",
+ "minutes_of_runs": 20
+}

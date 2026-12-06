@@ -15,7 +15,7 @@ token at an offset from the agent, or a body token in its slot) and gives a clos
 Acting and scoring: the action whose imagined next state is closest to the goal.
 
   MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 1500 python tools/card209/close.py --seed 0 --arm td --goal before
-      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x] [--model <run/fit>] [--data learn2,own1s0 --ownshare 0.25] [--mapread view]
+      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x] [--model <run/fit>] [--data learn2,own1s0 --ownshare 0.25] [--mapread view] [--boot data --expectile 0.9] [--hind located]
       -> runs/209/cl_<arm>_<goal>[_tag]_s<seed>.{pt,json}     (card 202.1's offline measure on held-out recordings)
   ... --datacheck      no fit: is a goal's holding in the next state read from the imagined state?
 """
@@ -47,6 +47,8 @@ ARM, GOAL, SEED, TAG = arg("--arm", "td"), arg("--goal", "before"), S.SEED, S.TA
 ITERS, SECS, B, GAMMA = int(arg("--iters", 6000)), float(arg("--secs", 1300)), int(arg("--bs", 256)), float(arg("--gamma", 0.9))
 MODEL = arg("--model", f"208.3/t_tok_plain_code_mask_bal_plik_s{SEED}")
 READ = arg("--mapread", "all")                                       # card 209.2: "view" = the imagined view is written over the bank, which keeps every other position (card 209: "all")
+BOOT, XT = arg("--boot", "max"), float(arg("--expectile", 0.9))    # card 209.3: "data" = the target reads the state imagined for the action the data took next, fitted at an upper expectile (card 209: "max" over all 17)
+HIND = arg("--hind", "any")                                        # card 210: "located" = a goal drawn from the trajectory's own future must be a token the bank already holds, where it is later met
 OWNSHARE = float(arg("--ownshare", 0))                            # card 209.1: this share of each batch is drawn from the agent's own play (sets with src >= 30)
 OUT = S.OUT
 NAME = f"cl_{ARM}_{GOAL}{TAG}_s{SEED}"
@@ -175,8 +177,25 @@ def draw_goals(D, t, g):
     w = 1.0 / (same_w | same_b).sum(1).float().clamp(min=1)
     nocode = (typ == 1) & ((tok @ CW.T).amax(-1) <= TH)             # a world token no code names (the dark) is no goal
     w = torch.where(now | nocode, w * 1e-6, w)
+    if HIND == "located":                                         # hindsight tells how to reach what the state holds, not how soon the unseen turns up
+        rel = D["pos0"][u] - D["pos0"][tt] + OFFT[cell]           # where the token later met stands now, in this step's frame
+        mi = mapi(rel[:, 0].clamp(-W, W), rel[:, 1].clamp(-W, W))
+        win = D["win"]
+        e = (win[tt.to(win.device), 0].to(dev) if win.device.type == "cpu" else win[tt, 0]).long().gather(1, mi[:, None])[:, 0]
+        held = (rel.abs() <= W).all(1) & (e >= 0) & ((D["zw"][e.clamp(min=0)].float() * tok).sum(-1) > TH)
+        drop = (r < P_NEXT + P_FUT) & (typ == 1) & ~held
+        w = torch.where(drop, w * 1e-6, w)
+        draw_goals.dropped = float(drop.float().mean())
     pick = torch.multinomial(w.view(m, CANDS), 1, generator=g)[:, 0] + torch.arange(m, device=dev) * CANDS
     return typ[pick], slot[pick], cell[pick], tok[pick]
+
+
+def positions(D):
+    """Each step's position within its episode, from the recorded shifts (differences are used within an episode only)."""
+    sh = D["shift"].clone()
+    sh[~D["nxt"]] = 0
+    D["pos0"] = torch.zeros_like(sh)
+    D["pos0"][1:] = torch.cumsum(sh, 0)[:-1]
 
 
 def td_loss(net, tnet, M, D, t, g):
@@ -185,11 +204,21 @@ def td_loss(net, tnet, M, D, t, g):
         st0 = imagine(M, M.encode(D, t), D["act"][t])
         hold = goal_holds(D, t + 1, typ, slot, cell, tok)
         S1 = M.encode(D, t + 1)
-        c1 = torch.stack([torch.sigmoid(tnet(imagine(M, S1, torch.full_like(t, a)), typ, slot, cell, tok)) for a in range(NA)], 1).amax(1)
         ended = (t + 1 >= D["lastidx_t"][t]) & D["died_t"][t]      # nothing follows the last state of a life
+        if BOOT == "data":                                        # no imagined action the data did not take enters the target
+            has = D["nxt"][t + 1]                                 # the data took an action at t + 1
+            c1 = torch.sigmoid(tnet(imagine(M, S1, D["act"][t + 1].clamp(0, NA - 1)), typ, slot, cell, tok))
+            use = (hold | ended | has).float()
+        else:
+            c1 = torch.stack([torch.sigmoid(tnet(imagine(M, S1, torch.full_like(t, a)), typ, slot, cell, tok)) for a in range(NA)], 1).amax(1)
         target = torch.where(hold, torch.ones_like(c1), torch.where(ended, torch.zeros_like(c1), GAMMA * c1))
     lg = net(st0, typ, slot, cell, tok)
-    return F.binary_cross_entropy_with_logits(lg, target), dict(hold=float(hold.float().mean()), target=float(target.mean()), c=float(torch.sigmoid(lg).mean()),
+    if BOOT == "data":                                            # an upper expectile over what the data did next: a target above the estimate weighs XT, one below 1 - XT
+        wt = torch.where(target > torch.sigmoid(lg.detach()), XT, 1 - XT) * use
+        loss = (F.binary_cross_entropy_with_logits(lg, target, reduction="none") * wt).sum() / wt.sum().clamp(min=1e-6)
+    else:
+        loss = F.binary_cross_entropy_with_logits(lg, target)
+    return loss, dict(dropped=getattr(draw_goals, "dropped", 0.0), hold=float(hold.float().mean()), target=float(target.mean()), c=float(torch.sigmoid(lg).mean()),
                                                                hold_c=float(torch.sigmoid(lg)[hold].mean()) if hold.any() else 0.0)
 
 
@@ -387,15 +416,15 @@ if __name__ == "__main__":
         print(json.dumps(res))
         sys.exit()
     L = prep2.load(arg("--data", "learn2").split(","), SEED)
-    PL.prepare(L, mck["stats"]); S.attach(L)
+    PL.prepare(L, mck["stats"]); S.attach(L); positions(L)
     net = Close().to(dev)
     iters, log = train(net, M, L)
     nL = L["n"]
     del L
     torch.cuda.empty_cache()
-    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL, data=arg("--data", "learn2"), ownshare=OWNSHARE, read=READ), OUT / f"{NAME}.pt")
+    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL, data=arg("--data", "learn2"), ownshare=OWNSHARE, read=READ, boot=BOOT, expectile=XT, hind=HIND), OUT / f"{NAME}.pt")
     E = P.load("eval", SEED); PL.prepare(E, mck["stats"]); S.attach(E)
-    res = dict(name=NAME, arm=ARM, goal=GOAL, read=READ, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
+    res = dict(name=NAME, arm=ARM, goal=GOAL, read=READ, boot=BOOT, expectile=XT, hind=HIND, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
                train_seconds=log[-1]["secs"] if log else None, params=sum(p.numel() for p in net.parameters()), log=log)
     res["offline"] = offline(net, M, E)
     res["seconds"] = time.time() - t00
