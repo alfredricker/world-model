@@ -215,20 +215,26 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   dark steps, health 0.95). *Evidence:* cards 202, 203.
 - **A contrastive closeness says what the recorded play went on to do,
   not what can be reached, and cannot rank two moves.** Its preferred
-  move brought a seen token nearer on 46% of steps (chance 46%) with the
-  memory read as a map, summed or cleared; the same network told the
-  answer scored 99.6% in view and 97.9% from memory (55% with memory
-  cleared). Two moves from one state differ in what follows by less than
-  a step of discount. Gate a learned distance on the choice it must
-  make, with a labelled fit of the same inputs beside it: that is what
-  separated the read (sound) from the objective (not). A closeness
-  learned by propagation (1 when the goal is observed next, else a
-  discounted best of the next state) does order states by distance
-  (rank correlation 0.41 against 0.11) but hardly separates the moves
-  of one state (47%; 57% with informative goals and twice the time):
-  one outcome per recorded step teaches a value little about what an
-  action does. Learn the action's one-step effect on tokens densely and
-  apart, before any value is built on it. *Evidence:* cards 202.1, 202.2.
+  move brought a seen token nearer on 46% of steps (chance 46%); the
+  same network told the answer scored 99.6% in view and 97.9% from
+  memory. Gate a learned distance on the choice it must make, with a
+  labelled fit of the same inputs beside it: that separated the read
+  (sound) from the objective (not). A closeness by propagation (1 when
+  the goal is observed next, else a discounted best of the next state)
+  orders states by distance but, read from an action's name, hardly
+  separates the moves of one state (47 to 57%): one outcome per
+  recorded step teaches little about what an action does. Learn the
+  action's one-step effect on tokens densely and apart, then score an
+  action by the closeness of the state the model imagines for it: 96 to
+  98% in view on three seeds, 84% of seen tokens reached live, memory
+  used (77% out of view, 39% with it cleared). Match the goal against
+  the map before the read; joined after it the same fit is near chance
+  (66%). It repeats any action the model wrongly imagines to work. Read
+  an imagined state only where the model had a target. A maximum over
+  imagined actions the recordings never took rates them unchecked: a
+  failed try or a sleep outranks every move on 26 to 57% of steps past
+  6 cells (moves only 88% live, every action 77%). *Evidence:* cards
+  202.1, 202.2, 209, 209.1, 209.2.
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 

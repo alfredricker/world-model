@@ -6,6 +6,7 @@ the action chosen by the closeness of each action's imagined next state.
          c1 | random | script   card 202.1's baselines and bound, unchanged
   --mode any | oov | pair       card 202.1's (criteria 1, 3, 2); --clear: the bank is emptied at every step
   --kinds tree,water            the kinds the evaluator picks targets from (default card 202.1's four)
+  --moves                       a diagnosis: the choice is among the four moves only (tag the output with --tag _moves)
 Each trial also counts the moves the model said would shift the agent and that did not (the watched item of card 209).
 
   MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 600 python tools/card209/trial.py --seed 0 --ckpt cl_td_before_s0
@@ -31,6 +32,8 @@ from trial import CLEAR, D4, LV, MODE, NW, PASSES, R, TAU, TMAX, VAL, WHO  # noq
 
 S, PL, P, NA, OFF, dev, arg = C.S, C.PL, C.P, C.NA, C.OFF, C.dev, C.arg
 CK = arg("--ckpt", f"cl_td_before_s{C.SEED}")
+MOVES = "--moves" in sys.argv
+NEAR = (C.DX.abs() <= 1) & (C.DY.abs() <= 1)                      # the agent's cell and the eight around it
 if "--kinds" in sys.argv:                                         # the evaluator's kinds (card 209: tree,water cannot be placed by the agent)
     T1.KINDS4 = tuple(arg("--kinds", "").split(","))
 
@@ -41,16 +44,31 @@ def choose(net, M, D, idx, z, g):
     S.VIEW_ONLY = CLEAR
     St = M.encode(D, idx)
     S.VIEW_ONLY = False
-    sc, sh = [], []
+    sc, sh, sts = [], [], []
     for a in range(NA):
         st = C.imagine(M, St, torch.full_like(idx, a))
-        sc.append(torch.sigmoid(C.beside_score(net, st, z))); sh.append(st["shift"])
+        sc.append(torch.sigmoid(C.beside_score(net, st, z))); sh.append(st["shift"]); sts.append(st)
     sc, sh = torch.stack(sc, 1), torch.stack(sh, 1)
+    if MOVES:                                                     # a diagnosis, not the card's agent: only the four moves may be chosen
+        sc[:, [0] + list(range(5, NA))] = -1
     if TAU <= 0:
         a = (sc + 1e-6 * torch.rand(sc.shape, device=dev, generator=g)).argmax(1)
     else:
         a = torch.multinomial(torch.softmax(torch.log(sc.clamp(min=1e-9)) / TAU, 1), 1, generator=g)[:, 0]
-    return a, sh[torch.arange(len(a), device=dev), a]
+    ar = torch.arange(len(a), device=dev)                         # what the chosen action's imagined state shows that doing nothing does not
+    code, known, body = (torch.stack([st[k] for st in sts], 1) for k in ("code", "known", "body"))
+    dm = (code[ar, a] != code[:, 0]) & known[ar, a] & known[:, 0]
+    diff = torch.stack([dm.any(1), (dm & NEAR[None]).any(1), (body[ar, a] - body[:, 0]).abs().amax((1, 2)) > 1e-6, sc[ar, a] - sc[:, 1:5].amax(1) > 0.02, (sc[ar, a] - sc[:, 0]).abs() < 1e-4], 1)
+    return a, sh[ar, a], diff
+
+
+def world_snap(env, cell=None):
+    """From the simulator, for scoring: asleep, the faced cell, its material, the items held (vitals left out)."""
+    p = env._player
+    cell = cell or (int(p.pos[0] + p.facing[0]), int(p.pos[1] + p.facing[1]))
+    ok = 0 <= cell[0] < 64 and 0 <= cell[1] < 64
+    mat = int(env._world._mat_map[cell]) if ok else -1
+    return bool(p.sleeping), cell, mat, tuple(v for k, v in sorted(p.inventory.items()) if k not in ("health", "food", "drink", "energy"))
 
 
 def run_pass(net, M, ck, ps, val, rng, c1=None):
@@ -86,7 +104,7 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
                     continue
                 c = T1.pick(Wd, i, ex[i], seen, rng)
                 if c is not None:
-                    c.update(world=int(i), t0=t, budget=3 * c["L"] + 10, moves=0, unseen_blocks=0)
+                    c.update(world=int(i), t0=t, budget=3 * c["L"] + 10, moves=0, unseen_blocks=0, acts=[0] * NA, nonmove=[0] * 5, asleep=0, acts_awake=[0] * NA, nonmove_awake=[0, 0], fell_asleep=0, nm_by_act=[[0] * 6 for _ in range(NA)])
                     tr[i], phase[i] = c, 1
                     zg[i] = D["zw"][c["zi"]].float()
         acts, said = {}, {}
@@ -96,8 +114,13 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
             D["pact"][idx] = prev[it]
             if WHO == "close":
                 torch.cuda.synchronize(); ta = time.time()
-                a, sh = choose(net, M, D, idx, zg[it], g)
+                a, sh, diff = choose(net, M, D, idx, zg[it], g)
                 torch.cuda.synchronize(); secs += time.time() - ta; nact += 1
+                for i, v, d in zip(tri, a.cpu().numpy(), diff.cpu().numpy()):
+                    if not 1 <= v <= 4:                           # a non-move was chosen: [count, its imagined map differs, differs beside the agent, body differs, closer by 0.02 than any move]
+                        tr[i]["nonmove"] = [x + y for x, y in zip(tr[i]["nonmove"], [1] + [int(q) for q in d[:4]])]
+                        if not Wd.envs[i]._player.sleeping:       # awake (scoring only), by action: [count, map differs, beside, body differs, closer than any move, scored as doing nothing]
+                            tr[i]["nm_by_act"][int(v)] = [x + y for x, y in zip(tr[i]["nm_by_act"][int(v)], [1] + [int(q) for q in d])]
                 said = {int(i): bool(v) for i, v in zip(tri, (sh != 0).any(1).cpu().numpy())}
             else:
                 ka = torch.zeros(len(tri), dtype=torch.long, device=dev) if CLEAR else None
@@ -115,9 +138,21 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
         for i, a in acts.items():
             prev[i] = a
         before = {int(i): tuple(int(v) for v in Wd.envs[i]._player.pos) for i in tri}
+        snap = {int(i): world_snap(Wd.envs[i]) for i in tri}      # scoring only: was the agent asleep, did its action change anything
         Wd.step(acts)
         for i in tri:
             c = tr[i]
+            c["acts"][acts[int(i)]] += 1
+            asleep, cell, mat, inv = snap[int(i)]
+            if asleep:
+                c["asleep"] += 1
+            else:
+                c["acts_awake"][acts[int(i)]] += 1
+                p = Wd.envs[i]._player
+                if not 1 <= acts[int(i)] <= 4:
+                    same = (not p.sleeping) and world_snap(Wd.envs[i], cell)[2:] == (mat, inv)
+                    c["nonmove_awake"][0] += 1; c["nonmove_awake"][1] += int(same)
+                    c["fell_asleep"] += int(p.sleeping)
             if 1 <= acts[int(i)] <= 4:
                 c["moves"] += 1
                 if said.get(int(i), False) and tuple(int(v) for v in Wd.envs[i]._player.pos) == before[int(i)]:
@@ -153,7 +188,7 @@ if __name__ == "__main__":
     t0 = time.time()
     torch.cuda.set_per_process_memory_fraction(float(arg("--gpu", 0.3)))
     M, mck = C.load_model()
-    net, ck = C.load_close(CK)
+    net, ck = C.load_close(CK, P.ROOT / "runs" / arg("--cdir", C.OUT.name))      # --cdir: the run folder the closeness fit is in, when it is not --out
     c1 = None
     if WHO == "c1":
         ck1 = torch.load(P.ROOT / "runs" / "202" / "pol_full_c1_s0.pt")
@@ -165,7 +200,7 @@ if __name__ == "__main__":
     for ps in range(PASSES):
         a, b, c, d = run_pass(net, M, ck, ps, VAL, rng, c1)
         T += a; none += b; secs += c; nact += d
-    res = dict(ckpt=CK, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
+    res = dict(ckpt=CK, read=C.READ, model=C.MODEL, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
                reached_by_placing=int(sum(r["end"] == "reached" and 7 <= r["last_act"] <= 10 for r in T)), kinds=list(T1.KINDS4),
                blocks=blocks(T) if WHO == "close" else None, ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
     nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"

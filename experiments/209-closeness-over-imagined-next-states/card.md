@@ -3,15 +3,15 @@ id: "209"
 title: closeness over imagined next states — an action is as close to a goal as the state the one-step model says it leads to
 rung: 7
 serves: [P12, P9, P21, P6, P2, P10, C1, C2, C4, P17]
-status: approved
-verdict:
+status: done
+verdict: fail (criteria 1 and 2 of 3, narrowly; criterion 3 passes)
 arch_version: cr5
 date: 2026-12-04
 ---
 
 # 209: closeness over imagined next states
 
-Roadmap step 3 (skills in System 1), rung 7. Drafted on the user's ruling of 2026-12-04 on [card 208.3](../208.3-one-step-effect-every-term-a-likelihood/card.md): "move forward to the closeness card (Roadmap step 3) and record the zombie-code leak as a known limit". Not approved; no fit has been run beyond a smoke test (section 4).
+Roadmap step 3 (skills in System 1), rung 7. Drafted on the user's ruling of 2026-12-04 on [card 208.3](../208.3-one-step-effect-every-term-a-likelihood/card.md): "move forward to the closeness card (Roadmap step 3) and record the zombie-code leak as a known limit". Approved by the user 2026-12-04 and run 2026-12-05.
 
 **What the series left.** A closeness learned from an action's name could not say what the action does: [card 202.2](../202.2-closeness-by-propagation/card.md)'s preferred move brought a seen token nearer on 47 to 57% of held-out steps (chance 46%), and the step it failed on was the first, whether a move puts a token two cells off beside the agent (AUROC 0.69). Card 208.3 built that step apart: a one-step model that sees 99.4% of blocked moves and answers the same question at AUROC 0.999, on three seeds. Card 202.2's decision named what comes next: the closeness as a property of states, with an action scored by the closeness of the state the model says it leads to.
 
@@ -90,6 +90,30 @@ Seed 0; 4,000 iterations a fit; recordings only.
 
 **If the offline gate fails in both arms,** the card stops.
 
+**Result of the gate: go, with arm B** (seed 0; `runs/209/cl_*_s0.json`, `trial_*_val_tree-water.json`).
+
+| Offline, held-out steps | token in view (34,936) | bank only (27,538) | rank correlation in view |
+|---|---|---|---|
+| Bar | 75% | 65% | 0.5 |
+| Upper bound, told from labels | 99.8% | 97.6% | 0.57 |
+| **Arm B, goal matched against the imagined map** | **96.4%** | **67.0%** | **0.94** |
+| Arm A, goal after the read | 65.6% | 47.1% | 0.18 |
+| The model with no closeness | 61.8% | 44.2% | |
+| Card 202.2's best | 56.9% | 43.0% | 0.41 |
+| Chance | 46.0% | 44.3% | |
+
+Arm B with the bank cleared scores 44.1% on the bank-only steps (chance), so the 67.0% comes from memory; it is 86.7% at 4 to 6 cells and 61.0% at 7 to 12. Its closeness exceeds what the distance allows on 7% of steps in view.
+
+| Live, 298 trials on 50 validation worlds, tree and water | reached | median path / shortest |
+|---|---|---|
+| The script walking there (bound) | 100% | 1.0 |
+| **Arm B, best action** | **78.9%** | **1.0** |
+| Arm B, drawn in proportion (temperature 0.03; 0.1) | 72.8%; 33.6% | 1.25; 3.5 |
+| Card 202's cloned policy, same goal | 56.4% | 2.0 |
+| Random moves | 25.5% | 3.4 |
+
+78.9% is over the bar of 60%, 53 points above random moves and 22 above the cloned policy. The agent takes the best action.
+
 ## 6. Success criteria and prediction
 
 Card 202.1's three, never yet measured. Three seeds (encoder, one-step model and closeness), the stronger arm, 50 fresh test worlds, six passes a measure, tree and water targets (data check 5). **Changed from card 202.1:** fits use the recordings alone, with no rounds of own play; that is the next card's, with the model's own-play gap.
@@ -108,8 +132,35 @@ Card 202.1's three, never yet measured. Three seeds (encoder, one-step model and
 
 ## 7. Result
 
-*(Not run.)*
+Arm B, three seeds, 50 test worlds, six passes, tree and water targets, the best action at each step (`results.json`; `runs/209/trial_cl_td_before_s{0,1,2}_*.json`).
+
+| Criterion | Bar | Seed 0 | Seed 1 | Seed 2 | Mean | Verdict |
+|---|---|---|---|---|---|---|
+| 1. A seen token is reached (300 trials a seed) | mean 85%, each 75% | 81.7% | 81.7% | 87.7% | **83.7%** | **fail**, by 1.3 points |
+| &nbsp;&nbsp;&nbsp;median path over shortest | at most 1.5 | 1.0 | 1.0 | 1.0 | 1.0 | pass |
+| 2. The named kind is reached first (275 trials) | 80% | 76.4% | 74.2% | 80.0% | **76.9%** | **fail**, by 3.1 points |
+| 3. Kind out of view, reached (292 trials) | 70% | 76.7% | 72.9% | 81.5% | **77.0%** | **pass** |
+| &nbsp;&nbsp;&nbsp;drop with the bank cleared | 20 points | 39.7 | 27.7 | 47.3 | 38.2 | **pass** |
+
+**Verdict: fail on criteria 1 and 2, both narrowly; criterion 3 passes on every seed.**
+
+What the numbers say:
+
+- **The closeness points the way.** Offline, on the three seeds, the preferred move brings a token in view nearer on 96.4, 97.5 and 96.8% of held-out steps (card 202.2's best: 56.9%; the model alone: 61.8%), and its rank correlation with the distance is 0.94 to 0.95. Live, a reached target is reached by the shortest path (median ratio 1.0; the cloned policy 2.0).
+- **Memory is used, for the first time in this series.** With the target's kind out of view 77.0% of targets are reached, and 38.8% with the bank cleared at every step. Offline from the bank alone: 67.0, 63.6 and 65.0% (chance 44%); on seed 0 that is 87% at 4 to 6 cells and 61% at 7 to 12.
+- **Criterion 2 misses on unfinished trials, not on wrong goals.** The other kind is reached first in 5.1, 5.1 and 6.5% of trials; 14% time out.
+- **The misses are stalls on an action that does nothing** (seeds 1 and 2; the count was added after seed 0's trials). In 82 to 90% of timed-out trials the agent moves on fewer than a quarter of its steps. It repeats `place table` (44 to 54% of the steps of timed-out trials, about 20 times a trial) or `sleep` (7 to 27%). A table costs wood, so most of those tries cannot have worked; when nothing changes, the same choice is made again. Trials of 3 to 5 steps are reached at 97 to 99%, of 6 to 9 steps at 68 to 84%, of 10 to 20 steps at 0 to 15%.
+- **The one-step model imagines an effect for those actions that does not happen.** On validation worlds (seed 1), over 1,881 non-moves chosen in timed-out trials, the imagined state differs from the one imagined for doing nothing on the map in 81% (beside the agent in 63%) and in the body tokens in 82%. Card 208.3 had found the same offline and left it undiagnosed: a table placed on grass is predicted to work on about half of the 35 failed tries in the held-out recordings. Failed tries are that rare in recorded play.
+- **Measured after this write-up, 2026-12-05** ([card 209.1](../209.1-own-play-in-training/card.md), data check; validation worlds, seeds 0 and 1). The stalls are of two kinds. In 23 of 57 and 33 of 63 timed-out trials the agent is asleep for over half the steps: it chose a `sleep` that worked. In 31 and 28 it is awake and repeats a try that fails: 91% of its awake non-moves change nothing, which confirms the inference above for `place table` and corrects it for `sleep`.
+- **Found in [card 209.1](../209.1-own-play-in-training/card.md), 2026-12-05.** The false effect behind the awake stall is mostly not a table imagined at the faced cell. The one-step model's loss covers the 62 positions of the next view only; this card's agent reads the imagined code at all 625 map positions, the agent's own cell among them, where the model has no target. After a failed `place table` with wood enough, the model changes the code of the own cell on 95.8% of steps and of the faced cell on 4.4%. The reading of the imagined state is the defect, and the next card's change.
+- **Corrected in [card 209.2](../209.2-imagined-state-by-the-banks-rule/card.md), 2026-12-06.** "Moves blocked where the model said free" counted moves chosen while the agent was asleep, which the simulator ignores: on the validation trials 227 of 257 such moves (seed 0) and 213 of 213 (seed 1) fall in trials with sleep. In trials with no sleep they are 30 of 1,129 moves and 0 of 972. Unseen obstacles were a smaller cause than the 7 to 14% above says, and sleep a larger one.
+- **The watched item is a lesser cause.** Over all trials 7 to 14% of moves were blocked where the model said free; in reached trials at most 1.0%; in timed-out trials 48 to 58%, but those trials hold few moves. With the choice limited to the four moves as a diagnosis (validation worlds, seed 0; not the card's agent) 85.2% are reached against 78.9%, and 4% of moves in its timed-out trials are unseen blocks: what is left there is wandering on long paths.
+- **Reported:** with card 202.1's four kinds (seed 0) 80.9% of 299 are reached, 104 of the 242 by placing a table or stone. Acting takes 66 ms for a batch of up to 50 worlds (17 imagined states each). Fits took 751 to 868 seconds.
+
+**Against the prediction.** In view 96 to 98% (predicted 90 to 97%). The bank-only bar and criterion 3, named the likeliest misses, both passed. Live 83.7% (predicted 60 to 85%). The predicted cause of failures, a blocker the model did not see, is the lesser one; the larger is a non-move the model wrongly imagines to work.
 
 ## 8. Decision
 
-*(Pending.)*
+**Revise.** By the rule set in section 6, a keep needs all three criteria, and criteria 1 and 2 miss by 1.3 and 3.1 points. The closeness over imagined next states, with the goal matched against the imagined map (arm B), is kept as built: it passes both gates, uses memory, and its misses trace to the one-step model, not to the closeness.
+
+**The part to repair is the one-step model on the agent's own play:** it imagines effects for actions that fail (a table placed with no wood, a sleep) and misses one blocked move in six. Both are gaps between recorded play and the agent's own, and the repair is the one the user named on 2026-12-04: the agent's own transitions in the model's training. The next card is that one change, with the closeness refitted on the new model and these trials rerun unchanged against the bars above. ARCHITECTURE is not changed by this card; cr5 stands.

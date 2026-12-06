@@ -1,0 +1,303 @@
+{
+ "card": "209.2",
+ "date": "2026-12-06",
+ "stopped_at": "feasibility gate, live part (offline bars pass in both arms)",
+ "seed": 0,
+ "change": "the imagined map takes the one-step model's code at the 62 positions of the next view and the bank's code elsewhere (--mapread view); the closeness refitted on such states",
+ "arms": {
+  "R": "closeness over card 208.3's model (runs/209.2/cl_td_before_r_s0)",
+  "RO": "closeness over card 209.1's own-play model, 13,000 iterations (runs/209.2/cl_td_before_ro_s0)"
+ },
+ "fits": {
+  "iters": 4000,
+  "seconds": {
+   "R": 892,
+   "RO": 897
+  },
+  "peak_ram_gb": 13.2,
+  "peak_gpu_gb": 6.6
+ },
+ "gate_offline": {
+  "bars": {
+   "in_view_min": 0.75,
+   "bank_only_min": 0.65,
+   "rank_corr_in_view_min": 0.5
+  },
+  "card_209_fit": {
+   "in_view": 0.964,
+   "bank_only": 0.67,
+   "bank_only_7_12": 0.61,
+   "rank_corr_in_view": 0.937,
+   "rank_corr_bank_only": 0.466,
+   "over_estimate_bank_only": 0.54,
+   "mean_closeness_bank_only": {
+    "8": 0.637,
+    "12": 0.626
+   }
+  },
+  "R": {
+   "in_view": 0.971,
+   "bank_only": 0.725,
+   "bank_only_ci": [
+    0.709,
+    0.74
+   ],
+   "bank_only_4_6": 0.904,
+   "bank_only_7_12": 0.67,
+   "in_view_7_12": 0.964,
+   "rank_corr_in_view": 0.938,
+   "rank_corr_bank_only": 0.565,
+   "over_estimate_bank_only": 0.626,
+   "bank_cleared": {
+    "in_view": 0.933,
+    "bank_only": 0.456
+   },
+   "mean_closeness_bank_only": {
+    "4": 0.771,
+    "6": 0.691,
+    "8": 0.645,
+    "12": 0.619
+   }
+  },
+  "RO": {
+   "in_view": 0.96,
+   "bank_only": 0.685,
+   "bank_only_ci": [
+    0.671,
+    0.702
+   ],
+   "bank_only_4_6": 0.848,
+   "bank_only_7_12": 0.635,
+   "in_view_7_12": 0.876,
+   "rank_corr_in_view": 0.946,
+   "rank_corr_bank_only": 0.492,
+   "over_estimate_bank_only": 0.553,
+   "bank_cleared": {
+    "in_view": 0.942,
+    "bank_only": 0.408
+   },
+   "mean_closeness_bank_only": {
+    "4": 0.768,
+    "6": 0.681,
+    "8": 0.631,
+    "12": 0.606
+   }
+  },
+  "pass": {
+   "R": true,
+   "RO": true
+  }
+ },
+ "gate_live": {
+  "trials": 298,
+  "worlds": 50,
+  "kinds": [
+   "tree",
+   "water"
+  ],
+  "bars": {
+   "reached_min": 0.83,
+   "stalled_max": 27
+  },
+  "card_209_agent": {
+   "reached": 0.789,
+   "timeout": 57,
+   "stalled_asleep": 23,
+   "stalled_awake": 31,
+   "trials_fell_asleep": 41,
+   "by_path": {
+    "3-5": 0.967,
+    "6-9": 0.598,
+    "10-20": 0.143
+   }
+  },
+  "new_reading_card_209_closeness": {
+   "reached": 0.812,
+   "timeout": 48,
+   "stalled_asleep": 26,
+   "stalled_awake": 19,
+   "trials_fell_asleep": 45,
+   "by_path": {
+    "3-5": 0.972,
+    "6-9": 0.649,
+    "10-20": 0.19
+   },
+   "own_play_model": {
+    "reached": 0.805,
+    "timeout": 49
+   }
+  },
+  "R": {
+   "reached": 0.768,
+   "ci95": [
+    0.72,
+    0.816
+   ],
+   "died": 11,
+   "timeout": 58,
+   "stalled_asleep": 31,
+   "stalled_awake": 27,
+   "trials_fell_asleep": 74,
+   "of_them_reached": 17,
+   "kind_out_of_view": 0.579,
+   "target_in_view": 0.935,
+   "by_path": {
+    "3-5": 0.944,
+    "6-9": 0.577,
+    "10-20": 0.143
+   },
+   "awake_steps_in_timed_out_trials": {
+    "do": 360,
+    "sleep": 200,
+    "place_furnace": 124,
+    "make_iron_pickaxe": 65,
+    "make_stone_sword": 54,
+    "place_table": 52
+   },
+   "unseen_blocked_moves": {
+    "all": [
+     349,
+     1516
+    ],
+    "in_trials_with_no_sleep": [
+     1,
+     960
+    ]
+   },
+   "against_unrefitted_same_trials": {
+    "lost": 24,
+    "gained": 11
+   }
+  },
+  "RO": {
+   "reached": 0.802,
+   "ci95": [
+    0.757,
+    0.847
+   ],
+   "died": 7,
+   "timeout": 52,
+   "stalled_asleep": 27,
+   "stalled_awake": 22,
+   "trials_fell_asleep": 45,
+   "of_them_reached": 0,
+   "kind_out_of_view": 0.628,
+   "target_in_view": 0.96,
+   "by_path": {
+    "3-5": 0.956,
+    "6-9": 0.649,
+    "10-20": 0.19
+   },
+   "awake_steps_in_timed_out_trials": {
+    "do": 264,
+    "place_table": 190,
+    "make_stone_sword": 134,
+    "make_wood_sword": 58,
+    "noop": 55,
+    "sleep": 49
+   },
+   "unseen_blocked_moves": {
+    "all": [
+     92,
+     1395
+    ],
+    "in_trials_with_no_sleep": [
+     22,
+     1166
+    ]
+   },
+   "against_unrefitted_same_trials": {
+    "lost": 11,
+    "gained": 8
+   }
+  },
+  "pass": {
+   "R": false,
+   "RO": false
+  }
+ },
+ "diagnosis_after_the_miss": {
+  "moves_only_live": {
+   "note": "the four moves only; a diagnosis, not the card's agent",
+   "card_209_closeness": {
+    "reached": 0.852,
+    "timeout": 40
+   },
+   "R": {
+    "reached": 0.876,
+    "timeout": 35,
+    "by_path": {
+     "3-5": 0.989,
+     "6-9": 0.773,
+     "10-20": 0.381
+    },
+    "kind_out_of_view": 0.786
+   },
+   "RO": {
+    "reached": 0.866,
+    "timeout": 38,
+    "by_path": {
+     "3-5": 0.967,
+     "6-9": 0.804,
+     "10-20": 0.286
+    },
+    "kind_out_of_view": 0.766
+   }
+  },
+  "non_move_rated_above_every_move": {
+   "data": "held-out recordings, awake, day, tree and water goals, 12,000 steps a kind",
+   "card_209_fit_new_reading": {
+    "in_view_4_6": 0.059,
+    "bank_4_6": 0.11,
+    "bank_7_9": 0.256,
+    "bank_10_12": 0.562
+   },
+   "R": {
+    "in_view_4_6": 0.159,
+    "bank_4_6": 0.164,
+    "bank_7_9": 0.342,
+    "bank_10_12": 0.568
+   },
+   "RO": {
+    "in_view_4_6": 0.063,
+    "bank_4_6": 0.086,
+    "bank_7_9": 0.261,
+    "bank_10_12": 0.567
+   },
+   "median_best_move_minus_noop_bank_10_12": {
+    "card_209_fit": 0.0105,
+    "R": 0.0149,
+    "RO": 0.0134
+   },
+   "median_best_move_minus_best_non_move_bank_10_12": {
+    "card_209_fit": -0.0021,
+    "R": -0.003,
+    "RO": -0.0022
+   },
+   "best_move_lowers_path_bank": {
+    "7_9": 0.771,
+    "10_12": 0.503,
+    "13_24": 0.367,
+    "arm": "R"
+   }
+  },
+  "unseen_blocked_moves_are_moves_while_asleep": {
+   "card_209_agent_seed0": {
+    "all": 257,
+    "in_trials_with_sleep": 227,
+    "no_sleep": [
+     30,
+     1129
+    ]
+   },
+   "card_209_agent_seed1": {
+    "all": 213,
+    "in_trials_with_sleep": 213
+   }
+  }
+ },
+ "criteria": "not run",
+ "verdict": "gate no-go",
+ "decision": "revise",
+ "next": "the agent's own play in the closeness's training data, under this card's reading; own play collected by arm R's agent"
+}

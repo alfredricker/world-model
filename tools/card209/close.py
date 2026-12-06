@@ -15,7 +15,7 @@ token at an offset from the agent, or a body token in its slot) and gives a clos
 Acting and scoring: the action whose imagined next state is closest to the goal.
 
   MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 1500 python tools/card209/close.py --seed 0 --arm td --goal before
-      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x]
+      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x] [--model <run/fit>] [--data learn2,own1s0 --ownshare 0.25] [--mapread view]
       -> runs/209/cl_<arm>_<goal>[_tag]_s<seed>.{pt,json}     (card 202.1's offline measure on held-out recordings)
   ... --datacheck      no fit: is a goal's holding in the next state read from the imagined state?
 """
@@ -46,6 +46,8 @@ from step import G201, K, NA, OFF, P, PL, W, X, arg, dev, mapi, prep2  # noqa: E
 ARM, GOAL, SEED, TAG = arg("--arm", "td"), arg("--goal", "before"), S.SEED, S.TAG
 ITERS, SECS, B, GAMMA = int(arg("--iters", 6000)), float(arg("--secs", 1300)), int(arg("--bs", 256)), float(arg("--gamma", 0.9))
 MODEL = arg("--model", f"208.3/t_tok_plain_code_mask_bal_plik_s{SEED}")
+READ = arg("--mapread", "all")                                       # card 209.2: "view" = the imagined view is written over the bank, which keeps every other position (card 209: "all")
+OWNSHARE = float(arg("--ownshare", 0))                            # card 209.1: this share of each batch is drawn from the agent's own play (sets with src >= 30)
 OUT = S.OUT
 NAME = f"cl_{ARM}_{GOAL}{TAG}_s{SEED}"
 TH, THB, SIDE, EMA, P_NEXT, P_FUT, CANDS = S.TH, S.THB, S.SIDE, 0.02, 0.2, 0.5, 4
@@ -75,7 +77,12 @@ def imagine(M, St, act):
     ok = (x.abs() <= W) & (y.abs() <= W)
     src = (x.clamp(-W, W) + W) * SIDE + y.clamp(-W, W) + W
     known = (St["m0"].gather(1, src) & ok) | VIEW[None]
-    return dict(code=code.gather(1, src), known=known, body=bo, face=torch.round(pose[:, 2:]).clamp(-1, 1), shift=sh)
+    code = code.gather(1, src)
+    if READ == "view":                                            # the model has a target at the next view's positions only: elsewhere the bank's token stays
+        if "cur" not in St:
+            St["cur"] = (St["z0"] @ CW.T).argmax(-1)
+        code = torch.where(VIEW[None], code, St["cur"].gather(1, src))
+    return dict(code=code, known=known, body=bo, face=torch.round(pose[:, 2:]).clamp(-1, 1), shift=sh)
 
 
 def holds_imagined(st, typ, slot, cell, tok):
@@ -226,11 +233,15 @@ def train(net, M, D):
     g = torch.Generator(device=dev).manual_seed(SEED)
     valid = torch.nonzero(D["nxt"] & ~D["dark"] if ARM == "sup" else D["nxt"])[:, 0]
     bs = B // 4 if ARM == "sup" else B
+    own = valid[torch.as_tensor(D["src"] >= 30, device=dev)[valid]] if OWNSHARE > 0 else None
     t0, it, log = time.time(), 0, []
     while it < ITERS and time.time() - t0 < SECS:
         for pg in opt.param_groups:
             pg["lr"] = 5e-4 * min(1, (it + 1) / 100) * (0.5 * (1 + math.cos(math.pi * it / ITERS)) * 0.95 + 0.05)
         t = valid[torch.randint(0, len(valid), (bs,), device=dev, generator=g)]
+        if own is not None:
+            k = int(bs * OWNSHARE)
+            t = torch.cat([own[torch.randint(0, len(own), (k,), device=dev, generator=g)], t[k:]])
         loss, parts = sup_loss(net, M, D, t, g) if ARM == "sup" else td_loss(net, tnet, M, D, t, g)
         if loss is None:
             continue
@@ -349,9 +360,11 @@ def load_model():
 
 
 def load_close(name, out=None):
-    global GOAL, GAMMA
+    global GOAL, GAMMA, READ
     ck = torch.load((out or OUT) / f"{name}.pt")
     GOAL, GAMMA = ck["goal"], ck["gamma"]
+    if "--mapread" not in sys.argv:                                  # a fit is read as it was fitted, unless the call says otherwise (a check)
+        READ = ck.get("read", "all")
     net = Close().to(dev)
     net.load_state_dict(ck["net"])
     return net.eval(), ck
@@ -380,9 +393,9 @@ if __name__ == "__main__":
     nL = L["n"]
     del L
     torch.cuda.empty_cache()
-    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL), OUT / f"{NAME}.pt")
+    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL, data=arg("--data", "learn2"), ownshare=OWNSHARE, read=READ), OUT / f"{NAME}.pt")
     E = P.load("eval", SEED); PL.prepare(E, mck["stats"]); S.attach(E)
-    res = dict(name=NAME, arm=ARM, goal=GOAL, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
+    res = dict(name=NAME, arm=ARM, goal=GOAL, read=READ, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
                train_seconds=log[-1]["secs"] if log else None, params=sum(p.numel() for p in net.parameters()), log=log)
     res["offline"] = offline(net, M, E)
     res["seconds"] = time.time() - t00

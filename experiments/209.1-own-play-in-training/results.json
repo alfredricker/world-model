@@ -1,0 +1,312 @@
+{
+ "card": "209.1",
+ "date": "2026-12-05",
+ "stopped_at": "feasibility gate, offline part (missed at 13,000 and at 26,000 iterations)",
+ "seed": 0,
+ "model": {
+  "name": "runs/209.1/t_tok_plain_code_mask_bal_plik_own_s0",
+  "data": "learn2,own1s0",
+  "train_steps": 502199,
+  "iters": 13000,
+  "seconds": 385,
+  "peak_ram_gb": 12.6,
+  "peak_gpu_gb": 6.9
+ },
+ "own_play": {
+  "worlds": 240,
+  "held_out_worlds": 40,
+  "steps": 40195,
+  "agent_steps": 20621,
+  "agent_day_steps": 14900,
+  "seconds": 204,
+  "goals_drawn": 1951,
+  "goal_reached_share": 0.72
+ },
+ "gate_offline": {
+  "bars": {
+   "failed_tries_effect_imagined_max": 0.15,
+   "failed_place_table_max": 0.1,
+   "failed_sleeps_max": 0.15,
+   "tries_that_worked_min": 0.7
+  },
+  "card_208_3_model_held_out": {
+   "failed_tries": [
+    0.675,
+    1211
+   ],
+   "failed_place_table": [
+    0.964,
+    582
+   ],
+   "failed_sleeps": [
+    0.993,
+    144
+   ],
+   "tries_that_worked": [
+    0.769,
+    91
+   ],
+   "blocked_moves_seen": [
+    0.838,
+    37
+   ],
+   "free_moves_right": [
+    1.0,
+    571
+   ]
+  },
+  "new_model_held_out": {
+   "failed_tries": [
+    0.212,
+    1211
+   ],
+   "failed_place_table": [
+    0.261,
+    582
+   ],
+   "failed_do": [
+    0.271,
+    280
+   ],
+   "failed_place_other": [
+    0.075,
+    265
+   ],
+   "failed_make": [
+    0.107,
+    84
+   ],
+   "failed_sleeps": [
+    0.368,
+    144
+   ],
+   "tries_that_worked": [
+    0.725,
+    91
+   ],
+   "sleep_that_works": [
+    0.912,
+    34
+   ],
+   "blocked_moves_seen": [
+    1.0,
+    37
+   ],
+   "free_moves_right": [
+    1.0,
+    571
+   ]
+  },
+  "new_model_training_own_play": {
+   "failed_tries": [
+    0.12,
+    4908
+   ],
+   "failed_place_table": [
+    0.152,
+    1824
+   ],
+   "failed_sleeps": [
+    0.315,
+    949
+   ],
+   "tries_that_worked": [
+    0.819,
+    386
+   ]
+  },
+  "where_false_effects_remain_held_out": {
+   "place_table_table_faced": [
+    0.436,
+    181
+   ],
+   "place_table_grass_faced": [
+    0.278,
+    79
+   ],
+   "place_table_no_wood": [
+    0.029,
+    68
+   ],
+   "do_at_stone": [
+    0.625,
+    96
+   ],
+   "do_at_stone_card_208_3_model": [
+    0.99,
+    96
+   ]
+  },
+  "recordings_held_out": {
+   "blocked_moves": [
+    0.9989,
+    0.95
+   ],
+   "changed_targets_state_decides": [
+    0.9673,
+    0.8
+   ],
+   "false_change": [
+    0.0423,
+    0.05
+   ],
+   "arrival_auroc": [
+    1.0,
+    0.985
+   ],
+   "note": "[value, bar]",
+   "body_token_exact_on_changed_counts": {
+    "new": 0.78,
+    "card_208_3_model": 0.973,
+    "place_new": 0.492,
+    "place_card_208_3_model": 0.95,
+    "note": "no bar in this card; card 208.3's bar 0.75"
+   }
+  },
+  "passed": false,
+  "missed": [
+   "failed tries",
+   "failed place table",
+   "failed sleeps"
+  ]
+ },
+ "gate_live": "not run",
+ "criteria": "not run",
+ "verdict": "gate no-go",
+ "decision": "revise",
+ "amendment": {
+  "by": "the user, 2026-12-05",
+  "change": "model fitted for 26,000 iterations, same data and bars",
+  "model": {
+   "name": "runs/209.1/t_tok_plain_code_mask_bal_plik_own26_s0",
+   "iters": 26000,
+   "seconds": 759
+  },
+  "held_out": {
+   "failed_tries": [
+    0.229,
+    1211
+   ],
+   "failed_place_table": [
+    0.332,
+    582
+   ],
+   "failed_do": [
+    0.186,
+    280
+   ],
+   "failed_place_other": [
+    0.109,
+    265
+   ],
+   "failed_make": [
+    0.036,
+    84
+   ],
+   "failed_sleeps": [
+    0.34,
+    144
+   ],
+   "tries_that_worked": [
+    0.714,
+    91
+   ],
+   "blocked_moves_seen": [
+    1.0,
+    37
+   ]
+  },
+  "training_own_play": {
+   "failed_tries": [
+    0.132,
+    4908
+   ],
+   "failed_place_table": [
+    0.167,
+    1824
+   ],
+   "failed_sleeps": [
+    0.352,
+    949
+   ],
+   "tries_that_worked": [
+    0.834,
+    386
+   ]
+  },
+  "recordings_held_out": {
+   "blocked_moves": 0.9978,
+   "changed_targets_state_decides": 0.9708,
+   "false_change": 0.0534,
+   "arrival_auroc": 0.9998,
+   "body_token_exact_on_changed_counts": 0.784
+  },
+  "passed": false
+ },
+ "diagnosis_after_the_miss": {
+  "note": "no fit; the model's loss covers the 62 positions of the next view only, card 209's agent reads all 625; not the gate's measures",
+  "failed_place_table_wood_2_or_more": {
+   "n": 428,
+   "card_208_3_model": {
+    "own_cell": 0.958,
+    "faced_cell": 0.044
+   },
+   "own_play_13000": {
+    "own_cell": 0.285,
+    "faced_cell": 0.0
+   },
+   "own_play_26000": {
+    "own_cell": 0.306,
+    "faced_cell": 0.005
+   }
+  },
+  "failed_place_table_wood_1": {
+   "n": 86,
+   "faced_cell": {
+    "card_208_3_model": 0.453,
+    "own_play_13000": 0.105,
+    "own_play_26000": 0.465
+   }
+  },
+  "place_table_that_worked": {
+   "n": 38,
+   "card_208_3_model": {
+    "own_cell": 0.816,
+    "faced_cell": 0.895
+   },
+   "own_play_13000": {
+    "own_cell": 0.789,
+    "faced_cell": 0.868
+   }
+  },
+  "failed_do_at_stone": {
+   "n": 96,
+   "card_208_3_model": 0.99,
+   "own_play_13000": 0.625,
+   "own_play_26000": 0.427
+  },
+  "in_view_positions_only": {
+   "card_208_3_model": {
+    "failed_tries": 0.216,
+    "failed_place_table": 0.175,
+    "failed_do": 0.382,
+    "failed_sleeps": 0.986,
+    "tries_that_worked": 0.703
+   },
+   "own_play_13000": {
+    "failed_tries": 0.093,
+    "failed_place_table": 0.033,
+    "failed_do": 0.268,
+    "failed_sleeps": 0.174,
+    "tries_that_worked": 0.67
+   },
+   "own_play_26000": {
+    "failed_tries": 0.095,
+    "failed_place_table": 0.086,
+    "failed_do": 0.182,
+    "failed_sleeps": 0.285,
+    "tries_that_worked": 0.67
+   }
+  }
+ }
+}
