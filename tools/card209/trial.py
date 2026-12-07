@@ -38,6 +38,7 @@ S, PL, P, NA, OFF, dev, arg = C.S, C.PL, C.P, C.NA, C.OFF, C.dev, C.arg
 CK = arg("--ckpt", f"cl_td_before_s{C.SEED}")
 MOVES = "--moves" in sys.argv
 ORACLE = "--oracle" in sys.argv
+SINCE, BX = "--since" in sys.argv, int(C.arg("--bx", 3))        # card 210.3: forget what was seen before the trial; the step budget is BX x the shortest path + 10
 ORC = dict(checked=0, code_same=0.0, known_same=0.0, body_same=0.0)   # the oracle's state for the action taken against the bank's state a step later
 NEAR = (C.DX.abs() <= 1) & (C.DY.abs() <= 1)                      # the agent's cell and the eight around it
 if "--kinds" in sys.argv:                                         # the evaluator's kinds (card 209: tree,water cannot be placed by the agent)
@@ -83,8 +84,12 @@ def real_next(Wd, tri, St):
 def choose(net, M, D, idx, z, g, Wd=None, tri=None):
     """-> the action for each world, and the shift the model imagines for it."""
     S.VIEW_ONLY = CLEAR
+    if SINCE:                                                     # card 210.3: what was seen before the trial began is forgotten; the map builds from the trial's first step
+        S.SINCE = torch.as_tensor([Wd.since[int(i)] for i in tri], device=dev)
     St = M.encode(D, idx)
-    S.VIEW_ONLY = False
+    S.VIEW_ONLY, S.SINCE = False, None
+    if C.PRIOR == "reader":                                       # card 211: where standing may show the goal's token, read once from the memory as it is
+        St["rfield"] = C.reader_field(St, z)
     if ORACLE:
         cur, bodyq = (St["z0"] @ C.CW.T).argmax(-1), C.CB[torch.cdist(St["zbs"].reshape(-1, 64), C.CB).argmin(-1)].view(len(idx), 18, 64)
         for k, i in enumerate(tri):                               # a check of the oracle: what it said the action taken leads to, against the bank now
@@ -130,6 +135,7 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
     D = Wd.D
     D["pact"] = torch.full((D["n"],), NA, dtype=torch.long, device=dev)
     Wd.oracle_last = {}
+    Wd.since = {}
     R.EPS = 0.0
     ex = [R.Explorer(e, np.random.default_rng(int(sd) * 10 + ps)) for e, sd in zip(Wd.envs, seeds)]
     T0 = rng.integers(20, 141, NW)
@@ -158,7 +164,8 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
                     continue
                 c = T1.pick(Wd, i, ex[i], seen, rng)
                 if c is not None:
-                    c.update(world=int(i), t0=t, budget=3 * c["L"] + 10, moves=0, unseen_blocks=0, acts=[0] * NA, nonmove=[0] * 5, asleep=0, acts_awake=[0] * NA, nonmove_awake=[0, 0], fell_asleep=0, nm_by_act=[[0] * 6 for _ in range(NA)])
+                    Wd.since[int(i)] = int(i) * Wd.tmax + Wd.t
+                    c.update(world=int(i), t0=t, budget=min(BX * c["L"] + 10, TMAX - t - 1), budget3=3 * c["L"] + 10, moves=0, unseen_blocks=0, acts=[0] * NA, nonmove=[0] * 5, asleep=0, acts_awake=[0] * NA, nonmove_awake=[0, 0], fell_asleep=0, nm_by_act=[[0] * 6 for _ in range(NA)])
                     tr[i], phase[i] = c, 1
                     zg[i] = D["zw"][c["zi"]].float()
         acts, said = {}, {}
@@ -254,9 +261,9 @@ if __name__ == "__main__":
     for ps in range(PASSES):
         a, b, c, d = run_pass(net, M, ck, ps, VAL, rng, c1)
         T += a; none += b; secs += c; nact += d
-    res = dict(ckpt=CK, read=C.READ, model=C.MODEL, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
+    res = dict(ckpt=CK, read=C.READ, model=C.MODEL, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, since=SINCE, bx=BX, prior=C.PRIOR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
                reached_by_placing=int(sum(r["end"] == "reached" and 7 <= r["last_act"] <= 10 for r in T)), kinds=list(T1.KINDS4),
                blocks=blocks(T) if WHO == "close" else None, oracle=({k: (v / max(ORC["checked"], 1) if k != "checked" else v) for k, v in ORC.items()} if ORACLE else None), ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
-    nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
+    nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}{'_since' if SINCE else ''}{f'_bx{BX}' if BX != 3 else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
     json.dump(res, open(C.OUT / f"{nm}.json", "w"), indent=1)
     print(nm, json.dumps({k: v for k, v in res.items() if k != "rows"}))

@@ -1,0 +1,172 @@
+{
+ "card": "210.2",
+ "date": "2026-12-06",
+ "change": "the map's passability readout (card 210.1's small net over a token's code) is refitted to what a move onto the token does: arm M, the one-step model's answer for all four moves on recorded daytime states; arm E, the recorded outcome of the move taken; an unknown position counts as the average answer (tools/card210_2/passfit.py)",
+ "data_check_seed0": {
+  "queries": 80000,
+  "by_code_rule_agrees_with_model": 0.969,
+  "taken_moves": 12735,
+  "model_right_on_taken": 0.9997,
+  "by_code_right_on_taken": 0.9998,
+  "model_says_step_succeeds": {
+   "grass": 1.0,
+   "sand": 0.999,
+   "path": 0.995,
+   "water": 0.009,
+   "tree": 0.017,
+   "stone": 0.253,
+   "table": 0.004,
+   "lava": 0.0
+  }
+ },
+ "gate_seed0_validation_298": {
+  "card_210.1": {
+   "reached": 0.973,
+   "timeout": 7,
+   "nonmove_choices": 226,
+   "fell_asleep": 9
+  },
+  "arm_M": {
+   "reached": 0.997,
+   "timeout": 1,
+   "nonmove_choices": 25,
+   "fell_asleep": 4,
+   "gained_lost": [
+    7,
+    0
+   ],
+   "offline_in_view": 0.943,
+   "offline_bank_only": 0.855,
+   "codes_seen": [
+    111,
+    128
+   ]
+  },
+  "arm_E": {
+   "reached": 0.993,
+   "timeout": 2,
+   "nonmove_choices": 60,
+   "fell_asleep": 5,
+   "gained_lost": [
+    6,
+    0
+   ],
+   "offline_in_view": 0.938,
+   "offline_bank_only": 0.854,
+   "codes_seen": [
+    41,
+    128
+   ]
+  },
+  "arm_chosen": "M"
+ },
+ "readout_by_kind": {
+  "arm_M_seed0": {
+   "water": 0.005,
+   "tree": 0.025,
+   "stone": 0.256,
+   "table": 0.0,
+   "grass": 1.0,
+   "sand": 0.998,
+   "path": 0.993,
+   "lava": 0.028,
+   "unknown_position": 0.802
+  },
+  "arm_E_seed0": {
+   "water": 0.0,
+   "tree": 0.0,
+   "stone": 0.0,
+   "table": 0.0,
+   "grass": 1.0,
+   "sand": 1.0,
+   "path": 1.0,
+   "lava": 0.772,
+   "skeleton": 0.945,
+   "unknown_position": 0.944
+  },
+  "arm_M_stone_by_seed": [
+   0.256,
+   0.447,
+   0.537
+  ]
+ },
+ "main_test_worlds_arm_M": {
+  "seen_token_reached": {
+   "seeds": [
+    0.997,
+    0.99,
+    0.987
+   ],
+   "mean": 0.991,
+   "card_210.1": 0.979
+  },
+  "named_kind_first": {
+   "seeds": [
+    0.902,
+    0.898,
+    0.895
+   ],
+   "mean": 0.898,
+   "card_210.1": 0.889,
+   "other_first": [
+    0.095,
+    0.095,
+    0.098
+   ]
+  },
+  "kind_out_of_view": {
+   "seeds": [
+    0.99,
+    0.993,
+    0.986
+   ],
+   "mean": 0.99,
+   "card_210.1": 0.98
+  },
+  "bank_cleared": {
+   "seeds": [
+    0.394,
+    0.397,
+    0.401
+   ],
+   "mean": 0.397,
+   "fell_asleep_trials": [
+    458,
+    876
+   ]
+  },
+  "timeouts_with_bank": {
+   "seeds": [
+    2,
+    3,
+    6
+   ],
+   "total": 11,
+   "card_210.1": 36,
+   "asleep_over_half": 9,
+   "pushing_into_blocked": 2
+  },
+  "nonmove_choices_with_bank": {
+   "total": 278,
+   "card_210.1": 1187
+  },
+  "reached_by_path_pooled": {
+   "3-5": [
+    0.995,
+    600
+   ],
+   "6-9": [
+    0.982,
+    222
+   ],
+   "10-20": [
+    0.987,
+    78
+   ]
+  },
+  "died_with_bank": 11,
+  "ms_per_step_50_worlds": 183
+ },
+ "verdict": "pass",
+ "decision": "keep"
+}

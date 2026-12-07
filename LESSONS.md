@@ -91,20 +91,21 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   and over label-free tokens 95% of those found are right (183). Compute
   significance in log space. What never varied in memory is experiment's
   to find. *Evidence:* cards 001–010, 111–112, 183.
-- **A condition found by contrast can predict recorded tries and still
-  be a proxy,** where two conditions never vary apart (whoever holds
-  stone holds the pickaxe that mined it). Scoring by prediction passes
-  it; chaining on it stalls for good. Score a statement by acting on it.
-  A live failure with every condition met repairs it: suspect what was
-  at every recorded success and is absent now (a body slot's token, or
-  a token near the agent), and try again (stone pickaxe 0, 0, 100% →
-  100%; a deleted "table near" found, 0 → 95%). Rank suspects by the
-  recorded failures that resemble the present, keep those the failures
-  point at while the next is tested, count a surprise against the
-  statement's reliability, and carry what a working retry confirms
-  across episodes (a changed rule learned in one episode, 99% after).
-  A condition is found only once it is violated; one that is too strict
-  causes no surprise and stays. *Evidence:* cards 178, 183–184.1, 186.
+- **A condition found by contrast can predict recorded tries and still be a
+  proxy,** where two conditions never vary apart (whoever holds stone holds
+  the pickaxe that mined it). Scoring by prediction passes it; chaining on
+  it stalls for good. Score a statement by acting on it. A live failure with
+  every condition met repairs it: suspect what was at every recorded success
+  and is absent now (a body slot's token, or a token near the agent), and
+  try again (stone pickaxe 0, 0, 100% → 100%; a deleted "table near" found,
+  0 → 95%). Rank suspects by the recorded failures that resemble the
+  present, count a surprise against the statement's reliability, and carry
+  what a working retry confirms across episodes (a changed rule learned in
+  one episode, 99% after). A condition is found only once it is violated;
+  one that is too strict causes no surprise and stays. A network over all
+  the tokens around the agent, fitted on pain after sleep, took "dug into
+  stone" for "walled in" (211): vary the suspect alone. *Evidence:* cards
+  178, 183–184.1, 186, 211.
 - **Check a condition only in a situation the learned effects produce.**
   493 of 501 false conditions came from states the world cannot make.
   Doubt should lead to a try. *Evidence:* cards 042, 043, 105.4, 106, 110.
@@ -213,28 +214,27 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   memorises the episodes; a contrastive distance to "the episode ended"
   does read a night in the open from a night closed in (AUROC 0.99 on
   dark steps, health 0.95). *Evidence:* cards 202, 203.
-- **A contrastive closeness says what the recorded play went on to do,
-  not what can be reached, and cannot rank two moves.** Its preferred
-  move brought a seen token nearer on 46% of steps (chance 46%); the
-  same network told the answer scored 99.6% in view and 97.9% from
-  memory. Gate a learned distance on the choice it must make, with a
-  labelled fit of the same inputs beside it: that separated the read
-  (sound) from the objective (not). A closeness by propagation (1 when
-  the goal is observed next, else a discounted best of the next state)
-  orders states by distance but, read from an action's name, hardly
-  separates the moves of one state (47 to 57%): one outcome per
-  recorded step teaches little about what an action does. Learn the
-  action's one-step effect on tokens densely and apart, then score an
-  action by the closeness of the state the model imagines for it: 96 to
-  98% in view on three seeds, 84% of seen tokens reached live, memory
-  used (77% out of view, 39% with it cleared). Match the goal against
-  the map before the read; joined after it the same fit is near chance
-  (66%). Read an imagined state only where the model had a target. Swap
-  in the truth before repairing a part: real next states add 2 points.
-  From memory it is flat past 6 cells because a goal the state does not
-  locate is valued 0.6 (met at 0.01 to 0.19): a maximum or an upper
-  expectile lifts a bootstrap nothing anchors; with neither it is 0.2.
-  *Evidence:* cards 202.1, 202.2, 209, 209.1, 209.2, 209.3, 210.
+- **A contrastive closeness says what the recorded play went on to do, not
+  what can be reached, and cannot rank two moves** (its preferred move
+  brought a seen token nearer on 46% of steps, chance 46%; told the answer,
+  99.6%). Gate a learned distance on the choice it must make, beside a
+  labelled fit of the same inputs. A closeness by propagation orders states
+  by distance but, read from an action's name, hardly separates one state's
+  moves (47 to 57%). Learn the action's one-step effect on tokens densely
+  and apart, then score an action by the closeness of the state the model
+  imagines for it: 96 to 98% in view. Match the goal against the map before
+  the read (after it: 66%). Read an imagined state only where the model had
+  a target. Swap in the truth before repairing a part. A value learned from
+  memory floats (0.6) on a bootstrap nothing anchors: compute a located
+  goal's worth over the remembered map (the discount times the best
+  neighbour), 98% reached out of view from 77%. Read what stops a step from
+  the one-step model's answer about moves: standing still then loses with no
+  cost term. For a goal nowhere in memory, the sources are the remembered
+  positions where standing may show it, read from the tokens around each and
+  fitted in hindsight: found in 92.5% of trials from 37.5%, no exploring
+  mode; count a guess for less than a token in sight (2.3 points lost with
+  two kinds about). *Evidence:* cards 202.1, 202.2, 209 to 209.3, 210 to
+  210.2, 211.
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 

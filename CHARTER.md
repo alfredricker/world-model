@@ -289,6 +289,17 @@ these; rule 8 guards against sliding back.
 - **Transfer is judged by tries.** How quickly a new thing is mapped onto
   known ones matters more than getting it right at first sight.
 - **Goals are any condition** over codes, positions and relations.
+- **Conditions are abstractions the agent discovers, not only visible
+  tokens** (the user, 2026-12-06: "a general abstraction model that is
+  portable and capable of discovering (crafter) conditions that are not
+  necessarily fixed to a visual token"). When a goal has no sensory
+  confirmation, experience says which sub-conditions it needs and how
+  to obtain them: a tree is looked for on land and not in a cave; a
+  concert ticket needs an app, and the app a phone. A biome or a
+  dimension is such a condition. When a mechanism turns fragile, first
+  ask what is not being treated or learned as a conditional abstraction
+  (the user, the same day). This is the focus of the cards from
+  2026-12-06 until the user changes it.
 
 ## Roadmap
 

@@ -15,7 +15,7 @@ token at an offset from the agent, or a body token in its slot) and gives a clos
 Acting and scoring: the action whose imagined next state is closest to the goal.
 
   MEMMAX=24G GPU_FRAC=0.5 bash tools/card181/run.sh 1500 python tools/card209/close.py --seed 0 --arm td --goal before
-      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x] [--model <run/fit>] [--data learn2,own1s0 --ownshare 0.25] [--mapread view] [--boot data --expectile 0.9] [--hind located]
+      [--iters 6000] [--secs 1300] [--gamma 0.9] [--bs 256] [--tag _x] [--model <run/fit>] [--data learn2,own1s0 --ownshare 0.25] [--mapread view] [--boot data --expectile 0.9] [--hind located] [--form prop --kiter 30]
       -> runs/209/cl_<arm>_<goal>[_tag]_s<seed>.{pt,json}     (card 202.1's offline measure on held-out recordings)
   ... --datacheck      no fit: is a goal's holding in the next state read from the imagined state?
 """
@@ -48,6 +48,8 @@ ITERS, SECS, B, GAMMA = int(arg("--iters", 6000)), float(arg("--secs", 1300)), i
 MODEL = arg("--model", f"208.3/t_tok_plain_code_mask_bal_plik_s{SEED}")
 READ = arg("--mapread", "all")                                       # card 209.2: "view" = the imagined view is written over the bank, which keeps every other position (card 209: "all")
 BOOT, XT = arg("--boot", "max"), float(arg("--expectile", 0.9))    # card 209.3: "data" = the target reads the state imagined for the action the data took next, fitted at an upper expectile (card 209: "max" over all 17)
+FORM, KIT = arg("--form", "read"), int(arg("--kiter", 30))         # card 210.1: "prop" = a world-token goal's closeness is carried across the map, position to neighbouring position
+PRIOR = arg("--prior", "none")                                    # card 210.3: what a map position nothing is known about holds. "flat" = every such position alike; "net" = from the known map around it
 HIND = arg("--hind", "any")                                        # card 210: "located" = a goal drawn from the trajectory's own future must be a token the bank already holds, where it is later met
 OWNSHARE = float(arg("--ownshare", 0))                            # card 209.1: this share of each batch is drawn from the agent's own play (sets with src >= 30)
 OUT = S.OUT
@@ -79,12 +81,17 @@ def imagine(M, St, act):
     ok = (x.abs() <= W) & (y.abs() <= W)
     src = (x.clamp(-W, W) + W) * SIDE + y.clamp(-W, W) + W
     known = (St["m0"].gather(1, src) & ok) | VIEW[None]
+    if PRIOR != "none":                                           # card 210.3: imagining a move does not reveal what the agent has not seen; the prior speaks for those positions
+        known = St["m0"].gather(1, src) & ok
     code = code.gather(1, src)
     if READ == "view":                                            # the model has a target at the next view's positions only: elsewhere the bank's token stays
         if "cur" not in St:
             St["cur"] = (St["z0"] @ CW.T).argmax(-1)
         code = torch.where(VIEW[None], code, St["cur"].gather(1, src))
-    return dict(code=code, known=known, body=bo, face=torch.round(pose[:, 2:]).clamp(-1, 1), shift=sh)
+    out = dict(code=code, known=known, body=bo, face=torch.round(pose[:, 2:]).clamp(-1, 1), shift=sh)
+    if "rfield" in St:                                            # card 211: the reader's answer per remembered position moves with the map
+        out["rsrc"] = St["rfield"].gather(1, src) * ok.float()
+    return out
 
 
 def holds_imagined(st, typ, slot, cell, tok):
@@ -103,6 +110,57 @@ def goal_holds(D, t1, typ, slot, cell, tok):
 
 # ----------------------------------------------------------------------------------------------------- the closeness
 
+class Prior(nn.Module):
+    """Card 210.3: the token at a map position nothing is known about, as a distribution over codes, from the known map."""
+    def __init__(s, width=96):
+        super().__init__()
+        s.inp = nn.Conv2d(64 + 1, width, 1)
+        s.blocks = nn.ModuleList([nn.Sequential(nn.Conv2d(width, width, 3, padding=d, dilation=d), nn.ReLU(), nn.Conv2d(width, width, 3, padding=1)) for d in (1, 2, 4, 1, 2, 4)])
+        s.out = nn.Conv2d(width, CW.shape[0], 1)
+
+    def forward(s, code, known):
+        """(m, 625) codes and whether known -> logits over codes at every position, (m, 625, codes)."""
+        m = len(code)
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            x = torch.cat([CW[code] * known[..., None], known[..., None].float()], -1).view(m, SIDE, SIDE, 65).permute(0, 3, 1, 2)
+            x = s.inp(x)
+            for blk in s.blocks:
+                x = torch.relu(x + blk(x))
+            o = s.out(x)
+        return o.flatten(2).transpose(1, 2).float()
+
+
+READER, _VK = None, None                                          # card 211: the condition of "standing at p shows a token of code k that memory does not hold"
+
+
+@torch.no_grad()
+def reader_field(St, tok):
+    """Card 211, the "where" read: for every remembered position from which a position not yet known would be in view,
+    the chance that standing there shows the goal's token. Elsewhere the event cannot happen. -> (m, 625)."""
+    global _VK
+    m = len(tok)
+    if "cur" not in St:
+        St["cur"] = (St["z0"] @ CW.T).argmax(-1)
+    code, known = St["cur"], St["m0"]
+    if _VK is None:
+        _VK = torch.zeros(1, 1, 9, 9, device=dev)
+        _VK[0, 0, 4 + OFFT[:, 0], 4 + OFFT[:, 1]] = 1
+    cand = known.view(m, SIDE, SIDE) & (F.conv2d((~known).float().view(m, 1, SIDE, SIDE), _VK, padding=4)[:, 0] > 0)
+    cand[:, :4] = False; cand[:, -4:] = False; cand[:, :, :4] = False; cand[:, :, -4:] = False
+    gm = ((tok @ CW.T) > TH).float()
+    out = torch.zeros(m, SIDE * SIDE, device=dev)
+    b, x, y = torch.nonzero(cand, as_tuple=True)
+    for i in range(0, len(b), 4096):
+        bb, xx, yy = b[i:i + 4096], x[i:i + 4096], y[i:i + 4096]
+        px, py = xx[:, None] - W + READER.off[None, :, 0], yy[:, None] - W + READER.off[None, :, 1]
+        inside = (px.abs() <= W) & (py.abs() <= W)
+        idx = (px.clamp(-W, W) + W) * SIDE + py.clamp(-W, W) + W
+        k = known[bb].gather(1, idx) & inside
+        pr = torch.sigmoid(READER(CW[code[bb].gather(1, idx)], k, inside))
+        out[bb, xx * SIDE + yy] = 1 - torch.prod(1 - pr * gm[bb], 1)
+    return out
+
+
 class Close(nn.Module):
     def __init__(s):
         super().__init__()
@@ -120,6 +178,41 @@ class Close(nn.Module):
         s.register_buffer("vpos", PL.posfeat(torch.as_tensor(OFF)))
         s.head = G201.mlp(512 + 256, 512, 1)
         s.bias = nn.Parameter(torch.tensor(-3.0))                 # starts far from every goal: nearness spreads from where goals hold
+        if FORM == "prop":                                        # can a step be taken onto a position holding this token? learned from the closeness's own loss
+            s.passable = G201.mlp(40, 64, 1)
+            s.pass_unknown = nn.Parameter(torch.tensor(2.0))
+            if PRIOR == "net":
+                s.prior = Prior()
+            elif PRIOR == "flat":                                 # how often each code is what an unknown position turns out to hold
+                s.register_buffer("prior_flat", torch.full((CW.shape[0],), 1.0 / CW.shape[0]))
+
+    def carried(s, st, cell, tok):
+        """Card 210.1: the closeness of "this token at this view position" by propagation over the map. A position where the
+        agent would stand with the token at the goal's offset is worth 1; every other position is worth the discount times
+        its best neighbour, if a step can be taken onto it. -> the value at the agent's position, (m,)."""
+        m = len(cell)
+        code, known = st["code"], st["known"]
+        gm = (tok @ CW.T) > TH                                    # the codes that count as the goal's token
+        match = (gm.gather(1, code) & known).float()
+        pw = torch.sigmoid(s.passable(s.zp(CW))[:, 0] + 2.0)      # per code; starts passable
+        pas = torch.where(known, pw[code], torch.sigmoid(s.pass_unknown))
+        if PRIOR in ("flat", "net"):                              # card 210.3: an unknown position is the tokens experience says it may hold
+            if "pu" not in st:
+                st["pu"] = torch.softmax(s.prior(code, known), -1) if PRIOR == "net" else s.prior_flat[None, None].expand(m, SIDE * SIDE, -1)
+            match = torch.where(known, match, (st["pu"] * gm[:, None].float()).sum(-1))
+            pas = torch.where(known, pas, (st["pu"] * pw[None, None]).sum(-1))
+        pas = pas.view(m, SIDE, SIDE)
+        o = OFFT[cell]
+        x, y = DX[None] + o[:, :1], DY[None] + o[:, 1:]           # standing at a position, the goal's cell is here
+        idx = (x.clamp(-W, W) + W) * SIDE + y.clamp(-W, W) + W
+        src = (match.gather(1, idx) * ((x.abs() <= W) & (y.abs() <= W)).float()).view(m, SIDE, SIDE)
+        if PRIOR == "reader" and "rsrc" in st:                    # card 211: a position where standing may show the goal's token is a source worth that chance
+            src = torch.maximum(src, st["rsrc"].view(m, SIDE, SIDE))
+        V = src * pas
+        best = lambda V_: torch.stack([F.pad(V_, (0, 0, 1, 0))[:, :-1], F.pad(V_, (0, 0, 0, 1))[:, 1:], F.pad(V_, (1, 0))[:, :, :-1], F.pad(V_, (0, 1))[:, :, 1:]], 0).amax(0)
+        for _ in range(KIT):
+            V = torch.maximum(src, GAMMA * best(V)) * pas
+        return torch.maximum(src, GAMMA * best(V))[:, W, W]        # the agent stands where it stands: its own position needs no step
 
     def forward(s, st, typ, slot, cell, tok):
         """-> the logit of the closeness of an imagined state to a goal, (m,)."""
@@ -144,7 +237,11 @@ class Close(nn.Module):
         b = s.body(torch.cat([st["body"], s.slot_emb.weight[None].expand(m, -1, -1), bg], -1)).sum(1)
         h = s.trunk(torch.cat([s.cnorm(r.float()), s.bnorm(b), st["face"]], -1))
         psi = torch.where(isw[:, None], s.gworld(torch.cat([tok, s.vpos[cell]], -1)), s.gbody(torch.cat([tok, s.slot_emb(slot)], -1)))
-        return s.head(torch.cat([h, psi], -1))[:, 0] + s.bias
+        out = s.head(torch.cat([h, psi], -1))[:, 0] + s.bias
+        if FORM == "prop":
+            v = s.carried(st, cell, tok).clamp(1e-4 if PRIOR == "none" else 1e-9, 1 - 1e-4)
+            out = torch.where(isw, torch.log(v) - torch.log1p(-v), out)
+        return out
 
 
 def beside_score(net, st, z):
@@ -389,13 +486,19 @@ def load_model():
 
 
 def load_close(name, out=None):
-    global GOAL, GAMMA, READ
+    global GOAL, GAMMA, READ, FORM, KIT, PRIOR
     ck = torch.load((out or OUT) / f"{name}.pt")
-    GOAL, GAMMA = ck["goal"], ck["gamma"]
+    GOAL, GAMMA, FORM, KIT, PRIOR = ck["goal"], ck["gamma"], ck.get("form", "read"), ck.get("kiter", KIT), ck.get("prior", "none")
     if "--mapread" not in sys.argv:                                  # a fit is read as it was fitted, unless the call says otherwise (a check)
         READ = ck.get("read", "all")
     net = Close().to(dev)
     net.load_state_dict(ck["net"])
+    if PRIOR == "reader":
+        global READER
+        sys.path.insert(0, str(ROOT / "tools" / "card211"))
+        from reader import Reader
+        READER = Reader(CW.shape[0], W, SIDE, ck["reader_radius"], body=False).to(dev)
+        READER.load_state_dict(ck["reader"]); READER.eval()
     return net.eval(), ck
 
 
@@ -422,9 +525,9 @@ if __name__ == "__main__":
     nL = L["n"]
     del L
     torch.cuda.empty_cache()
-    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL, data=arg("--data", "learn2"), ownshare=OWNSHARE, read=READ, boot=BOOT, expectile=XT, hind=HIND), OUT / f"{NAME}.pt")
+    torch.save(dict(net=net.state_dict(), stats=mck["stats"], seed=SEED, arm=ARM, goal=GOAL, gamma=GAMMA, model=MODEL, data=arg("--data", "learn2"), ownshare=OWNSHARE, read=READ, boot=BOOT, expectile=XT, hind=HIND, form=FORM, kiter=KIT), OUT / f"{NAME}.pt")
     E = P.load("eval", SEED); PL.prepare(E, mck["stats"]); S.attach(E)
-    res = dict(name=NAME, arm=ARM, goal=GOAL, read=READ, boot=BOOT, expectile=XT, hind=HIND, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
+    res = dict(name=NAME, arm=ARM, goal=GOAL, read=READ, boot=BOOT, expectile=XT, hind=HIND, form=FORM, kiter=KIT, seed=SEED, gamma=GAMMA, model=MODEL, iters=iters, iters_asked=ITERS, batch=B, train_steps=nL,
                train_seconds=log[-1]["secs"] if log else None, params=sum(p.numel() for p in net.parameters()), log=log)
     res["offline"] = offline(net, M, E)
     res["seconds"] = time.time() - t00

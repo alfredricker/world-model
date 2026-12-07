@@ -23,6 +23,8 @@ T, N, SEED0 = int(arg("--steps", 600)), int(arg("--episodes", 140)), int(arg("--
 EPS, WORKERS, NAME = float(arg("--eps", 0.15)), int(arg("--workers", 8)), arg("--name", "play")
 POKE = int(arg("--poke", 0))        # card 183: per episode, this many `do` on stone before a wood pickaxe is held (half as many on coal, and on iron before a stone pickaxe)
 NEGLECT = float(arg("--neglect", 0))   # card 188: chance, per episode and per vital, that the script lets food, drink or energy run out and restores it only after 10-80 steps at nothing
+TRYSLEEP = float(arg("--trysleep", 0))   # card 211: by day, once energy is down to a level drawn per try (4-7), the chance a step of starting a try of sleep: where it stands, behind one or two stones it places, or in a room dug into stone, left open or walled
+TRYMODES = ("here", "front1", "front2", "room1", "room2a", "room2b", "room2seal")
 REVISIT = float(arg("--revisit", 0))   # card 185: chance a step of leaving for 6-260 steps and walking back (five times less with no creature in view)
 NOOP, LEFT, RIGHT, UP, DOWN, DO, SLEEP, P_STONE, P_TABLE, P_FURN, P_PLANT = range(11)
 MAKE = dict(wood_pickaxe=11, stone_pickaxe=12, iron_pickaxe=13, wood_sword=14, stone_sword=15, iron_sword=16)
@@ -57,6 +59,7 @@ class Explorer:
         self.ng_wait = {k: int(rng.integers(10, 80)) for k in V3} if NEGLECT else {}
         self.ng_fill = {k: int(rng.integers(2, 10)) for k in V3} if NEGLECT else {}
         self.zero = dict.fromkeys(V3, 0)
+        self.trs, self.try_at, self.trymode = None, int(rng.integers(4, 8)), 0
 
     # ---- the night ----
     def blocked(self, c):
@@ -124,6 +127,83 @@ class Explorer:
         if r is None or r[0] is None:
             self.shel = None
             return None
+        return MOVE[r[0]]
+
+    def trysleep(self, light):
+        """Card 211: one try of sleep by day, in a place the script would not choose. None when no try is under way."""
+        p, inv, rng = self.p, self.p.inventory, self.rng
+        me, face = tuple(int(v) for v in p.pos), tuple(int(v) for v in p.facing)
+        T = self.trs
+        if T is None:
+            if self.night or light < 0.6 or inv["energy"] > self.try_at or rng.random() > TRYSLEEP:
+                return None
+            T = self.trs = dict(mode=str(rng.choice(TRYMODES, p=[0.2, 0.15, 0.1, 0.15, 0.1, 0.1, 0.2])), left=100, stage=0)
+        T["left"] -= 1
+        if T.get("slept"):                                        # awake again: the try is over
+            self.trs, self.try_at = None, int(rng.integers(4, 8))
+            return None
+        if light < 0.6 or T["left"] <= 0:                         # a try starts by day or not at all
+            self.trs = None
+            return None
+
+        def sleep():
+            T["slept"] = True
+            self.trymode = 1 + TRYMODES.index(T["mode"])
+            return SLEEP
+        mode = T["mode"]
+        if mode.startswith("room") and "site" not in T:
+            T["site"] = self.find_site() if inv["wood_pickaxe"] else None
+            if T["site"] is None:
+                mode = T["mode"] = "here"
+        if mode == "here":
+            return sleep()
+        if mode in ("front1", "front2"):
+            if T["stage"] == 0:
+                T["stage"] = 1
+                if inv["stone"] > 0 and self.free((me[0] + face[0], me[1] + face[1])):
+                    return P_STONE
+            if mode == "front1" or T["stage"] >= 4:
+                return sleep()
+            if T["stage"] == 1:                                   # a second stone on a side: step off the other side and back, to face it
+                qs = [q for q in ((face[1], face[0]), (-face[1], -face[0]))
+                      if self.free((me[0] - q[0], me[1] - q[1])) and self.free((me[0] + q[0], me[1] + q[1]))]
+                if not qs or inv["stone"] < 1:
+                    return sleep()
+                T["q"], T["home"], T["stage"] = qs[rng.integers(len(qs))], me, 2
+                return MOVE[(-T["q"][0], -T["q"][1])]
+            if T["stage"] == 2:
+                T["stage"] = 3
+                return MOVE[T["q"]]
+            T["stage"] = 4
+            if me == T["home"] and face == T["q"] and self.free((me[0] + face[0], me[1] + face[1])):
+                return P_STONE
+            return sleep()
+        o, d = T["site"]
+        b, a = (o[0] + d[0], o[1] + d[1]), (o[0] + 2 * d[0], o[1] + 2 * d[1])
+        back, st = (-d[0], -d[1]), self.ids["stone"]
+        if me == o:
+            return (DO if face == d else MOVE[d]) if self.w._mat_map[b] == st else MOVE[d]
+        if me == b:
+            if mode == "room1":
+                return sleep()                                    # one cell in, open behind
+            if self.w._mat_map[a] == st:
+                return DO if face == d else MOVE[d]
+            if mode == "room2b":
+                return sleep()                                    # two cells dug, open behind
+            if mode == "room2a":
+                return MOVE[d]
+            if T.get("walled"):
+                return sleep()
+            if face == back:
+                T["walled"] = True
+                return P_STONE if inv["stone"] > 0 and self.free(o) else sleep()
+            return MOVE[d]
+        if me == a:
+            return sleep() if mode == "room2a" else MOVE[back]
+        r = self.path(lambda c: c == o or None)
+        if r is None or r[0] is None:
+            T["mode"] = "here"
+            return sleep()
         return MOVE[r[0]]
 
     def find_site(self):
@@ -273,6 +353,10 @@ class Explorer:
         zombie_near = any(type(o).__name__ == "Zombie" and abs(o.pos - p.pos).sum() <= 5 for o in self.w.objects)
         out_at = 0.8 if zombie_near else max(self.dusk, 0.5) + 0.06
         self.night = light < self.dusk or (self.night and light < out_at)
+        if TRYSLEEP:
+            a = self.trysleep(light)
+            if a is not None:
+                return a, True
         if self.night:
             a = self.shelter()
             if a is not None:
@@ -399,7 +483,7 @@ def job(args):
     from crafter import constants as C
     w, eps = args
     ITEMS, ACH = list(C.items), list(C.achievements)
-    out = {k: [] for k in "obs act scripted pos face light sleep mat obj inv ach ep done".split()}
+    out = {k: [] for k in "obs act scripted pos face light sleep mat obj inv ach ep done trymode".split()}
     for ep in eps:
         env = crafter.Env(seed=SEED0 + ep, length=T)
         rng = np.random.default_rng(SEED0 + ep)
@@ -408,11 +492,12 @@ def job(args):
         for t in range(T):
             p = env._player
             m, o = local(env)
+            ex.trymode = 0
             a, scripted = ex.act()
             for k, v in (("obs", obs), ("act", a), ("scripted", scripted), ("pos", np.array(p.pos, np.int16)),
                          ("face", np.array(p.facing, np.int8)), ("light", env._world.daylight), ("sleep", p.sleeping),
                          ("mat", m), ("obj", o), ("inv", np.array([p.inventory[k] for k in ITEMS], np.int8)),
-                         ("ach", np.array([p.achievements[k] for k in ACH], np.int16)), ("ep", ep)):
+                         ("ach", np.array([p.achievements[k] for k in ACH], np.int16)), ("ep", ep), ("trymode", np.int8(ex.trymode))):
                 out[k].append(v)
             obs, _, done, _ = env.step(a)
             out["done"].append(done or t == T - 1)

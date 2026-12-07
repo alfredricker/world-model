@@ -1,0 +1,630 @@
+{
+ "card": "211",
+ "date": "2026-12-06",
+ "change": "a statement's world condition is a reader over the tokens remembered within 6 cells of a position (a set; tokens attend to each other), fitted to the successes and failures of the statement's own action; read at remembered positions it gives the sources of card 210.1's closeness (tools/card211/reader.py, standfit.py, sleepfit.py; close.py --prior reader)",
+ "tries_for_B": {
+  "recording": "record.py --trysleep 0.2: 900 learning and 250 held-out episodes (try211, try211_test); a second 900 (try211b) for the learning curve only",
+  "learning_day_sleeps": 1596,
+  "reachable": 869,
+  "reachable_pain": 0.31,
+  "not_reachable": 727,
+  "not_reachable_pain": 0.099,
+  "by_solid_sides_reachable": {
+   "0": 377,
+   "1": 187,
+   "2": 138,
+   "3": 167
+  },
+  "not_reachable_3_solid": 727,
+  "four_solid": "cannot be made in Crafter: a stone goes on the faced cell only",
+  "pain_by_try": {
+   "where it stands": [
+    399,
+    0.341
+   ],
+   "one stone in front": [
+    151,
+    0.358
+   ],
+   "two stones": [
+    101,
+    0.416
+   ],
+   "dug one cell in, open": [
+    103,
+    0.175
+   ],
+   "dug two, open, at the end": [
+    62,
+    0.177
+   ],
+   "dug two, open, at the first": [
+    52,
+    0.154
+   ],
+   "dug two, walled": [
+    110,
+    0.027
+   ],
+   "the script's own room": [
+    618,
+    0.112
+   ]
+  }
+ },
+ "statement_A": {
+  "0": {
+   "tree_auroc_all": 0.942297999623163,
+   "tree_auroc_something_new": 0.8403899943754466,
+   "water_auroc_all": 0.9753316079888381,
+   "tree_best_one_token": 0.7565431282188168,
+   "water_best_one_token": 0.6631906834385606,
+   "nats": {
+    "base": 4.282270431518555,
+    "one1": 3.9541237354278564,
+    "one2": 3.996551990509033,
+    "reader": 2.0066654682159424
+   },
+   "nats_nothing_new": {
+    "base": 1.6926839351654053,
+    "one1": 1.3495566844940186,
+    "one2": 1.4108221530914307,
+    "reader": 0.001007049810141325
+   },
+   "tree_unknown_within_two": 0.7681898749011221
+  },
+  "1": {
+   "tree_auroc_all": 0.9420390222647909,
+   "tree_auroc_something_new": 0.8396733524293076,
+   "water_auroc_all": 0.9739554733901952,
+   "tree_best_one_token": 0.7478875533852531,
+   "water_best_one_token": 0.6758896714449296,
+   "nats": {
+    "base": 4.269352912902832,
+    "one1": 3.9589526653289795,
+    "one2": 3.987485885620117,
+    "reader": 2.0048673152923584
+   },
+   "nats_nothing_new": {
+    "base": 1.6994798183441162,
+    "one1": 1.3667876720428467,
+    "one2": 1.4242711067199707,
+    "reader": 0.0011207532370463014
+   },
+   "tree_unknown_within_two": 0.7648445053174348
+  },
+  "2": {
+   "tree_auroc_all": 0.9427355820562744,
+   "tree_auroc_something_new": 0.8416006849359692,
+   "water_auroc_all": 0.974718996495414,
+   "tree_best_one_token": 0.7382292386320813,
+   "water_best_one_token": 0.6709241030924821,
+   "nats": {
+    "base": 4.287692070007324,
+    "one1": 3.975022315979004,
+    "one2": 4.023158550262451,
+    "reader": 2.0171568393707275
+   },
+   "nats_nothing_new": {
+    "base": 1.6988301277160645,
+    "one1": 1.3510550260543823,
+    "one2": 1.4297176599502563,
+    "reader": 0.0011713370913639665
+   },
+   "tree_unknown_within_two": 0.7716634195646442
+  }
+ },
+ "statement_B": {
+  "0": {
+   "fitted_on": 1370,
+   "pain_auroc": 0.8234627464948353,
+   "best_one_token": 0.6484149855907781,
+   "solid_sides": 0.662986108862481,
+   "cannot_be_reached_flag": 0.6851989767833436,
+   "says_reachable_auroc": 0.7971060751143739,
+   "says_reachable_at_three_solid": 0.706959706959707,
+   "dark_starts": {
+    "n": 743,
+    "auroc_pain": 0.7960919540229885,
+    "mean_p": 0.02793847769498825,
+    "pain_rate": 0.024226110363391656
+   },
+   "criterion3": {
+    "bar": 0.14903714060783385,
+    "closing_n": 83,
+    "closing_below_bar": 0.6144578313253012,
+    "not_closing_n": 9,
+    "not_closing_below_bar": 0.7777777777777778,
+    "unchanged_reachable_below_bar": 0.45643153526970953,
+    "unchanged_closed_below_bar": 0.7282051282051282
+   },
+   "placed_stone": {
+    "the stone closes the place": {
+     "n": 30,
+     "mean_before": 0.1285773068666458,
+     "mean_imagined": 0.11660969257354736,
+     "mean_real_after": 0.10598868876695633,
+     "imagined_below_bar": 0.7333333333333333,
+     "real_below_bar": 0.7666666666666667,
+     "mean_abs_imagined_minus_real": 0.04380052536725998
+    },
+    "it does not": {
+     "n": 33,
+     "mean_before": 0.38559556007385254,
+     "mean_imagined": 0.29200828075408936,
+     "mean_real_after": 0.31751489639282227,
+     "imagined_below_bar": 0.21212121212121213,
+     "real_below_bar": 0.2727272727272727,
+     "mean_abs_imagined_minus_real": 0.05316191539168358
+    }
+   },
+   "twice_the_tries": {
+    "fitted_on": 2666,
+    "pain_auroc": 0.8349901240164492,
+    "says_reachable_auroc": 0.7985955952760933,
+    "closing_below_bar": 0.5421686746987951
+   }
+  },
+  "1": {
+   "fitted_on": 1370,
+   "pain_auroc": 0.7352588802901272,
+   "best_one_token": 0.6582909691415989,
+   "solid_sides": 0.662986108862481,
+   "cannot_be_reached_flag": 0.6851989767833436,
+   "says_reachable_auroc": 0.7933397169911692,
+   "says_reachable_at_three_solid": 0.6679225536368394,
+   "dark_starts": {
+    "n": 743,
+    "auroc_pain": 0.8816858237547893,
+    "mean_p": 0.17779113352298737,
+    "pain_rate": 0.024226110363391656
+   },
+   "criterion3": {
+    "bar": 0.14903714060783385,
+    "closing_n": 83,
+    "closing_below_bar": 0.39759036144578314,
+    "not_closing_n": 9,
+    "not_closing_below_bar": 0.6666666666666666,
+    "unchanged_reachable_below_bar": 0.1078838174273859,
+    "unchanged_closed_below_bar": 0.6717948717948717
+   },
+   "placed_stone": {
+    "the stone closes the place": {
+     "n": 30,
+     "mean_before": 0.18936583399772644,
+     "mean_imagined": 0.14976409077644348,
+     "mean_real_after": 0.14477834105491638,
+     "imagined_below_bar": 0.5333333333333333,
+     "real_below_bar": 0.6,
+     "mean_abs_imagined_minus_real": 0.008547067642211914
+    },
+    "it does not": {
+     "n": 33,
+     "mean_before": 0.4602082669734955,
+     "mean_imagined": 0.4201534688472748,
+     "mean_real_after": 0.41982927918434143,
+     "imagined_below_bar": 0.06060606060606061,
+     "real_below_bar": 0.0,
+     "mean_abs_imagined_minus_real": 0.0397636741399765
+    }
+   },
+   "twice_the_tries": {
+    "fitted_on": 2666,
+    "pain_auroc": 0.8365443771654308,
+    "says_reachable_auroc": 0.7791892754548356,
+    "closing_below_bar": 0.4819277108433735
+   }
+  },
+  "2": {
+   "fitted_on": 1370,
+   "pain_auroc": 0.8172457338989088,
+   "best_one_token": 0.6859761033578344,
+   "solid_sides": 0.662986108862481,
+   "cannot_be_reached_flag": 0.6851989767833436,
+   "says_reachable_auroc": 0.7893392914139802,
+   "says_reachable_at_three_solid": 0.694086865515437,
+   "dark_starts": {
+    "n": 743,
+    "auroc_pain": 0.9006896551724138,
+    "mean_p": 0.04863991588354111,
+    "pain_rate": 0.024226110363391656
+   },
+   "criterion3": {
+    "bar": 0.14903714060783385,
+    "closing_n": 83,
+    "closing_below_bar": 0.6867469879518072,
+    "not_closing_n": 9,
+    "not_closing_below_bar": 0.8888888888888888,
+    "unchanged_reachable_below_bar": 0.4896265560165975,
+    "unchanged_closed_below_bar": 0.717948717948718
+   },
+   "placed_stone": {
+    "the stone closes the place": {
+     "n": 30,
+     "mean_before": 0.0858420580625534,
+     "mean_imagined": 0.07450015842914581,
+     "mean_real_after": 0.07321961224079132,
+     "imagined_below_bar": 0.9333333333333333,
+     "real_below_bar": 0.9333333333333333,
+     "mean_abs_imagined_minus_real": 0.04495451971888542
+    },
+    "it does not": {
+     "n": 33,
+     "mean_before": 0.37007418274879456,
+     "mean_imagined": 0.3156021535396576,
+     "mean_real_after": 0.36791324615478516,
+     "imagined_below_bar": 0.2727272727272727,
+     "real_below_bar": 0.30303030303030304,
+     "mean_abs_imagined_minus_real": 0.07645872235298157
+    }
+   },
+   "twice_the_tries": {
+    "fitted_on": 2666,
+    "pain_auroc": 0.8404947705857592,
+    "says_reachable_auroc": 0.7978508351952336,
+    "closing_below_bar": 0.6265060240963856
+   }
+  }
+ },
+ "test_worlds": {
+  "0": {
+   "exploring": {
+    "trials": 296,
+    "reached": 0.899,
+    "timeout": 24,
+    "died": 6,
+    "path_ratio_median": 1.2111111111111112,
+    "by_kind": {
+     "tree": 0.935,
+     "water": 0.866
+    },
+    "ms": 182.47487503852184,
+    "ends": {
+     "reached": 266,
+     "timeout": 24,
+     "died": 6
+    }
+   },
+   "kind_out_of_view_memory_kept": {
+    "trials": 296,
+    "reached": 0.986,
+    "timeout": 1,
+    "died": 3,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.986,
+     "water": 0.987
+    },
+    "ms": 184.94330888858994,
+    "ends": {
+     "reached": 292,
+     "died": 3,
+     "timeout": 1
+    }
+   },
+   "seen_token": {
+    "trials": 298,
+    "reached": 0.997,
+    "timeout": 0,
+    "died": 1,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.994,
+     "water": 1.0
+    },
+    "ms": 182.39935051054644,
+    "ends": {
+     "reached": 297,
+     "died": 1
+    }
+   },
+   "named_kind_first": {
+    "trials": 265,
+    "reached": 0.868,
+    "timeout": 4,
+    "died": 1,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.976,
+     "water": 0.768
+    },
+    "ms": 183.6720054086886,
+    "ends": {
+     "other": 30,
+     "reached": 230,
+     "timeout": 4,
+     "died": 1
+    }
+   },
+   "named_kind_first_card210_2_same_trials": {
+    "trials": 265,
+    "reached": 0.891,
+    "timeout": 2,
+    "died": 0,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.984,
+     "water": 0.804
+    },
+    "ms": 170.21919603759665,
+    "ends": {
+     "other": 27,
+     "reached": 236,
+     "timeout": 2
+    }
+   },
+   "exploring_card210_2": {
+    "trials": 296,
+    "reached": 0.382,
+    "timeout": 163
+   }
+  },
+  "1": {
+   "exploring": {
+    "trials": 296,
+    "reached": 0.946,
+    "timeout": 14,
+    "died": 2,
+    "path_ratio_median": 1.2678571428571428,
+    "by_kind": {
+     "tree": 0.935,
+     "water": 0.955
+    },
+    "ms": 181.99138659887365,
+    "ends": {
+     "reached": 280,
+     "timeout": 14,
+     "died": 2
+    }
+   },
+   "kind_out_of_view_memory_kept": {
+    "trials": 296,
+    "reached": 0.99,
+    "timeout": 1,
+    "died": 2,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.978,
+     "water": 1.0
+    },
+    "ms": 182.7322296944761,
+    "ends": {
+     "reached": 293,
+     "died": 2,
+     "timeout": 1
+    }
+   },
+   "seen_token": {
+    "trials": 298,
+    "reached": 0.99,
+    "timeout": 2,
+    "died": 1,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.981,
+     "water": 1.0
+    },
+    "ms": 180.50884500299082,
+    "ends": {
+     "reached": 295,
+     "timeout": 2,
+     "died": 1
+    }
+   },
+   "named_kind_first": {
+    "trials": 265,
+    "reached": 0.86,
+    "timeout": 5,
+    "died": 0,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.969,
+     "water": 0.761
+    },
+    "ms": 183.23728442192078,
+    "ends": {
+     "other": 32,
+     "reached": 228,
+     "timeout": 5
+    }
+   },
+   "named_kind_first_card210_2_same_trials": {
+    "trials": 265,
+    "reached": 0.887,
+    "timeout": 3,
+    "died": 0,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.976,
+     "water": 0.804
+    },
+    "ms": 168.5261592392094,
+    "ends": {
+     "other": 27,
+     "reached": 235,
+     "timeout": 3
+    }
+   },
+   "exploring_card210_2": {
+    "trials": 296,
+    "reached": 0.368,
+    "timeout": 162
+   }
+  },
+  "2": {
+   "exploring": {
+    "trials": 296,
+    "reached": 0.929,
+    "timeout": 21,
+    "died": 0,
+    "path_ratio_median": 1.3333333333333333,
+    "by_kind": {
+     "tree": 0.935,
+     "water": 0.924
+    },
+    "ms": 180.82022914638767,
+    "ends": {
+     "reached": 275,
+     "timeout": 21
+    }
+   },
+   "kind_out_of_view_memory_kept": {
+    "trials": 296,
+    "reached": 0.99,
+    "timeout": 1,
+    "died": 2,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.978,
+     "water": 1.0
+    },
+    "ms": 184.2316720120281,
+    "ends": {
+     "reached": 293,
+     "died": 2,
+     "timeout": 1
+    }
+   },
+   "seen_token": {
+    "trials": 298,
+    "reached": 0.99,
+    "timeout": 2,
+    "died": 1,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.981,
+     "water": 1.0
+    },
+    "ms": 181.46519554985895,
+    "ends": {
+     "reached": 295,
+     "timeout": 2,
+     "died": 1
+    }
+   },
+   "named_kind_first": {
+    "trials": 265,
+    "reached": 0.875,
+    "timeout": 3,
+    "died": 0,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.992,
+     "water": 0.768
+    },
+    "ms": 183.6252715895882,
+    "ends": {
+     "other": 30,
+     "reached": 232,
+     "timeout": 3
+    }
+   },
+   "named_kind_first_card210_2_same_trials": {
+    "trials": 265,
+    "reached": 0.894,
+    "timeout": 1,
+    "died": 1,
+    "path_ratio_median": 1.0,
+    "by_kind": {
+     "tree": 0.984,
+     "water": 0.812
+    },
+    "ms": 169.58037813504538,
+    "ends": {
+     "other": 26,
+     "reached": 237,
+     "timeout": 1,
+     "died": 1
+    }
+   },
+   "exploring_card210_2": {
+    "trials": 296,
+    "reached": 0.375,
+    "timeout": 163
+   }
+  }
+ },
+ "B_learning_curve_seed0": {
+  "344": {
+   "pain_auroc": 0.7738561668231714,
+   "says_reachable": 0.7957229492499202
+  },
+  "699": {
+   "pain_auroc": 0.7921834018715799,
+   "says_reachable": 0.7695286732631131
+  },
+  "1370": {
+   "pain_auroc": 0.8234627464948353,
+   "says_reachable": 0.7971060751143739
+  },
+  "2666": {
+   "pain_auroc": 0.8349901240164492,
+   "says_reachable": 0.7985955952760933
+  }
+ },
+ "B_diagnostic_fitted_on_simulator_reachable_label_seed0": {
+  "says_reachable_auroc": 0.9905947441217151,
+  "at_three_solid": 0.9621140763997907
+ },
+ "gate_seed0_validation": {
+  "exploring": {
+   "trials": 288,
+   "reached": 0.934,
+   "ms": 174.8792598343859,
+   "by_kind": {
+    "tree": 0.992,
+    "water": 0.884
+   }
+  },
+  "kind_out_of_view_memory_kept": {
+   "trials": 288,
+   "reached": 0.99,
+   "ms": 175.46196235959226,
+   "by_kind": {
+    "tree": 0.992,
+    "water": 0.987
+   }
+  },
+  "seen_token": {
+   "trials": 299,
+   "reached": 1.0,
+   "ms": 173.65663300699262,
+   "by_kind": {
+    "tree": 1.0,
+    "water": 1.0
+   }
+  },
+  "baselines": {
+   "card210_2": 0.368,
+   "flat_frequencies_card210_3": 0.893,
+   "random_moves": 0.155,
+   "memory_kept": 0.99
+  },
+  "B_reader_vs_one_token": [
+   0.8234627464948353,
+   0.6484149855907781
+  ]
+ },
+ "means": {
+  "exploring": 0.9246666666666666,
+  "exploring_card210_2": 0.375,
+  "seen_token": 0.9923333333333333,
+  "kind_out_of_view": 0.9886666666666667,
+  "named_kind_first": 0.8676666666666666,
+  "named_kind_first_card210_2_same_trials": 0.8906666666666667,
+  "A_tree_auroc": 0.942357534648076,
+  "A_tree_one_token": 0.7475533067453837,
+  "B_pain_auroc": 0.7919891202279571,
+  "B_one_token": 0.6642273526967372,
+  "B_pain_auroc_twice_the_tries": 0.8373430905892131,
+  "B_closing_below_bar": 0.5662650602409639,
+  "B_not_closing_below_bar": 0.7777777777777777
+ },
+ "criteria": {
+  "1": "fail (A passes; B 0.823, 0.735, 0.817 against 0.85)",
+  "2": "fail on one part (exploring passes; named kind first 86.8% against 89.1% on the same trials)",
+  "3": "fail"
+ },
+ "verdict": "fail",
+ "decision": "revise"
+}

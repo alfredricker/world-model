@@ -1,0 +1,116 @@
+{
+ "card": "210.1",
+ "date": "2026-12-06",
+ "change": "the closeness of a world-token goal is computed over the 25 x 25 remembered map: a position is worth 1 where the agent would stand with the token at the goal's place, any other 0.9 times its best of four neighbours if a step can be taken onto it, 30 repeats (close.py --form prop --kiter 30); passability a small net over the token's code fitted by the closeness loss",
+ "gate_seed0_validation_298": {
+  "arm_R_card_209.2": {
+   "reached": 0.768,
+   "timeout": 58
+  },
+  "nothing_fitted": {
+   "reached": 0.913,
+   "timeout": 21,
+   "offline_in_view": 0.979,
+   "offline_bank_only": 0.924
+  },
+  "fitted": {
+   "reached": 0.973,
+   "timeout": 7,
+   "died": 1,
+   "offline_in_view": 0.973,
+   "offline_bank_only": 0.919,
+   "gained_lost_vs_unfitted": [
+    21,
+    3
+   ]
+  },
+  "bars": {
+   "reached": 0.83,
+   "stalled": 27
+  }
+ },
+ "passable_by_kind_seed0": {
+  "water": 0.999,
+  "tree": 0.955,
+  "stone": 0.977,
+  "table": 0.924,
+  "grass": 1.0
+ },
+ "main_test_worlds": {
+  "seen_token_reached": {
+   "seeds": [
+    0.987,
+    0.977,
+    0.973
+   ],
+   "mean": 0.979,
+   "bar": 0.85,
+   "card_209": 0.837
+  },
+  "named_kind_first": {
+   "seeds": [
+    0.895,
+    0.895,
+    0.876
+   ],
+   "mean": 0.889,
+   "bar": 0.8,
+   "card_209": 0.769,
+   "other_first": [
+    0.098,
+    0.098,
+    0.102
+   ]
+  },
+  "kind_out_of_view": {
+   "seeds": [
+    0.979,
+    0.983,
+    0.979
+   ],
+   "mean": 0.98,
+   "bar": 0.7,
+   "card_209": 0.77
+  },
+  "bank_cleared": {
+   "seeds": [
+    0.401,
+    0.39,
+    0.39
+   ],
+   "mean": 0.394,
+   "fell_asleep_trials": [
+    461,
+    876
+   ]
+  },
+  "path_ratio_median": 1.0,
+  "reached_by_path_pooled": {
+   "3-5": [
+    0.997,
+    600
+   ],
+   "6-9": [
+    0.973,
+    222
+   ],
+   "10-20": [
+    0.859,
+    78
+   ]
+  },
+  "timeouts_with_bank": [
+   36,
+   2601
+  ],
+  "died_with_bank": 10,
+  "ms_per_step_50_worlds": 173
+ },
+ "fit_iterations": {
+  "seed0": 4000,
+  "seed1": 2378,
+  "seed2": 4000
+ },
+ "verdict": "pass",
+ "decision": "keep"
+}
