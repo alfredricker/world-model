@@ -131,8 +131,11 @@ del parts
 yL = torch.as_tensor([r["pain" if TARGET == "pain" else "reachable"] for r in rowsL], device=dev).float()
 epL = np.array([r["ep"] for r in rowsL]); val = torch.as_tensor(epL % 7 == 0, device=dev)
 trn = ~val & torch.as_tensor((epL * 7919) % 100 < FRAC * 100, device=dev)
+if arg("--modes", ""):                                      # card 211.1's data check: fit only on some kinds of try (record.py's trymode codes)
+    mk = torch.as_tensor(np.isin([r["mode"] for r in rowsL], [int(q) for q in arg("--modes", "").split(",")]), device=dev)
+    trn, val = trn & mk, val & mk
 print(f"learning: {len(rowsL)} sleeps by day from {SETS}, {int(trn.sum())} fitted on, {int(val.sum())} for validation, pain {float(yL.mean()):.3f}; {time.time() - t00:.0f} s", flush=True)
-E = load("try211_test")
+E = load(arg("--test", "try211_test"))
 rowsA = sleeps(E)
 rowsE = [r for r in rowsA if r["day"]]; rowsN = [r for r in rowsA if not r["day"]]
 vE, kE, bE, tE = inputs(E, rowsE, net)
@@ -192,6 +195,9 @@ bestone = min(one, key=lambda k_: one[k_]["train_loss"])
 
 # ------------------------------------------------------------------------------------------ the third criterion: memory changed as placing stone would leave it
 bar = float(yL[torch.as_tensor([not r["reachable"] for r in rowsL], device=dev)].mean()) + 0.05
+if arg("--bar", "closed") == "pair":     # card 211.1: halfway between the pain rates of the open and the sealed sleeps of the paired tries (learning recordings)
+    mL = np.array([r["mode"] for r in rowsL]); yLn = yL.cpu().numpy()
+    bar = 0.5 * (float(yLn[np.isin(mL, (8, 11, 13, 14, 12)) & np.array([r["reachable"] for r in rowsL])].mean()) + float(yLn[np.isin(mL, (9, 10, 13, 14, 12)) & ~np.array([r["reachable"] for r in rowsL])].mean()))
 def edited(rows, key):
     idx = [i for i, r in enumerate(rows) if r["close"] is not None and r[key] is not None]
     v, k = vE[idx].clone().float(), kE[idx].clone()
@@ -221,9 +227,21 @@ if rp:
     cl = np.array([r["ps_closes"] for r in rp])
     for nm_, m_ in (("the stone closes the place", cl), ("it does not", ~cl)):
         if m_.sum():
-            placed[nm_] = dict(n=int(m_.sum()), mean_before=float(p0[m_].mean()), mean_imagined=float(pi[m_].mean()), mean_real_after=float(p1[m_].mean()),
-                               imagined_below_bar=float((pi[m_] < bar).mean()), real_below_bar=float((p1[m_] < bar).mean()), mean_abs_imagined_minus_real=float(np.abs(pi[m_] - p1[m_]).mean()))
-res = dict(seed=C.SEED, sets=SETS, frac=FRAC, fitted_on=int(trn.sum()), best_validation_loss=best[0], placed_stone=placed, radius=RAD, learning_sleeps=len(rowsL), validation_sleeps=int(val.sum()), heldout_sleeps=len(rowsE), heldout_pain=float(yE.mean()), best_iteration=best[2],
+            placed[nm_] = dict(n=int(m_.sum()), before_below_bar=float((p0[m_] < bar).mean()), mean_before=float(p0[m_].mean()), mean_imagined=float(pi[m_].mean()), mean_real_after=float(p1[m_].mean()),
+                               imagined_below_bar=float((pi[m_] < bar).mean()), real_below_bar=float((p1[m_] < bar).mean()), falls=float((p1[m_] < p0[m_]).mean()), halves=float((p1[m_] < 0.5 * p0[m_]).mean()), median_before=float(np.median(p0[m_])), median_after=float(np.median(p1[m_])), mean_abs_imagined_minus_real=float(np.abs(pi[m_] - p1[m_]).mean()))
+mdE = np.array([r["mode"] for r in rowsE]); bymode = {}
+for q in range(15):
+    if (mdE == q).sum():
+        bymode[q] = dict(n=int((mdE == q).sum()), pain=float(yE[mdE == q].mean()), reader=float(np.asarray(pE)[mdE == q].mean()))
+prE = np.isin(mdE, (8, 9, 10, 11, 12, 13, 14)); pair_auroc = auroc(np.asarray(pE)[prE], reE[prE]) if prE.sum() and 0 < reE[prE].mean() < 1 else None
+print(f"PAIR{TAG}: bar {bar:.3f}; among the held-out sleeps of new tries ({int(prE.sum())}), the reader tells one a creature can reach from one it cannot at AUROC {pair_auroc if pair_auroc is None else round(pair_auroc, 3)}", flush=True)
+opE = np.isin(mdE, (8, 11)); lo = opE & (np.asarray(pE) < bar); hi = opE & (np.asarray(pE) >= bar)
+calib = dict(open_sleeps=int(opE.sum()), under_bar=dict(n=int(lo.sum()), pain=float(yE[lo].mean()) if lo.sum() else None, reader=float(np.asarray(pE)[lo].mean()) if lo.sum() else None),
+             over_bar=dict(n=int(hi.sum()), pain=float(yE[hi].mean()) if hi.sum() else None, reader=float(np.asarray(pE)[hi].mean()) if hi.sum() else None))
+print("OPENCALIB" + TAG, calib, flush=True)
+print("PLACED" + TAG, {k_: {a_: round(b_, 3) for a_, b_ in v_.items()} for k_, v_ in placed.items()}, flush=True)
+print("BYMODE" + TAG, {q: (v["n"], round(v["pain"], 3), round(v["reader"], 3)) for q, v in bymode.items()}, flush=True)
+res = dict(seed=C.SEED, sets=SETS, frac=FRAC, by_mode=bymode, open_pair_sleeps_by_answer=calib, bar=bar, pair_auroc=pair_auroc, test=arg("--test", "try211_test"), fitted_on=int(trn.sum()), best_validation_loss=best[0], placed_stone=placed, radius=RAD, learning_sleeps=len(rowsL), validation_sleeps=int(val.sum()), heldout_sleeps=len(rowsE), heldout_pain=float(yE.mean()), best_iteration=best[2],
            auroc_pain=dict(reader=auroc(pE, yE), one_token=one, best_one_token=bestone, best_one_token_auroc=one[bestone]["heldout_auroc"],
                            solid_sides=auroc(-solE, yE), cannot_be_reached=auroc(reE.astype(float), yE)),
            auroc_hit=dict(reader=auroc(pE, hitE), cannot_be_reached=auroc(reE.astype(float), hitE), solid_sides=auroc(-solE, hitE)),
@@ -235,5 +253,8 @@ res = dict(seed=C.SEED, sets=SETS, frac=FRAC, fitted_on=int(trn.sum()), best_val
 torch.save(dict(net=net.state_dict(), radius=RAD, stone=STONE.cpu()), C.OUT / f"reader_sleep{TAG}_s{C.SEED}.pt")
 json.dump(res, open(C.OUT / f"sleepfit{TAG}_s{C.SEED}.json", "w"), indent=1)
 c3 = res["criterion3"]
-pl = " | placed: " + "; ".join(f"{k_}: n {v_['n']} before {v_['mean_before']:.2f} imagined {v_['mean_imagined']:.2f} real {v_['mean_real_after']:.2f} below bar {v_['imagined_below_bar']:.2f}/{v_['real_below_bar']:.2f}" for k_, v_ in placed.items())
-print(f"SUMMARY{TAG}: fitted on {int(trn.sum())}, val loss {best[0]:.4f}, best it {best[2]} | pain AUROC reader {res['auroc_pain']['reader']:.3f} one-token {res['auroc_pain']['best_one_token_auroc']:.3f} reach-flag {res['auroc_pain']['cannot_be_reached']:.3f} | hit {res['auroc_hit']['reader']:.3f} | says-reachable {res['reader_says_reachable_auroc']:.3f}, at 3 solid {res['three_solid_sides']['reader_says_reachable_auroc']:.3f} | crit3 closing {c3['closing']['below_bar']:.2f} (n {c3['closing']['n']}; 1 side {c3['closing']['one_side']['below_bar']:.2f}, 2 sides {c3['closing']['two_sides']['below_bar']:.2f}) not closing {c3['not_closing']['below_bar']} (n {c3['not_closing']['n']}) unchanged: reachable {c3['unchanged_reachable_below_bar']:.2f} closed {c3['unchanged_closed_below_bar']:.2f} | mean p reachable {res['mean_p']['reachable']:.3f} closed {res['mean_p']['closed']:.3f}{pl} | {res['seconds']:.0f} s")
+pl = " | placed: " + "; ".join(f"{k_}: n {v_['n']} before {v_['mean_before']:.2f} (below bar {v_['before_below_bar']:.2f}) imagined {v_['mean_imagined']:.2f} real {v_['mean_real_after']:.2f} below bar {v_['imagined_below_bar']:.2f}/{v_['real_below_bar']:.2f}" for k_, v_ in placed.items())
+try:
+    print(f"SUMMARY{TAG}: fitted on {int(trn.sum())}, val loss {best[0]:.4f}, best it {best[2]} | pain AUROC reader {res['auroc_pain']['reader']:.3f} one-token {res['auroc_pain']['best_one_token_auroc']:.3f} reach-flag {res['auroc_pain']['cannot_be_reached']:.3f} | hit {res['auroc_hit']['reader']:.3f} | says-reachable {res['reader_says_reachable_auroc']:.3f}, at 3 solid {res['three_solid_sides']['reader_says_reachable_auroc']:.3f} | crit3 closing {c3['closing']['below_bar']:.2f} (n {c3['closing']['n']}; 1 side {c3['closing']['one_side']['below_bar']:.2f}, 2 sides {c3['closing']['two_sides']['below_bar']:.2f}) not closing {c3['not_closing']['below_bar']} (n {c3['not_closing']['n']}) unchanged: reachable {c3['unchanged_reachable_below_bar']:.2f} closed {c3['unchanged_closed_below_bar']:.2f} | mean p reachable {res['mean_p']['reachable']:.3f} closed {res['mean_p']['closed']:.3f}{pl} | {res['seconds']:.0f} s")
+except TypeError:                                   # a measure that does not exist for this held-out set
+    print(f"SUMMARY{TAG}: fitted on {int(trn.sum())}, val loss {best[0]:.4f}, best it {best[2]} | pain AUROC reader {res['auroc_pain']['reader']:.3f}", flush=True)

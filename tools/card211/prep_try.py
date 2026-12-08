@@ -13,7 +13,7 @@ from prep import K  # noqa: E402
 arg = lambda k, d: next((sys.argv[i + 1] for i in range(len(sys.argv) - 1) if sys.argv[i] == k), d)
 seed = int(arg("--seed", 0))
 C = prep2.CACHE
-for nm in ("try211", "try211_test", "try211b"):
+for nm in arg("--names", "try211,try211_test,try211b").split(","):
     t0 = time.time()
     if (C / f"z_{nm}_s{seed}.npy").exists(): continue
     p = K.load(nm)

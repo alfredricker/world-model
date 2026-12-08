@@ -93,19 +93,19 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   to find. *Evidence:* cards 001–010, 111–112, 183.
 - **A condition found by contrast can predict recorded tries and still be a
   proxy,** where two conditions never vary apart (whoever holds stone holds
-  the pickaxe that mined it). Scoring by prediction passes it; chaining on
-  it stalls for good. Score a statement by acting on it. A live failure with
-  every condition met repairs it: suspect what was at every recorded success
-  and is absent now (a body slot's token, or a token near the agent), and
-  try again (stone pickaxe 0, 0, 100% → 100%; a deleted "table near" found,
-  0 → 95%). Rank suspects by the recorded failures that resemble the
-  present, count a surprise against the statement's reliability, and carry
-  what a working retry confirms across episodes (a changed rule learned in
-  one episode, 99% after). A condition is found only once it is violated;
-  one that is too strict causes no surprise and stays. A network over all
-  the tokens around the agent, fitted on pain after sleep, took "dug into
-  stone" for "walled in" (211): vary the suspect alone. *Evidence:* cards
-  178, 183–184.1, 186, 211.
+  the pickaxe that mined it). Prediction passes it and chaining on it
+  stalls: score a statement by acting on it. A live failure with every
+  condition met repairs it: suspect what was at every recorded success and
+  is absent now (a body slot's token, or one near the agent), and try again
+  (stone pickaxe 0, 0, 100% → 100%; a deleted "table near" found, 0 → 95%).
+  Rank suspects by the recorded failures that resemble the present, count a
+  surprise against the statement's reliability, and carry a confirmed retry
+  across episodes (99% after one). A condition is found only once it is
+  violated; one that is too strict causes no surprise and stays. A network
+  over the tokens round a sleeper took "dug into stone" for "walled in";
+  given the same room open and sealed it learns the wall from pain (some
+  5,000 sleeps). A random change sealed 5 of 1,527: choose it. *Evidence:*
+  cards 178, 183–184.1, 186, 211, 211.1.
 - **Check a condition only in a situation the learned effects produce.**
   493 of 501 false conditions came from states the world cannot make.
   Doubt should lead to a try. *Evidence:* cards 042, 043, 105.4, 106, 110.
@@ -232,9 +232,9 @@ record" is `old:phwm/docs/05-experimental-record.md`.
   cost term. For a goal nowhere in memory, the sources are the remembered
   positions where standing may show it, read from the tokens around each and
   fitted in hindsight: found in 92.5% of trials from 37.5%, no exploring
-  mode; count a guess for less than a token in sight (2.3 points lost with
-  two kinds about). *Evidence:* cards 202.1, 202.2, 209 to 209.3, 210 to
-  210.2, 211.
+  mode. End a trial on its goal, not on passing a rival (2.3 points "lost"
+  were routes). *Evidence:* cards 202.1, 202.2, 209 to 209.3, 210 to 210.2,
+  211.
 
 ## Perception in moving-view worlds (Crafter, Craftium)
 

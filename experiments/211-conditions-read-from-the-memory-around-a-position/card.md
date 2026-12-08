@@ -139,7 +139,7 @@ Approved by the user and run on 2026-12-06 (`results.json`, `runs/211/`). **The 
 - *A's reader is not given the body tokens* (the imagined states it is read on hold codes). B's is.
 - *B's reader was chosen among four sizes by its loss on held-in validation episodes* (seed 0); the largest, with no turned or mirrored copies, won and was used for every seed.
 
-**Gate, seed 0.** Tries recorded: 1,596 sleeps that start by day in 900 learning episodes; 869 a creature can reach (pain after 31.0%), 727 it cannot (9.9%, from hunger and thirst; hit by a creature 0.4%). A live, 288 validation trials: the forgotten kind found in 93.4% (card 210.2: 36.8%; card 210.3's flat frequencies: 89.3%; memory kept: 99.0%); with memory kept 99.0% (bar 98.0); a seen token 100% (bar 98.7). B: the reader 0.823 against 0.648 for the best one-token condition. A step takes 175 ms (card 210.2: 173; bar 250).
+**Gate, seed 0.** Tries recorded: 1,596 sleeps that start by day in 900 learning episodes; 869 a creature can reach (pain after 31.0%), 727 it cannot (9.9%, from hunger and thirst; hit by a creature 0.4%). A live, 288 validation trials: the forgotten target (a tree or water) found in 93.4% (card 210.2: 36.8%; card 210.3's flat frequencies: 89.3%; memory kept: 99.0%); with memory kept 99.0% (bar 98.0); a seen token 100% (bar 98.7). B: the reader 0.823 against 0.648 for the best one-token condition. A step takes 175 ms (card 210.2: 173; bar 250).
 
 **Criterion 1, the condition is found: A passes, B fails.** Held-out worlds, AUROC.
 
@@ -153,16 +153,25 @@ Approved by the user and run on 2026-12-06 (`results.json`, `runs/211/`). **The 
 
 For A, water: 0.975 against 0.676 at best for one token; where nothing new can show, the reader's loss is 0.001 nats against 1.69 for the base rate.
 
-**Criterion 2, the agent acts on "where": the exploring test passes, one of card 209's three measures does not.** Test worlds, 50 a seed, six passes.
+**Criterion 2, the agent acts on "where": the exploring test passes; one of card 209's three measures misses as written, and the miss is the measure's (see the check below the table).** Test worlds, 50 a seed, six passes.
 
 | Measure | seed 0 | seed 1 | seed 2 | mean | card 210.2 | bar |
 |---|---|---|---|---|---|---|
-| Exploring: a forgotten kind found | 89.9% | 94.6% | 92.9% | 92.5% | 37.5% | 85, every seed 75, 40 points above |
+| Exploring: a forgotten tree or water found | 89.9% | 94.6% | 92.9% | 92.5% | 37.5% | 85, every seed 75, 40 points above |
 | A seen token reached | 99.7% | 99.0% | 99.0% | 99.2% | 99.1% | within 1 point |
-| The kind out of view, memory kept | 98.6% | 99.0% | 99.0% | 98.9% | 99.0% | within 1 point |
-| The named kind first, of two | 86.8% | 86.0% | 87.5% | 86.8% | 89.1% on the same 265 trials (89.8% in its card) | within 1 point: **missed by 2.3** |
+| The target out of view, memory kept | 98.6% | 99.0% | 99.0% | 98.9% | 99.0% | within 1 point |
+| The target before the other resource (a tree and water both near) | 86.8% | 86.0% | 87.5% | 86.8% | 89.1% on the same 265 trials (89.8% in its card) | within 1 point: **missed by 2.3** |
 
-Exploring: 59 timed-out trials of 888 and 8 deaths; the median path is 1.21 to 1.33 times the shortest. With two kinds about, the other kind is met first in 92 of 795 trials (card 210.2: 80) and 12 time out (6); the loss is on water targets (76.6% against 80.7%). The cause, by my reading and not tested: a position where the goal's token may show counts as much as a position where it is known to be reached, though once shown the token is still up to four cells off. A near guess then outbids a farther token the agent can see.
+Exploring: 59 timed-out trials of 888 and 8 deaths; the median path is 1.21 to 1.33 times the shortest.
+
+*The tree-and-water measure, checked on 2026-12-07 after the user called it a weird test.* It ends a trial as failed at the first step the agent stands beside the other resource, even when the agent is walking past it. Rerun with the trial going on past the other resource (`trial.py --through`), same 795 trials, both agents:
+
+| | target reached | stood beside the other resource on the way | of those, then reached the target | timed out |
+|---|---|---|---|---|
+| Card 211 | 98.6% (784) | 92 | 92 | 10 |
+| Card 210.2 | 99.1% (788) | 74 | 74 | 7 |
+
+Every trial the measure counted as "the other resource first" goes on to reach the target. The agents differ by 4 trials of 795 (0.5 points, inside the 1-point bar); card 211's agent passes beside the other resource in 18 more trials, which is a difference of route. The 2.3 points are not a loss of the goal. My reading in the first write-up (a guess outbidding a token in sight) is withdrawn: nothing supports it.
 
 **Criterion 3, what makes it hold: fails.** Memory changed as stone on the closing sides would leave it brings the reader under the bar in 61, 40 and 69% of 83 cases (bar 80%); stone on sides that do not close, in 78, 67 and 89% of 9 cases (bar at most 30%; unchanged, reachable sleeps are already under the bar in 46, 11 and 49%). Most closing cases put stone on all four sides, which no try could show.
 
@@ -174,20 +183,22 @@ Exploring: 59 timed-out trials of 888 and 8 deaths; the median path is 1.21 to 1
 - More of the same tries do not help: fitted on 344, 699, 1,370 and 2,666 tries, pain is predicted at 0.774, 0.792, 0.823, 0.835 and "can be reached" stays at 0.77 to 0.80 (P19's curve; three seeds at 2,666: 0.835, 0.837, 0.840).
 - Sleeps that start in the dark (743, no bar): 0.80, 0.88, 0.90, on 2.4% pain; the script only sleeps walled in at night.
 
-**Prediction against result.** Criterion 1 predicted to pass for both: A did (0.94 and 0.84, as predicted), B did not (0.79 on average, predicted 0.90 to 0.95). Criterion 2 predicted 88 to 94% and "about level with the flat frequencies": 92.5%, and 93.4% against 89.3% on the gate's trials; the loss on two kinds was predicted as a risk of a point or two and is 2.3. Criterion 3 was put at two chances in three and failed.
+**Prediction against result.** Criterion 1 predicted to pass for both: A did (0.94 and 0.84, as predicted), B did not (0.79 on average, predicted 0.90 to 0.95). Criterion 2 predicted 88 to 94% and "about level with the flat frequencies": 92.5%, and 93.4% against 89.3% on the gate's trials; the loss with a tree and water both near was predicted as a risk of a point or two: 2.3 on the measure as written, 0.5 once passing the other resource no longer ends the trial. Criterion 3 was put at two chances in three and failed.
 
 ## 8. Decision
 
-**Revise.** The gate passed and criteria missed, so the card's rule gives revise.
+**Revise.** The gate passed and criteria 1 (statement B) and 3 missed, so the card's rule gives revise. Criterion 2's miss is a fault of its measure and does not weigh.
 
 What holds and is worth keeping in the next card:
-1. **The form.** A condition read from the set of tokens remembered around a position, fitted to an action's successes and failures, at positions the agent had not yet stood on. For "standing at p shows a kind memory does not hold" it beats the best one-token condition by 0.19 AUROC and knows exactly where nothing new can show.
-2. **"Where" as the closeness's sources.** A forgotten kind is found in 92.5% of trials against 37.5%, at no cost in time, with no exploring mode and no prior over cells.
+1. **The form.** A condition read from the set of tokens remembered around a position, fitted to an action's successes and failures, at positions the agent had not yet stood on. For "standing at p shows a token of a code memory does not hold" it beats the best one-token condition by 0.19 AUROC and knows exactly where nothing new can show.
+2. **"Where" as the closeness's sources.** A forgotten tree or water is found in 92.5% of trials against 37.5%, at no cost in time, with no exploring mode and no prior over cells.
 3. **The read on an imagined effect** agrees with the read after the real effect.
 
 What the revision changes, one at a time:
-1. **A source's worth is the closeness it leads to, not a yes or no.** Fit the reader to the discounted distance from p to the shown token, so a guess is worth less than a token in sight. This is the 2.3 points on two kinds.
-2. **B needs tries that vary the wall alone.** The contrast that names the wall is the same place slept in with and without it; recorded tries of mixed kinds let "stone around" stand in for it (LESSONS: a condition found by contrast can be a proxy). That is the agent's own experiment on what it suspects, which cards 184.1 and 186 do for a token and card 211.1 was to do for a reader.
-3. **The dark** empties the map and stays in the way of any night test.
+1. **B needs tries that vary the wall alone.** The contrast that names the wall is the same place slept in with and without it; recorded a mix of different tries let "stone around" stand in for it (LESSONS: a condition found by contrast can be a proxy). That is the agent's own experiment on what it suspects, which cards 184.1 and 186 do for a token.
+2. **The dark** empties the map and stays in the way of any night test.
+3. **The tree-and-water measure** counts reaching the target, with standing beside the other reported (`--through`), from the next card on.
+
+Withdrawn on 2026-12-07: "a source's worth is the closeness it leads to". It answered a loss the check above shows is not there.
 
 Not adopted; cr5 is unchanged. The code stays behind `close.py --prior reader` and `record.py --trysleep`.

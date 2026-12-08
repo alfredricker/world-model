@@ -35,7 +35,10 @@ The papers agents should work from until the user changes or requests a change t
   (inhibition of return); Lee et al. 2019, Set Transformer (a reader
   over a set of tokens, no grid). Already here: Cheng 1997. Card 211
   ran (fail, revise): the reader as the closeness's sources is kept for
-  the revision; the sleep condition came out as a proxy. The
+  the revision; the sleep condition came out as a proxy. Draft card
+  211.1 proposes, cited from memory and not yet read: Schulz and
+  Bonawitz 2007 (play when evidence is confounded), Gopnik et al. 2004
+  and Pearl 2000 (causes by intervention). The
   user's earlier notes on abstraction are in
   `~/Projects/machine-learning/experiments/research/trajectories/`.
 

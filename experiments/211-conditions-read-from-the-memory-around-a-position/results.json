@@ -622,9 +622,28 @@
  },
  "criteria": {
   "1": "fail (A passes; B 0.823, 0.735, 0.817 against 0.85)",
-  "2": "fail on one part (exploring passes; named kind first 86.8% against 89.1% on the same trials)",
+  "2": "exploring passes; named kind first misses as written (86.8% against 89.1%), but the measure ends a trial when the agent walks past the other kind: with the trial going on, 98.6% against 99.1% (0.5 points)",
   "3": "fail"
  },
  "verdict": "fail",
- "decision": "revise"
+ "decision": "revise",
+ "two_kind_measure_trial_goes_on_past_the_other_kind_2026-12-07": {
+  "card211": {
+   "reached": 784,
+   "timeout": 10,
+   "trials": 795,
+   "stood_beside_other": 92,
+   "of_those_reached": 92,
+   "died": 1,
+   "reached_share": 0.9862
+  },
+  "card210_2": {
+   "reached": 788,
+   "timeout": 7,
+   "trials": 795,
+   "stood_beside_other": 74,
+   "of_those_reached": 74,
+   "reached_share": 0.9912
+  }
+ }
 }

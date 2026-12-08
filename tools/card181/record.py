@@ -24,6 +24,8 @@ EPS, WORKERS, NAME = float(arg("--eps", 0.15)), int(arg("--workers", 8)), arg("-
 POKE = int(arg("--poke", 0))        # card 183: per episode, this many `do` on stone before a wood pickaxe is held (half as many on coal, and on iron before a stone pickaxe)
 NEGLECT = float(arg("--neglect", 0))   # card 188: chance, per episode and per vital, that the script lets food, drink or energy run out and restores it only after 10-80 steps at nothing
 TRYSLEEP = float(arg("--trysleep", 0))   # card 211: by day, once energy is down to a level drawn per try (4-7), the chance a step of starting a try of sleep: where it stands, behind one or two stones it places, or in a room dug into stone, left open or walled
+TRYPAIR = "--trypair" in sys.argv     # card 211.1, the gate's upper bound: every try digs two cells into stone and sleeps there twice, open and sealed (order drawn)
+RETRY = int(arg("--retry", 0))        # card 211.1: after a try's sleep, up to this many repeats in the same place, each after one change of a neighbouring token drawn at random
 TRYMODES = ("here", "front1", "front2", "room1", "room2a", "room2b", "room2seal")
 REVISIT = float(arg("--revisit", 0))   # card 185: chance a step of leaving for 6-260 steps and walking back (five times less with no creature in view)
 NOOP, LEFT, RIGHT, UP, DOWN, DO, SLEEP, P_STONE, P_TABLE, P_FURN, P_PLANT = range(11)
@@ -60,6 +62,8 @@ class Explorer:
         self.ng_fill = {k: int(rng.integers(2, 10)) for k in V3} if NEGLECT else {}
         self.zero = dict.fromkeys(V3, 0)
         self.trs, self.try_at, self.trymode = None, int(rng.integers(4, 8)), 0
+        if TRYPAIR or RETRY:
+            self.try_at = 8                                       # card 211.1: short sleeps (energy 8 to 9), so several fit in one day
 
     # ---- the night ----
     def blocked(self, c):
@@ -135,24 +139,43 @@ class Explorer:
         me, face = tuple(int(v) for v in p.pos), tuple(int(v) for v in p.facing)
         T = self.trs
         if T is None:
-            if self.night or light < 0.6 or inv["energy"] > self.try_at or rng.random() > TRYSLEEP:
+            self.try_cool = getattr(self, "try_cool", 0) - 1
+            if self.night or light < 0.6 or inv["energy"] > self.try_at or rng.random() > TRYSLEEP or self.try_cool > 0:
                 return None
-            T = self.trs = dict(mode=str(rng.choice(TRYMODES, p=[0.2, 0.15, 0.1, 0.15, 0.1, 0.1, 0.2])), left=100, stage=0)
+            if (TRYPAIR or RETRY) and min(inv["food"], inv["drink"]) <= 5:      # card 211.1: a try waits in place, so it starts fed and watered
+                return None
+            if TRYPAIR:
+                T = self.trs = dict(mode="pair", left=330, stage=0, naps=0)
+            elif RETRY:                                           # card 211's places without the sealed room
+                T = self.trs = dict(mode=str(rng.choice(TRYMODES[:6], p=[0.25, 0.1875, 0.125, 0.1875, 0.125, 0.125])), left=100, stage=0, more=int(rng.integers(1, RETRY + 1)))
+            else:
+                T = self.trs = dict(mode=str(rng.choice(TRYMODES, p=[0.2, 0.15, 0.1, 0.15, 0.1, 0.1, 0.2])), left=100, stage=0)
         T["left"] -= 1
-        if T.get("slept"):                                        # awake again: the try is over
-            self.trs, self.try_at = None, int(rng.integers(4, 8))
-            return None
-        if light < 0.6 or T["left"] <= 0:                         # a try starts by day or not at all
+        if T.get("slept"):                                        # awake again
+            if T["mode"] == "pair" and T["naps"] < 6:             # the same room again, with the stone on its opening changed
+                T["slept"], T["w"] = False, 0
+            elif T.get("more", 0) > 0:                            # card 211.1: one change, then sleep here again
+                T["more"] -= 1
+                T["mode"], T["slept"], T["left"], T["home"], T["plan"], T["w"] = "again", False, 160, me, None, 0
+            else:
+                self.trs, self.try_at = None, (8 if TRYPAIR or RETRY else int(rng.integers(4, 8)))
+                return None
+        if light < 0.6 or T["left"] <= 0 or ((TRYPAIR or RETRY) and min(inv["food"], inv["drink"]) <= 3):   # a try starts by day or not at all
             self.trs = None
             return None
 
-        def sleep():
+        def sleep(code=None):
             T["slept"] = True
-            self.trymode = 1 + TRYMODES.index(T["mode"])
+            self.trymode = code or 1 + TRYMODES.index(T["mode"])
             return SLEEP
         mode = T["mode"]
-        if mode.startswith("room") and "site" not in T:
+        if mode == "again":
+            return self.again(T, me, face, sleep)
+        if (mode.startswith("room") or mode == "pair") and "site" not in T:
             T["site"] = self.find_site() if inv["wood_pickaxe"] else None
+            if T["site"] is None and mode == "pair":
+                self.trs, self.try_cool = None, 40
+                return None
             if T["site"] is None:
                 mode = T["mode"] = "here"
         if mode == "here":
@@ -192,6 +215,28 @@ class Explorer:
                 return sleep()                                    # two cells dug, open behind
             if mode == "room2a":
                 return MOVE[d]
+            if mode == "pair":
+                if face != back:
+                    return MOVE[d]                                # to the far cell; coming back the agent faces the opening
+                shut = self.w._mat_map[o] == st
+                if T["naps"] == 0:
+                    if "first_shut" not in T:
+                        T["first_shut"] = bool(rng.random() < 0.5)
+                    if T["first_shut"] and not shut:
+                        if inv["stone"] > 0 and self.free(o):
+                            return P_STONE
+                        T["first_shut"] = False
+                    T["naps"], T["was_shut"] = 1, shut
+                    return sleep(10 if shut else 8)               # 8 open first, 10 sealed first
+                T["w"] = T.get("w", 0) + 1
+                if inv["energy"] > 8 or T["w"] < 15:
+                    return NOOP                                   # wait until sleep is possible again, and at least 15 steps
+                if shut == T["was_shut"]:                         # the one change: the stone on the opening
+                    if shut:
+                        return DO
+                    return P_STONE if inv["stone"] > 0 and self.free(o) else NOOP
+                T["naps"], T["was_shut"] = T["naps"] + 1, shut
+                return sleep(9 if shut else 11)                   # 9 sealed after open, 11 open after sealed
             if T.get("walled"):
                 return sleep()
             if face == back:
@@ -205,6 +250,56 @@ class Explorer:
             T["mode"] = "here"
             return sleep()
         return MOVE[r[0]]
+
+    def again(self, T, me, face, sleep):
+        """Card 211.1: change one token beside the place just slept in, by an effect the agent knows, and sleep there again.
+        The change is drawn at random from those that can be made from this cell: dig a stone neighbour; put a stone on a
+        free neighbour (which the agent can face only by stepping off the opposite side and back); or none."""
+        inv, rng, st = self.p.inventory, self.rng, self.ids["stone"]
+        T["w"] = T.get("w", 0) + 1
+        if (inv["energy"] > 8 or T["w"] < 15) and T["plan"] is None:
+            return NOOP if me == T["home"] else self.quit_try()
+        if T["plan"] is None:
+            if me != T["home"]:
+                self.trs = None
+                return None
+            opts = [("none", None)]
+            for q in D4:
+                x, y = (me[0] + q[0], me[1] + q[1]), (me[0] - q[0], me[1] - q[1])
+                if not (0 <= x[0] < 64 and 0 <= x[1] < 64):
+                    continue
+                if self.w._mat_map[x] == st and inv["wood_pickaxe"]:
+                    opts.append(("dig", q))
+                elif self.free(x) and self.free(y) and inv["stone"] > 0:
+                    opts.append(("place", q))
+            kind, q = opts[rng.integers(len(opts))]
+            T["kind"], T["q"] = kind, q
+            T["plan"] = [] if kind == "none" else ["turn", "do"] if kind == "dig" else ["off", "back", "put"]
+        if not T["plan"]:
+            return sleep(dict(none=12, place=13, dig=14)[T["kind"]])     # 12 no change, 13 after a placed stone, 14 after a dug stone
+        q, step = T["q"], T["plan"][0]
+        if step == "turn":
+            T["plan"].pop(0)
+            if face != q:
+                return MOVE[q]
+            step = T["plan"][0]
+        if step == "do":
+            T["plan"].pop(0)
+            return DO if me == T["home"] and face == q else self.quit_try()
+        if step == "off":
+            T["plan"].pop(0)
+            return MOVE[(-q[0], -q[1])] if self.free((me[0] - q[0], me[1] - q[1])) else self.quit_try()
+        if step == "back":
+            T["plan"].pop(0)
+            return MOVE[q] if me == (T["home"][0] - q[0], T["home"][1] - q[1]) and self.free(T["home"]) else self.quit_try()
+        T["plan"].pop(0)
+        if me == T["home"] and face == q and self.free((me[0] + q[0], me[1] + q[1])) and inv["stone"] > 0:
+            return P_STONE
+        return self.quit_try()
+
+    def quit_try(self):
+        self.trs = None
+        return None
 
     def find_site(self):
         s = tuple(int(v) for v in self.p.pos)

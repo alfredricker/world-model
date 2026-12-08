@@ -1,0 +1,348 @@
+{
+ "card": "211.1",
+ "date": "2026-12-07",
+ "seed": 0,
+ "change": "where the tries for 'sleep is followed by pain' come from: after a sleep the agent changes one neighbouring token by an effect it knows, drawn at random, and sleeps there again (record.py --retry); the gate's upper bound is a script that sleeps in every dug room open and sealed (record.py --trypair)",
+ "deviations": [
+  "sleeps are short (energy 8 to 9, 11 to 26 steps): Crafter lets a sleep start only below full energy and a day lasts about 140 steps, so longer sleeps left no room for a second one",
+  "a try starts and goes on only while the agent is fed and watered, or hunger counted as pain in sealed rooms (14.5% in a first smoke run)",
+  "so pain follows 7 to 10% of open sleeps and 0.4 to 0.7% of sealed ones, not the 20% and 3% the card assumed; the bar became the midpoint of the two rates (about 0.048)",
+  "one fit at 7,200 episodes was added beyond the gate's 3,600, run twice; it does not count for the gate"
+ ],
+ "recordings": {
+  "ideal_pairs_per_900_episodes": {
+   "open_sleeps": 640,
+   "sealed_sleeps": 665,
+   "pain_open": [
+    0.064,
+    0.122
+   ],
+   "pain_sealed": [
+    0.014,
+    0.0
+   ],
+   "seconds": 208
+  },
+  "held_out_500_episodes": {
+   "open_first": [
+    260,
+    0.069
+   ],
+   "sealed_second": [
+    137,
+    0.007
+   ],
+   "sealed_first": [
+    240,
+    0.004
+   ],
+   "open_second": [
+    138,
+    0.101
+   ]
+  },
+  "random_one_change_900_episodes": {
+   "repeat_sleeps": 1527,
+   "no_change": 1388,
+   "after_a_placed_stone": 49,
+   "after_a_dug_stone": 90,
+   "sealed": 5,
+   "bar": 150,
+   "mean_episode_length": 263
+  }
+ },
+ "upper_bound_by_episodes_of_ideal_pairs": {
+  "0": {
+   "sleeps_fitted_on": 2666,
+   "bar": null,
+   "tells_reachable_auroc": 0.6294403049731415,
+   "pain_auroc": 0.7852671637154396,
+   "by_type_of_try": {
+    "0": {
+     "n": 425,
+     "pain": 0.16,
+     "reader": 0.1856290102005005
+    },
+    "1": {
+     "n": 26,
+     "pain": 0.5384615384615384,
+     "reader": 0.5184934139251709
+    },
+    "8": {
+     "n": 260,
+     "pain": 0.06923076923076923,
+     "reader": 0.21181055903434753
+    },
+    "9": {
+     "n": 137,
+     "pain": 0.0072992700729927005,
+     "reader": 0.1399591863155365
+    },
+    "10": {
+     "n": 240,
+     "pain": 0.004166666666666667,
+     "reader": 0.1836353838443756
+    },
+    "11": {
+     "n": 138,
+     "pain": 0.10144927536231885,
+     "reader": 0.17081819474697113
+    }
+   },
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.0,
+    "mean_before": 0.18918992578983307,
+    "mean_imagined": 0.15653347969055176,
+    "mean_real_after": 0.16776365041732788,
+    "imagined_below_bar": 0.0,
+    "real_below_bar": 0.0,
+    "mean_abs_imagined_minus_real": 0.03804783895611763
+   },
+   "open_sleeps_by_answer": null
+  },
+  "900": {
+   "sleeps_fitted_on": 4422,
+   "bar": 0.04669877886772156,
+   "tells_reachable_auroc": 0.62236914013036,
+   "pain_auroc": 0.849681578129854,
+   "by_type_of_try": {
+    "0": {
+     "n": 425,
+     "pain": 0.16,
+     "reader": 0.16692757606506348
+    },
+    "1": {
+     "n": 26,
+     "pain": 0.5384615384615384,
+     "reader": 0.3364865183830261
+    },
+    "8": {
+     "n": 260,
+     "pain": 0.06923076923076923,
+     "reader": 0.059144482016563416
+    },
+    "9": {
+     "n": 137,
+     "pain": 0.0072992700729927005,
+     "reader": 0.04289136826992035
+    },
+    "10": {
+     "n": 240,
+     "pain": 0.004166666666666667,
+     "reader": 0.041178978979587555
+    },
+    "11": {
+     "n": 138,
+     "pain": 0.10144927536231885,
+     "reader": 0.056383732706308365
+    }
+   },
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.5809018567639257,
+    "mean_before": 0.05678998678922653,
+    "mean_imagined": 0.04151405394077301,
+    "mean_real_after": 0.04180125519633293,
+    "imagined_below_bar": 0.7214854111405835,
+    "real_below_bar": 0.7294429708222812,
+    "mean_abs_imagined_minus_real": 0.010349808260798454
+   },
+   "open_sleeps_by_answer": null
+  },
+  "1800": {
+   "sleeps_fitted_on": 6309,
+   "bar": 0.04586454154923558,
+   "tells_reachable_auroc": 0.6606640630206737,
+   "pain_auroc": 0.8603059956508232,
+   "by_type_of_try": {
+    "0": {
+     "n": 425,
+     "pain": 0.16,
+     "reader": 0.16197918355464935
+    },
+    "1": {
+     "n": 26,
+     "pain": 0.5384615384615384,
+     "reader": 0.33942270278930664
+    },
+    "8": {
+     "n": 260,
+     "pain": 0.06923076923076923,
+     "reader": 0.06891834735870361
+    },
+    "9": {
+     "n": 137,
+     "pain": 0.0072992700729927005,
+     "reader": 0.043196190148591995
+    },
+    "10": {
+     "n": 240,
+     "pain": 0.004166666666666667,
+     "reader": 0.04443616420030594
+    },
+    "11": {
+     "n": 138,
+     "pain": 0.10144927536231885,
+     "reader": 0.05921264365315437
+    }
+   },
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.5464190981432361,
+    "mean_before": 0.06224455684423447,
+    "mean_imagined": 0.041704125702381134,
+    "mean_real_after": 0.04398556426167488,
+    "imagined_below_bar": 0.7771883289124668,
+    "real_below_bar": 0.7453580901856764,
+    "mean_abs_imagined_minus_real": 0.010244868695735931
+   },
+   "open_sleeps_by_answer": null
+  },
+  "3600": {
+   "sleeps_fitted_on": 10193,
+   "bar": 0.04823819641023874,
+   "tells_reachable_auroc": 0.7397598069925223,
+   "pain_auroc": 0.8707673190431812,
+   "by_type_of_try": {
+    "0": {
+     "n": 425,
+     "pain": 0.16,
+     "reader": 0.15712028741836548
+    },
+    "1": {
+     "n": 26,
+     "pain": 0.5384615384615384,
+     "reader": 0.45413362979888916
+    },
+    "8": {
+     "n": 260,
+     "pain": 0.06923076923076923,
+     "reader": 0.07512892037630081
+    },
+    "9": {
+     "n": 137,
+     "pain": 0.0072992700729927005,
+     "reader": 0.044539861381053925
+    },
+    "10": {
+     "n": 240,
+     "pain": 0.004166666666666667,
+     "reader": 0.030900632962584496
+    },
+    "11": {
+     "n": 138,
+     "pain": 0.10144927536231885,
+     "reader": 0.10727263242006302
+    }
+   },
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.5676392572944297,
+    "mean_before": 0.07226444780826569,
+    "mean_imagined": 0.035812146961688995,
+    "mean_real_after": 0.03585706278681755,
+    "imagined_below_bar": 0.8169761273209549,
+    "real_below_bar": 0.8275862068965517,
+    "falls": 0.9628647214854111,
+    "halves": 0.5490716180371353,
+    "median_before": 0.04023680090904236,
+    "median_after": 0.01655619777739048,
+    "mean_abs_imagined_minus_real": 0.011973684653639793
+   },
+   "open_sleeps_by_answer": null
+  },
+  "7200_second_run": {
+   "sleeps_fitted_on": 17589,
+   "bar": 0.04950066935271025,
+   "tells_reachable_auroc": 0.7644922223851353,
+   "pain_auroc": 0.8738738738738738,
+   "by_type_of_try": {
+    "0": {
+     "n": 425,
+     "pain": 0.16,
+     "reader": 0.14167025685310364
+    },
+    "1": {
+     "n": 26,
+     "pain": 0.5384615384615384,
+     "reader": 0.4037672281265259
+    },
+    "8": {
+     "n": 260,
+     "pain": 0.06923076923076923,
+     "reader": 0.05529875308275223
+    },
+    "9": {
+     "n": 137,
+     "pain": 0.0072992700729927005,
+     "reader": 0.023189621046185493
+    },
+    "10": {
+     "n": 240,
+     "pain": 0.004166666666666667,
+     "reader": 0.02366703934967518
+    },
+    "11": {
+     "n": 138,
+     "pain": 0.10144927536231885,
+     "reader": 0.0670047178864479
+    }
+   },
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.6976127320954907,
+    "mean_before": 0.05108678340911865,
+    "mean_imagined": 0.025398269295692444,
+    "mean_real_after": 0.02349354885518551,
+    "imagined_below_bar": 0.8673740053050398,
+    "real_below_bar": 0.8806366047745358,
+    "falls": 0.9734748010610079,
+    "halves": 0.6710875331564987,
+    "median_before": 0.02916555479168892,
+    "median_after": 0.008361220359802246,
+    "mean_abs_imagined_minus_real": 0.008852032944560051
+   },
+   "open_sleeps_by_answer": {
+    "open_sleeps": 398,
+    "under_bar": {
+     "n": 236,
+     "pain": 0.029661016949152543,
+     "reader": 0.0208037868142128
+    },
+    "over_bar": {
+     "n": 162,
+     "pain": 0.15432098765432098,
+     "reader": 0.11552242934703827
+    }
+   }
+  },
+  "7200_first_run": {
+   "tells_reachable_auroc": 0.79,
+   "pain_auroc": 0.87,
+   "at_real_placings_of_the_sealing_stone": {
+    "n": 377,
+    "before_below_bar": 0.602,
+    "mean_before": 0.065,
+    "mean_real_after": 0.025,
+    "real_below_bar": 0.857,
+    "falls": 0.973,
+    "halves": 0.769,
+    "median_before": 0.036,
+    "median_after": 0.009
+   }
+  }
+ },
+ "gate": {
+  "upper_bound_after_the_stone_under_the_bar_at_3600": 0.828,
+  "bar_for_it": 0.8,
+  "upper_bound_before_the_stone_under_the_bar_at_3600": 0.568,
+  "bar_for_that": 0.3,
+  "note": "the second part was badly posed: the open rooms the reader puts under the bar are followed by pain in 3.0% of 236 held-out sleeps, those over it in 15.4% of 162",
+  "random_rule_sealed_sleeps": 5,
+  "needed": 150,
+  "passed": false
+ },
+ "verdict": "fail",
+ "decision": "stop"
+}

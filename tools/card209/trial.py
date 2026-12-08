@@ -38,6 +38,7 @@ S, PL, P, NA, OFF, dev, arg = C.S, C.PL, C.P, C.NA, C.OFF, C.dev, C.arg
 CK = arg("--ckpt", f"cl_td_before_s{C.SEED}")
 MOVES = "--moves" in sys.argv
 ORACLE = "--oracle" in sys.argv
+THROUGH = "--through" in sys.argv                               # card 211: pair mode, the trial goes on past the other kind
 SINCE, BX = "--since" in sys.argv, int(C.arg("--bx", 3))        # card 210.3: forget what was seen before the trial; the step budget is BX x the shortest path + 10
 ORC = dict(checked=0, code_same=0.0, known_same=0.0, body_same=0.0)   # the oracle's state for the action taken against the bank's state a step later
 NEAR = (C.DX.abs() <= 1) & (C.DY.abs() <= 1)                      # the agent's cell and the eight around it
@@ -225,7 +226,12 @@ def run_pass(net, M, ck, ps, val, rng, c1=None):
             elif T1.beside(Wd.envs[i], c["kind"]):
                 end = "reached"
             elif "other" in c and T1.beside(Wd.envs[i], c["other"]):
-                end = "other"
+                if THROUGH:                       # card 211: standing beside the other kind does not end the trial; it is counted
+                    c["beside_other"] = c.get("beside_other", 0) + 1
+                    if used >= c["budget"]:
+                        end = "timeout"
+                else:
+                    end = "other"
             elif used >= c["budget"]:
                 end = "timeout"
             if end:
@@ -264,6 +270,6 @@ if __name__ == "__main__":
     res = dict(ckpt=CK, read=C.READ, model=C.MODEL, who=WHO, mode=MODE, tau=TAU, clear=CLEAR, since=SINCE, bx=BX, prior=C.PRIOR, val=VAL, worlds=NW, passes=PASSES, no_target=none, **T1.summarise(T),
                reached_by_placing=int(sum(r["end"] == "reached" and 7 <= r["last_act"] <= 10 for r in T)), kinds=list(T1.KINDS4),
                blocks=blocks(T) if WHO == "close" else None, oracle=({k: (v / max(ORC["checked"], 1) if k != "checked" else v) for k, v in ORC.items()} if ORACLE else None), ms_per_acting_batch=(1000 * secs / nact) if nact else None, seconds=time.time() - t0, rows=T)
-    nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}{'_since' if SINCE else ''}{f'_bx{BX}' if BX != 3 else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
+    nm = f"trial_{CK}_{WHO}_{MODE}{'_clear' if CLEAR else ''}{'_since' if SINCE else ''}{'_through' if THROUGH else ''}{f'_bx{BX}' if BX != 3 else ''}_tau{TAU:g}{'_val' if VAL else ''}{'_' + '-'.join(T1.KINDS4) if '--kinds' in sys.argv else ''}{arg('--tag', '')}"
     json.dump(res, open(C.OUT / f"{nm}.json", "w"), indent=1)
     print(nm, json.dumps({k: v for k, v in res.items() if k != "rows"}))
